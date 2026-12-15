@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "RVMUnbounded",
+  "theorem_names": [
+    "RVMUnbounded.target1_kinematics_poynting_and_energy",
+    "RVMUnbounded.target2_signed_cancellation_and_mollifier_weights",
+    "RVMUnbounded.target3_tail_suppression_and_polar_cap",
+    "RVMUnbounded.target4_ball_exit_and_bootstrap_closure",
+    "RVMUnbounded.target5_thm12_and_thm14_global_k_gt_3_and_external_fields",
+    "RVMUnbounded.target6_lem62_characteristic_jacobian_damping",
+    "RVMUnbounded.target7_thm63_dynamic_shell_gronwall_and_osgood",
+    "RVMUnbounded.target8_thm71_fourier_duhamel_h1_shells",
+    "RVMUnbounded.target9_thm73_and_propA1_uniqueness_and_nonvacuity",
+    "RVMUnbounded.target10_thm11_and_thm13_global_classical_and_sharpness"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

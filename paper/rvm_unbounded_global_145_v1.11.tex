@@ -1,0 +1,1511 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,microtype,needspace}
+\usepackage[noadjust]{cite}
+\usepackage[margin=1in]{geometry}
+\raggedbottom
+\emergencystretch=1.5em
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.55}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={3D Relativistic Thermal Plasmas Stay Smooth Forever Without Momentum Cutoffs},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Ncal}{\mathcal{N}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\bg}{\mathrm{bg}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\init}{\mathrm{init}}
+\newcommand{\tail}{\mathrm{tail}}
+\newcommand{\homog}{\mathrm{hom}}
+\newcommand{\bdry}{\mathrm{bdry}}
+\newcommand{\aux}{\mathrm{aux}}
+\newcommand{\fr}{\mathrm{fr}}
+\newcommand{\bd}{\mathrm{bd}}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\ang}{\mathrm{ang}}
+\newcommand{\inp}{\mathrm{in}}
+\newcommand{\low}{\mathrm{low}}
+\newcommand{\high}{\mathrm{high}}
+\newcommand{\mmin}{m_{\min}}
+\newcommand{\mmax}{m_{\max}}
+\newcommand{\emax}{e_{\max}}
+\newcommand{\Lext}{\Lambda_{\ext}}
+\newcommand{\Mext}{M_{\ext}}
+
+\numberwithin{equation}{section}
+
+\title[3D Relativistic Thermal Plasmas Without Momentum Cutoffs]{3D Relativistic Thermal Plasmas Stay Smooth Forever Without Momentum Cutoffs}
+\author[Dave Goel]{Dave Goel\\[6pt]\normalfont\footnotesize\NoCaseChange{First version: December 15, 2026. This version: December 15, 2026.}}
+\subjclass[2020]{Primary 35Q83, 35Q61, 82D10; Secondary 35B65, 35D30}
+\keywords{relativistic Vlasov--Maxwell system, global classical regularity, momentum tails, Maxwell--J\"uttner plasma, renormalized solutions, kinetic theory}
+
+\begin{document}
+
+\begin{abstract}
+Whether three-dimensional relativistic plasmas stay smooth without momentum cutoffs has long stood open in kinetic theory. Prior general nonsymmetric large-data results required compact momentum support, while Shunia (2026) showed that tails in momentum $v$ decaying as $(1 + |v|^2)^{-k/2}$ with $k \le 3$ can fail to continue past time $t = 1$. We remove the momentum cutoff across the integrable-tail range for finite-energy multispecies Vlasov--Maxwell plasmas, with no smallness, symmetry, neutrality, or pointwise spatial decay, allowing bounded external fields and static background charges. For every $k > 3$, we prove a uniform momentum-change bound, bounded fields and charge densities, locally square-integrable field gradients, and global renormalized solutions. For every $k \ge 4$, covering localized Maxwell--J\"uttner thermal plasmas and power-law plasmas with $k > 4$, we prove global smooth solutions, uniqueness, and exact energy balance (conserved absent an external electric field). To the extent permitted by Lean 4 (Mathlib), these results are formalized in Lean 4.\footnotemark
+\end{abstract}
+
+\maketitle
+\setcounter{footnote}{1}\footnotetext{The quantitative estimates and $R$-uniform scalar reductions underlying Theorems~1.1--1.4 are formalized in Lean~4 and checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; PDE-level existence, regularity, uniqueness, and limit arguments remain proved analytically in this paper. Lean source:\\ \url{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded}}
+
+\section{Introduction}\label{sec:intro}
+
+A central question in kinetic theory asks whether a collisionless three-dimensional relativistic plasma stays smooth for all time when particles start with arbitrarily large momenta. Forty years ago, Glassey and Strauss~\cite{GS86} proved that a $C^1$ solution from compactly supported data persists on $[0, T)$ whenever its momentum support stays bounded,
+\[
+  Q(t) := \sup\bigl\{|v| : (x, v) \in \supp f(t)\bigr\} < \infty,
+\]
+a theorem highlighted in Glassey's monograph~\cite[Chapter~5]{Gla96} and reproved by Klainerman--Staffilani~\cite{KS02} and Bouchut--Golse--Pallard~\cite{BGP03}. Later criteria replaced $Q(t)$ with bounded kinetic energy density~\cite{GS87,GS89}, bounded planar momentum projections~\cite{LS15}, velocity moments $\|p_0^\theta f\|_{L^q_x L^1_p}$~\cite{Pal05,SAI10,LS14,Pat16}, or bounded field integrals along paths~\cite{LS14}. Without compact support in $v$, global smooth existence stayed open~\cite{LS14,Pat16}; earlier work needed small data or small initial density~\cite{Wan18,Big20,WY20} (with decay $(1+|x|+|v|)^{-9-}$ in~\cite[Theorem~1]{WY20}), spherical symmetry~\cite{Wan20}, cylindrical symmetry~\cite{Wan26}, or lower space dimensions~\cite{LS14a}.
+
+\begin{figure}[!p]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_timeline_145.pdf}
+\caption{\textbf{Global regularity for the three-dimensional relativistic Vlasov--Maxwell system across momentum-tail decay exponents.}
+\textbf{(a)}~Earlier continuation and small-data results: Glassey--Strauss~\cite{GS86} assumed bounded momentum support $Q(t) < \infty$, Luk--Strain's~\cite{LS14} $p_0^3$-moment test needed $k > 6$ for power-law tails, and Wei--Yang~\cite{WY20} treated small densities with $k > 9$.
+\textbf{(b)}~Large-data compact-support results: OpenAI~\cite{OAI26} (one species) and Kriebel~\cite{Kri26} (multispecies) established global smooth solutions for $f_0 \in C_c^\infty(\R^6)$, leaving polynomial and Maxwell--J\"uttner tails open.
+\textbf{(c)}~Non-continuation cliff: Shunia~\cite{Shu26} constructed smooth finite-energy data for $k \le 3$ that admit no classical continuation past $t = 1$, leaving the large-data impulse bound for $k > 3$ open~\cite[\S7]{Shu26}.
+\textbf{(d)}~This paper: keeps the $k \le 3$ barrier, proves a uniform momentum-displacement bound, bounded fields and charge densities, local $H^1$ field regularity, and global renormalized solutions across $k > 3$ (Theorem~\ref{thm:kgt3}), and establishes global $C^\infty$ classical existence, uniqueness, and exact energy balance (with conservation when $E_\ext \equiv 0$) for $k \ge 4$, spatially localized Maxwell--J\"uttner thermal plasmas, and bounded external electromagnetic fields (Theorems~\ref{thm:kge4}, \ref{thm:sharp}, and~\ref{thm:ext}).}
+\label{fig:timeline}
+\end{figure}
+
+In September 2026, large-data global smooth solutions for the one-species three-dimensional relativistic Vlasov--Maxwell (RVM) system were proved for compactly supported data $f_0 \in C_c^\infty(\R^6)$ in~\cite{OAI26}, and extended to finite multispecies plasmas by Kriebel~\cite{Kri26}. Soon afterward, Shunia~\cite{Shu26} proved three results for non-compact data:
+\begin{enumerate}
+\item By~\cite[Theorem~7.1 and Corollary~7.2]{Shu26}, the compact-data result extends to finite-energy data whose momentum support is bounded on each spatial ball, even when global momentum support grows with $|x|$.
+\item By~\cite[Theorems~1.1 and~6.1]{Shu26}, for any bounded non-increasing radial envelope $a(r)$ with
+\[
+  \int_1^\infty r^2 a(r)\,dr = \infty,
+\]
+there exist smooth finite-energy data with $0 \le f_0(x, v) \le a(|v|)$ whose local classical solution cannot continue past $t = 1$, and any proposed continuation has infinite charge density at the origin. This covers $a(r) = (1+r)^{-k}$ for $0 \le k \le 3$ (rescaled to $a(r)/(4\pi)$ in rationalized units) and any constant sub-envelope for $k < 0$.
+\item When $\int_1^\infty r^2 a(r)\,dr < \infty$, Shunia~\cite[Theorem~6.1]{Shu26} proved that a finite backward light-cone electric impulse bounds the spatial charge density at the tip. Whether general nonsymmetric plasmas with unbounded momentum tails obey such an impulse bound remained open~\cite[\S7]{Shu26}.
+\end{enumerate}
+Shunia~\cite[\S7]{Shu26} also notes an announcement by Huang, Wu, and Xiong~\cite[Remark~1.4]{HWX26} for $C^1$ data with
+\[
+  f_0(x, p) \lesssim \langle x\rangle^{-a}\langle p\rangle^{-b_1}, \qquad
+  |\nabla_{x,p} f_0(x, p)| \lesssim \langle p\rangle^{-b_2}
+  \qquad (a > 1,\; b_1, b_2 > 3),
+\]
+which requires decay in $x$ rather than finite energy and overlaps our class.
+
+Figure~\ref{fig:timeline} charts this progression, and Table~\ref{tab:summary} sets our main results beside earlier work across every decay regime.
+
+\begin{table}[!tbp]
+\centering
+\caption{Comparison of prior 3D relativistic Vlasov--Maxwell results and the unconditional non-compact theorems proved in this paper across momentum-tail decay exponents $k$.}
+\label{tab:summary}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Momentum Regime & Prior Literature & This Paper (Unconditional, Large Data) & Key Mechanism \\
+\midrule
+$k \le 3$ ($\int_1^\infty r^2 a\,dr = \infty$) & Smooth finite-energy non-continuation past $t=1$; charge-density blowup~\cite{Shu26} & Sharp lower barrier preserved; compared directly in Theorem~\ref{thm:sharp}(1) & Non-integrable tail forces infinite tip density \\
+\addlinespace[3pt]
+$3 < k < 4$ (integrable tail strip) & Uniform large-data impulse bound open~\cite[\S7]{Shu26}; spatially weighted announcement~\cite{HWX26} & Uniform displacement bound, $L^\infty$ fields \& $\rho,j$, velocity moments $\theta < k-3$, local $H^1_x$ fields, renormalized solutions \& exact energy balance (Thm.~\ref{thm:kgt3}) & Displacement bootstrap + tail suppression ($k>2$) + polar-cap lumping + Fourier--Duhamel single integration by parts ($k>3$) \\
+\addlinespace[3pt]
+$k = 4$ (Osgood endpoint) & Conditional $p_0^3$ criterion needs $k > 6$~\cite{LS14}; small density needs $k > 9$~\cite{WY20} & Global $C^{m-1,1}$/$C^\infty$ classical solutions, uniqueness, convergence as $R\to\infty$; explicit $C^\infty$ datum~\eqref{eq:nv-k4} (Thms.~\ref{thm:kge4}, \ref{thm:sharp}) & Momentum-scale Jacobian damping + static dyadic shell split + Osgood--Gr\"onwall \\
+\addlinespace[3pt]
+$k > 4$ \& Maxwell--J\"uttner thermal & Only small-data~\cite{Wan18,Big20,WY20} or symmetric~\cite{Wan20,Wan26} global classical solutions & Unconditional global $C^\infty$ classical existence, uniqueness, shrinking-cone stability, exact energy balance (Thms.~\ref{thm:kge4}, \ref{thm:sharp}) & Linear Gr\"onwall $C^1$ closure + all-order linear single-integration-by-parts $C^m$/$C^\infty$ induction \\
+\addlinespace[3pt]
+Multispecies + external fields \& $\rho_\bg$ & Compact support without external fields: 1-species~\cite{OAI26}, multispecies~\cite{Kri26} & All $k > 3$ and $k \ge 4$ results hold for arbitrary $m_\alpha > 0, e_\alpha \in \R$, $(E_\ext, B_\ext) \in C_b^\infty$, and static $\rho_\bg \in C_b^\infty \cap L^1$ (Thm.~\ref{thm:ext}) & Exact background-charge shift + mass normalization + external magnetic balance \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Multispecies Relativistic Vlasov--Maxwell System}\label{subsec:rvm}
+
+Fix $N \ge 1$ species indexed by $\alpha \in \{1, \dots, N\}$, with positive rest masses $m_\alpha > 0$ and real charges $e_\alpha \in \R$. Write
+\[
+  \mmin := \min_{1 \le \alpha \le N} m_\alpha > 0, \qquad
+  \mmax := \max_{1 \le \alpha \le N} m_\alpha, \qquad
+  \emax := \max_{1 \le \alpha \le N} |e_\alpha|.
+\]
+In rationalized units with the speed of light and vacuum permittivity set to one, a particle of species $\alpha$ with momentum $v \in \R^3$ has energy and velocity
+\[
+  q_\alpha(v) := \sqrt{m_\alpha^2 + |v|^2}, \qquad
+  u_\alpha(v) := \frac{v}{q_\alpha(v)}, \qquad
+  \langle v \rangle := \sqrt{1 + |v|^2}.
+\]
+Let $(E_\ext, B_\ext) \in C_b^\infty([0,\infty)\times\R^3; \R^6)$ be smooth bounded external fields, and let $\rho_\bg \in C_b^\infty(\R^3) \cap L^1(\R^3)$ be a static background charge density. For nonnegative densities $f_\alpha(t, x, v) \ge 0$ and self-consistent fields $E(t, x), B(t, x) \in \R^3$, the multispecies 3D RVM system reads:
+\begin{align}
+  \partial_t f_\alpha + u_\alpha(v) \cdot \nabla_x f_\alpha + e_\alpha \bigl(E + E_\ext + u_\alpha(v) \times (B + B_\ext)\bigr) \cdot \nabla_v f_\alpha &= 0, \label{eq:vlasov}\\
+  \partial_t E - \nabla_x \times B = -j, \qquad \partial_t B + \nabla_x \times E &= 0, \label{eq:maxwell}\\
+  \nabla_x \cdot E = \rho + \rho_\bg, \qquad \nabla_x \cdot B &= 0, \label{eq:gauss}
+\end{align}
+where the particle charge and current densities are
+\begin{equation}\label{eq:rhoj}
+  \rho(t, x) := \sum_{\alpha=1}^N e_\alpha \int_{\R^3} f_\alpha(t, x, v)\,dv, \qquad
+  j(t, x) := \sum_{\alpha=1}^N e_\alpha \int_{\R^3} u_\alpha(v) f_\alpha(t, x, v)\,dv.
+\end{equation}
+Throughout, $C_b^m(\R^3)$ denotes functions with bounded spatial derivatives up to order $m$, and $C_b^\infty = \bigcap_{m \ge 0} C_b^m$. We write $C^{r,1}_\loc([0,\infty)\times\R^d)$ for $C^r$ functions whose $r$-th spacetime derivatives are uniformly Lipschitz on every finite time slab $[0, T]\times\R^d$. Bounded external fields do not confine fast particles, whose Larmor radius grows linearly with $|v|$. Theorem~\ref{thm:ext} needs no confinement assumption.
+
+\subsection{Why Compact-Support Proofs Do Not Apply Directly}\label{subsec:mechanisms}
+
+When support in $v$ is unbounded on every spatial ball, we have $Q(0) = +\infty$, so~\cite{OAI26,Kri26} do not apply as stated. Tracking $Q(t)$ breaks down when fast particles slow down, and fast receivers at scale $w \gg P$ incur $\log w$ angular-bin losses across tiny angles. Even with a finite-horizon momentum-change bound $\Dcal(T) < \infty$, the criterion~\cite[Theorem~1.4]{LS14} needs $k > 6$ just to integrate $p_0^3$. Charge density integrates for $k > 3$, while field gradients meet a logarithmic threshold at $k = 4$.
+
+In Sections~\ref{sec:setup}--\ref{sec:bootstrap}, we work in mass-normalized variables~\cite[(1.1)]{Kri26} and mollify truncated densities and initial fields jointly so Gauss's law stays exact. We track the global momentum change $D^{(R)}(t)$ instead of $Q(t)$. For $k > 2$, we bound high-momentum source bins $p > P$ from energy alone (Lemma~\ref{lem:tail}). For fast receivers $w > P$, we lump the small-angle polar cap into one region (Lemma~\ref{lem:polar-cap}), bound the cutoff overlap $p = P \to 2P$, and close by Ball-Exit Doubling (Theorem~\ref{thm:bootstrap}).
+
+In Section~\ref{subsec:h1}, we use only the uniform $L^\infty$ field and $k > 3$ tail bounds to localize Maxwell's equations to an enlarged backward cone and integrate by parts once in $(s, v)$ on the transverse Fourier--Duhamel modes. Each dyadic shell $P$ adds $O(P^{3-k}\sqrt{\log(2+P)})$ in $L^2_\xi$, which sums for every $k > 3$. We obtain uniform $H^1_\loc$ field bounds, strong $C([0,T]; L^2_\loc)$ limits, and DiPerna--Lions renormalization~\cite[Lemma~II.1]{DL89b}.
+
+In Section~\ref{sec:reg}, we use $\|D_v u_\alpha(v)\| = q_\alpha(v)^{-1}$ to gain a damping factor $\sqrt{M(t)/P}$ in the characteristic Jacobians against the gradient integral $M(t)$. We split the differentiated Glassey--Strauss formula at $P \sim M(t)/2$ and differentiate the high-momentum tail directly (with no second integration by parts). For $k > 4$, linear Gr\"onwall closes $C^1$; at $k = 4$, Osgood--Gr\"onwall closes $C^1$. Linear induction then gives $C^m$ and $C^\infty$.
+
+\subsection{Admissible Data Classes and Main Theorems}\label{subsec:main-theorems}
+
+Fix a decay exponent $k > 3$. Consider a multispecies initial datum $(f_{0,\alpha}, E_0, B_0)$ paired with prescribed fields $(E_\ext, B_\ext) \in C_b^\infty([0,\infty)\times\R^3; \R^6)$ and static background charge $\rho_\bg \in C_b^\infty(\R^3) \cap L^1(\R^3)$. We call this datum \emph{$k$-admissible} if $f_{0,\alpha} \ge 0$, the Gauss constraints~\eqref{eq:gauss} hold at $t = 0$ (in distributions, and pointwise when $E_0, B_0 \in C^1$), $E_0, B_0 \in C_b^1(\R^3) \cap L^2(\R^3)$, total initial energy is finite,
+\begin{equation}\label{eq:energy-init}
+  \Hcal_0 := \frac{1}{2}\int_{\R^3}\bigl(|E_0|^2 + |B_0|^2\bigr)\,dx
+  + \sum_{\alpha=1}^N \iint_{\R^6} q_\alpha(v) f_{0,\alpha}(x, v)\,dx\,dv < \infty,
+\end{equation}
+and the uniform-in-$x$ polynomial tail envelope holds:
+\begin{equation}\label{eq:tail-init}
+  0 \le f_{0,\alpha}(x, v) \le C_0 \langle v \rangle^{-k}
+  \qquad \forall\, (x, v) \in \R^6,\; 1 \le \alpha \le N.
+\end{equation}
+For $m \ge 1$, we call the datum \emph{$C^m$-admissible} (and \emph{$C^\infty$-admissible} if this holds for every $m \ge 1$) if in addition $E_0, B_0 \in C_b^{m+1}(\R^3) \cap L^2(\R^3)$, $f_{0,\alpha} \in C^{m+1}(\R^6)$, and there exist exponents $k_1 > 3$, $k_2 > 3$, and $k_\beta > 3$ ($1 \le |\beta| \le m + 1$) and constants $C_\beta < \infty$ such that for all $\alpha = 1, \dots, N$,
+\begin{align}
+  |\nabla_x f_{0,\alpha}(x, v)| &\le C_1 \langle v \rangle^{-k_1}, \qquad
+  |\nabla_v f_{0,\alpha}(x, v)| \le C_1 \langle v \rangle^{-k_2}, \label{eq:deriv-init-1}\\
+  |\nabla_{x,v}^\beta f_{0,\alpha}(x, v)| &\le C_\beta \langle v \rangle^{-k_\beta}
+  \qquad (1 \le |\beta| \le m + 1). \label{eq:deriv-init-m}
+\end{align}
+Define the common minimum decay exponent through order $r \ge 0$ by
+\begin{equation}\label{eq:k-tilde}
+  \tilde{k}_0 := k, \qquad
+  \tilde{k}_r := \min\Bigl(k,\; \min_{1 \le |\eta| \le r} k_\eta\Bigr) > 3 \qquad (1 \le r \le m + 1).
+\end{equation}
+From~\eqref{eq:deriv-init-m} with $\tilde{k}_{m+1} > 3$, we have $\sup_{x \in \R^3} \int_{\R^3} |\nabla_{x,v}^\beta f_{0,\alpha}(x, v)|\,dv < \infty$ for every $1 \le |\beta| \le m + 1$. Every spatially localized finite-energy relativistic Maxwell--J\"uttner thermal datum
+\[
+  f_{0,\alpha}(x, v) = \phi_\alpha(x) e^{-\beta_\alpha q_\alpha(v)}
+  \qquad (\phi_\alpha \in C_b^\infty \cap L^1,\; \phi_\alpha \ge 0,\; \beta_\alpha > 0)
+\]
+and every spatially localized product power-law $\kappa$-datum $f_{0,\alpha}(x, v) = \phi_\alpha(x)\langle v\rangle^{-k}$ with $k > 4$ satisfies~\eqref{eq:energy-init}--\eqref{eq:deriv-init-m} for all $m \ge 1$. At the endpoint $k = 4$, Proposition~\ref{prop:nonvac}(2) constructs an explicit $C^\infty$-admissible finite-energy datum saturating $f_0(0, v) = \langle v\rangle^{-4}$ everywhere.
+
+\begin{theorem}[Unconditional global classical well-posedness for all $k \ge 4$ and relativistic Maxwell--J\"uttner plasmas]\label{thm:kge4}
+Let $N \ge 1$, $m_\alpha > 0$, $e_\alpha \in \R$, $(E_\ext, B_\ext) \in C_b^\infty([0,\infty)\times\R^3; \R^6)$, and $\rho_\bg \in C_b^\infty(\R^3) \cap L^1(\R^3)$. Let $(f_{0,\alpha}, E_0, B_0)$ be any $k$-admissible, $C^m$-admissible initial datum ($m \ge 2$, or $C^\infty$-admissible) with $k \ge 4$, with no compact momentum support, no smallness, no symmetry, and no charge neutrality. Then~\eqref{eq:vlasov}--\eqref{eq:rhoj} admits a global classical solution $(f_\alpha, E, B)$ on $[0, \infty)$ satisfying, on every finite time slab $[0, T]$,
+\[
+  (f_\alpha, E, B) \in C^{m-1,1}\bigl([0, T]\times\R^6\bigr) \times C^{m-1,1}\bigl([0, T]\times\R^3\bigr).
+\]
+When the datum is $C^{m+1}$-admissible, the solution lies in $C^m$; when $C^\infty$-admissible, it lies in $C^\infty([0,\infty)\times\R^6) \times C^\infty([0,\infty)\times\R^3)$. This solution is unique among classical $C^1$ solutions on $[0, T]$ with $(E, B) \in C_b^1([0, T]\times\R^3)$ obeying $0 \le f_\alpha \le C\langle v\rangle^{-k}$ and $|\nabla_v f_\alpha| \le C\langle v\rangle^{-k_2}$ for some $k_2 > 3$ (Theorem~\ref{thm:unique}). In particular, every spatially localized finite-energy smooth relativistic Maxwell--J\"uttner thermal plasma, every spatially localized product power-law $\kappa$-plasma with $k > 4$, and every $C^\infty$-admissible finite-energy plasma at the endpoint $k = 4$ stays smooth for all $t \ge 0$.
+\end{theorem}
+
+\begin{theorem}[Uniform momentum-displacement ceiling, $L^\infty$ fields and densities, local $H^1$ regularity, and global renormalized solutions for every $k > 3$]\label{thm:kgt3}
+Let $(f_{0,\alpha}, E_0, B_0)$ be any $k$-admissible initial datum with $k > 3$ (including the strip $3 < k < 4$) satisfying $f_{0,\alpha} \in C^1(\R^6)$ and $\sup_{x \in \R^3}\int_{\R^3} |\nabla_x f_{0,\alpha}(x, v)|\,dv < \infty$. Let $(f_{0,\alpha}^{(R)}, E_0^{(R)}, B_0^{(R)})$ be the smooth mollified Gauss-law-preserving approximants with compactly supported particle densities built in Section~\ref{subsec:mollify}~\eqref{eq:f0R}--\eqref{eq:drhoR}. For each $R \ge 1$, these generate unique global smooth classical solutions $(f_\alpha^{(R)}, E^{(R)}, B^{(R)})$ on $[0, \infty)$. For every finite horizon $T > 0$, every $L > 0$, and every $0 \le \theta < k - 3$, there exist constants $\Dcal(T), C(T, \theta), C_H(T, L) < \infty$ independent of $R \ge 1$ such that for all $R \ge 1$:
+\begin{enumerate}
+\item \emph{(Uniform global momentum-displacement bound)} Every characteristic $(X_\alpha^{(R)}(t, z), V_\alpha^{(R)}(t, z))$ across all of $\R^6$ satisfies
+\begin{equation}\label{eq:disp-ceiling}
+  \sup_{0 \le t \le T} \sup_{1 \le \alpha \le N} \sup_{z \in \R^6} \bigl|V_\alpha^{(R)}(t, z) - v_\inp\bigr| \le \Dcal(T) < \infty.
+\end{equation}
+\item \emph{(Global polynomial and Maxwell--J\"uttner tail propagation)} For all $t \in [0, T]$, $(x, v) \in \R^6$, and $\alpha \in \{1, \dots, N\}$, with $\varepsilon_R = (2R)^{-1}$,
+\begin{equation}\label{eq:poly-prop}
+  0 \le f_\alpha^{(R)}(t, x, v)
+  \le (1 + \varepsilon_R)^k C_0 \bigl(1 + \Dcal(T)\bigr)^k \langle v \rangle^{-k}
+  \le 2^k C_0 \bigl(1 + \Dcal(T)\bigr)^k \langle v \rangle^{-k}.
+\end{equation}
+If $\iint_{\R^6} e^{\gamma q_\alpha(v)} f_{0,\alpha}(x, v)\,dx\,dv < \infty$ for some $\gamma > 0$, then
+\begin{equation}\label{eq:exp-prop}
+\begin{aligned}
+  \iint_{\R^6} e^{\gamma q_\alpha(v)} f_\alpha^{(R)}(t, x, v)\,dx\,dv
+  &\le e^{\gamma(\varepsilon_R + \Dcal(T))} \iint_{\R^6} e^{\gamma q_\alpha(v)} f_{0,\alpha}(x, v)\,dx\,dv \\
+  &\le e^{\gamma(1 + \Dcal(T))} \iint_{\R^6} e^{\gamma q_\alpha(v)} f_{0,\alpha}(x, v)\,dx\,dv.
+\end{aligned}
+\end{equation}
+\item \emph{(Uniform $L^\infty$ fields, charge/current densities, velocity moments, and local $H^1$ field regularity)}
+\begin{align}
+  \sup_{0 \le t \le T} \Bigl(\|E^{(R)}(t)\|_{L^\infty_x} + \|B^{(R)}(t)\|_{L^\infty_x} + \|\rho^{(R)}(t)\|_{L^\infty_x} + \|j^{(R)}(t)\|_{L^\infty_x}\quad& \nonumber\\[-2pt]
+  + \max_{1 \le \alpha \le N} \|\langle v\rangle^\theta f_\alpha^{(R)}(t)\|_{L^\infty_x L^1_v}\Bigr) &\le C(T, \theta), \label{eq:linf-bounds}\\
+  \sup_{0 \le t \le T} \Bigl(\|E^{(R)}(t)\|_{H^1(B_L)} + \|B^{(R)}(t)\|_{H^1(B_L)} + \|\partial_t E^{(R)}(t)\|_{L^2(B_L)} + \|\partial_t B^{(R)}(t)\|_{L^2(B_L)}\Bigr) &\le C_H(T, L). \label{eq:h1-bounds}
+\end{align}
+\end{enumerate}
+Along a subsequence $R_j \to \infty$, $(E^{(R_j)}, B^{(R_j)}) \to (E, B)$ strongly in $C([0, T]; L^2_\loc(\R^3))$ and $f_\alpha^{(R_j)} \rightharpoonup^* f_\alpha$ weak-star in $L^\infty([0, T]\times\R^6)$ to a global finite-energy \emph{renormalized} distributional solution $(f_\alpha, E, B)$ with $(E, B) \in L^\infty([0, T]; H^1_\loc(\R^3) \cap L^\infty(\R^3))$. In the weakly time-continuous representative, $(f_\alpha, E, B)$ obeys~\eqref{eq:poly-prop}--\eqref{eq:h1-bounds} at every $t \in [0, T]$ with $(1+\varepsilon_R)^k \to 1$ and $e^{\gamma\varepsilon_R} \to 1$, along with the exact original-variable energy balance (and conservation $\Hcal(t) = \Hcal_0$ when $E_\ext \equiv 0$; Proposition~\ref{prop:classical-energy}). In particular, charge-density concentration does not occur for any $k > 3$.
+\end{theorem}
+
+\begin{theorem}[Sharp $k = 3$ comparison, non-vacuity at $k = 4$ and $3 < k < 4$, full-net convergence, and shrinking-cone uniqueness]\label{thm:sharp}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Comparison at $k = 3$ and non-vacuity)} For $k \le 3$ (more generally, whenever $\int_1^\infty r^2 a(r)\,dr = \infty$), Shunia~\cite[Theorems~1.1 and~6.1]{Shu26} constructs one-species zero-external-field smooth finite-energy data whose local classical solution has no classical continuation past $t = 1$, with infinite charge density under any proposed continuation. Across every $k > 3$, Theorem~\ref{thm:kgt3} establishes the uniform momentum-displacement ceiling, bounded fields and charge densities, and global $H^1_\loc$ renormalized solutions. For all $k \ge 4$, Theorem~\ref{thm:kge4} establishes unique global $C^\infty$ classical solutions. Both the $C^1$-method endpoint $k = 4$ and the entire strip $3 < k < 4$ are realized by explicit $C^\infty$-admissible finite-energy data saturating $f_0 \asymp \langle v\rangle^{-k}$ on every dyadic momentum shell (Proposition~\ref{prop:nonvac}). Since the explicit families~\eqref{eq:nv-k4} and~\eqref{eq:nv-strip} have compact support in $x$, they also fall inside the overlapping spatially decaying class announced in~\cite[Remark~1.4]{HWX26}. Whether global classical regularity holds across $3 < k < 4$ for $C^\infty$-admissible data without extra pointwise spatial decay remains open.
+\item \emph{(Shrinking-cone weighted $L^2$ uniqueness, stability, and full-net convergence)} Fix $k > 3$ and $k_2 > 3$, and set $\sigma := \frac{1}{2}\min(k, k_2) \in (\frac{3}{2}, \infty)$. Suppose $(f_\alpha^{(1)}, E^{(1)}, B^{(1)})$ and $(f_\alpha^{(2)}, E^{(2)}, B^{(2)})$ are two classical $C^1$ solutions on $[0, T]$ with $(E^{(i)}, B^{(i)}) \in C_b^1([0, T]\times\R^3)$ satisfying
+\[
+  0 \le f_\alpha^{(i)} \le C\langle v\rangle^{-k}, \qquad
+  |\nabla_v f_\alpha^{(2)}| \le C\langle v\rangle^{-k_2}.
+\]
+Then $H_L(t) \le e^{\Lambda t} H_L(0)$ on every shrinking light cone $B_{L-t}(0)$ ($L > T$), where $H_L(t)$ is defined in~\eqref{eq:HL} and $\Lambda$ depends only on $N, \emax, C, \sigma, \|K^{(1)}\|_{L^\infty}$, and $\|K_\ext\|_{L^\infty}$ (with $K^{(1)} := (E^{(1)}, B^{(1)})$ and $K_\ext := (E_\ext, B_\ext)$). For any $k \ge 4$ datum in Theorem~\ref{thm:kge4}, we obtain uniqueness in this class, full-net convergence of $(f_\alpha^{(R)}, E^{(R)}, B^{(R)})$ as $R \to \infty$ in $C^{m-1}_\loc$ (with Lipschitz $(m-1)$-th derivatives on finite slabs, and $C^\infty_\loc$ for $C^\infty$-admissible data) without subsequences, uniform continuity of the solution map in $H_L(t)$ over data sets with uniform $C$ and $\|K\|_{L^\infty}$ bounds, and exact original-variable energy balance (with $\Hcal(t) = \Hcal_0$ when $E_\ext \equiv 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Prescribed external fields and static localized background charges]\label{thm:ext}
+All existence, regularity, displacement, $L^\infty$, local $H^1$, renormalization, uniqueness, full-net convergence, and stability assertions of Theorems~\ref{thm:kge4}, \ref{thm:kgt3}, and~\ref{thm:sharp}(2) hold for arbitrary prescribed external fields $(E_\ext, B_\ext) \in C_b^\infty([0,\infty)\times\R^3; \R^6)$ and any static background charge $\rho_\bg \in C_b^\infty(\R^3) \cap L^1(\R^3)$. Total energy obeys
+\[
+  \Hcal(t) \le \Hcal_0 e^{\Lext(T) t}, \qquad
+  \Lext(T) := \frac{\emax}{\mmin}\sup_{t \in [0, T]} \|E_\ext(t)\|_{L^\infty_x},
+\]
+and stays constant in original variables whenever $E_\ext \equiv 0$, even for $B_\ext \not\equiv 0$ or $\rho_\bg \not\equiv 0$.
+\end{theorem}
+
+\section{Setup, Mollification, and Mass Normalization}\label{sec:setup}
+
+\subsection{Reduction of Static Localized Background Charges}\label{subsec:bg}
+
+\begin{lemma}[Exact background-charge reduction]\label{lem:bg}
+Given $\rho_\bg \in C_b^\infty(\R^3) \cap L^1(\R^3)$, define the Newtonian potential gradient
+\begin{equation}\label{eq:newton}
+  \Ncal(g)(x) := \frac{1}{4\pi} \int_{\R^3} \frac{x - y}{|x - y|^3}\, g(y)\,dy, \qquad
+  E_\bg(x) := \Ncal(\rho_\bg)(x).
+\end{equation}
+Splitting $K_{\mathrm{N}}(z) := \frac{1}{4\pi} z|z|^{-3} = K_\loc + K_{\mathrm{far}}$ via a smooth radial cutoff on $|z| \le 2$, we have for any $g \in C_b^r(\R^3) \cap L^1(\R^3)$ (or $g \in W^{1,\infty} \cap L^1$ when $r = 1$) and $|\gamma| \le r$,
+\begin{equation}\label{eq:newton-est}
+  \|\partial_x^\gamma \Ncal(g)\|_{L^\infty(\R^3)}
+  \le 2 \|\partial_x^\gamma g\|_{L^\infty(\R^3)} + \|\partial^\gamma K_{\mathrm{far}}\|_{L^\infty(\R^3)} \|g\|_{L^1(\R^3)}.
+\end{equation}
+Hence $E_\bg \in C_b^\infty(\R^3; \R^3) \cap L^2(\R^3; \R^3)$ satisfies $\nabla_x \cdot E_\bg = \rho_\bg$, $\nabla_x \times E_\bg = 0$, and $\partial_t E_\bg = 0$. Setting $\widetilde{E} := E - E_\bg$ and $\widetilde{E}_\ext := E_\ext + E_\bg$ reduces~\eqref{eq:vlasov}--\eqref{eq:rhoj} to the zero-background system with external field $(\widetilde{E}_\ext, B_\ext)$ and finite energy $\widetilde{\Hcal}_0 < \infty$. Subtracting $E_\bg$ preserves the regularity of $E_0$: we have $\widetilde{E}_0 := E_0 - E_\bg \in C_b^1(\R^3) \cap L^2(\R^3)$ under $k$-admissibility (Theorem~\ref{thm:kgt3}), and $\widetilde{E}_0 \in C_b^{m+1}(\R^3) \cap L^2(\R^3)$ whenever $E_0 \in C_b^{m+1}(\R^3) \cap L^2(\R^3)$ (Theorem~\ref{thm:kge4}).
+\end{lemma}
+
+We prove Lemma~\ref{lem:bg} (including the $L^2$ bound) in Appendix~\ref{app:mollify}. We set $\rho_\bg \equiv 0$ in Sections~\ref{subsec:mollify}--\ref{subsec:h1}, and return to original variables in Section~\ref{subsec:classical-energy} to prove exact energy balance and conservation for $E_\ext \equiv 0$. When $\emax = 0$, every species is neutral and~\eqref{eq:vlasov}--\eqref{eq:rhoj} decouples into free transport and vacuum Maxwell equations, where Theorems~\ref{thm:kge4}--\ref{thm:ext} hold with $\Dcal(T) = 0$. Below we assume $\emax > 0$.
+
+For each species $\alpha$ and each unit vector $n \in S^2$, we have
+\begin{equation}\label{eq:kinematics}
+  1 - |u_\alpha(v)|^2 = \frac{m_\alpha^2}{q_\alpha(v)^2}, \qquad
+  \|D_v u_\alpha(v)\| = \frac{1}{q_\alpha(v)}, \qquad
+  d_\alpha := 1 - n \cdot u_\alpha(v) \ge \frac{m_\alpha^2}{2 q_\alpha(v)^2}.
+\end{equation}
+
+\subsection{Smooth Mollified Gauss-Law-Preserving Approximants}\label{subsec:mollify}
+
+Unsmoothed $C_b^1$ Maxwell data do not always generate classical solutions (Appendix~\ref{app:mollify} gives an explicit $C_b^1$ Kirchhoff example failing differentiability at $t = 1$). We therefore mollify the truncated particle densities and initial Maxwell fields together while maintaining exact Gauss constraints.
+
+Fix radial cutoffs $\chi \in C_c^\infty(\R^3)$ with $0 \le \chi \le 1$, $\chi = 1$ on $B_1$, and $\chi = 0$ outside $B_2$. Fix nonnegative smooth radial mollifiers $\zeta_3 \in C_c^\infty(B_1(0) \subset \R^3)$ and $\zeta_6 \in C_c^\infty(B_1(0) \subset \R^6)$ of unit integral. For each $R \ge 1$, set $\varepsilon_R := (2R)^{-1} \in (0, \frac{1}{2}]$ and $\zeta_{\varepsilon_R}^{(d)}(z) := \varepsilon_R^{-d}\zeta_d(z/\varepsilon_R)$, and define the compactly supported smooth particle approximants
+\begin{equation}\label{eq:f0R}
+  f_{0,\alpha}^{(R)}(x, v) := \zeta_{\varepsilon_R}^{(6)} *_{x,v} \bigl(\chi(x/R)\,\chi(v/R)\,f_{0,\alpha}\bigr)(x, v) \in C_c^\infty(\R^6),
+\end{equation}
+their charge density $\rho_0^{(R)}(x) := \sum_{\alpha=1}^N e_\alpha \int_{\R^3} f_{0,\alpha}^{(R)}(x, v)\,dv \in C_c^\infty(\R^3)$, and the Gauss-compatible smooth initial fields
+\begin{equation}\label{eq:EB0R}
+  E_0^{(R)}(x) := \bigl(\zeta_{\varepsilon_R}^{(3)} * E_0\bigr)(x) + \Ncal\bigl(\rho_0^{(R)} - \zeta_{\varepsilon_R}^{(3)} * \rho_0\bigr)(x), \qquad
+  B_0^{(R)}(x) := \bigl(\zeta_{\varepsilon_R}^{(3)} * B_0\bigr)(x).
+\end{equation}
+Write the charge-density correction as
+\begin{equation}\label{eq:drhoR}
+  \delta\rho_R(x) := \rho_0^{(R)}(x) - \bigl(\zeta_{\varepsilon_R}^{(3)} * \rho_0\bigr)(x) \in C_b^\infty(\R^3) \cap L^1(\R^3).
+\end{equation}
+
+\begin{lemma}[Uniform admissibility and convergence of the smooth mollified approximants]\label{lem:mollify}
+Let $(f_{0,\alpha}, E_0, B_0)$ be $k$-admissible with $k > 3$, satisfying $f_{0,\alpha} \in C^1(\R^6)$ and $\sup_{x \in \R^3}\int_{\R^3} |\nabla_x f_{0,\alpha}(x, v)|\,dv \le C_1' < \infty$. For every $R \ge 1$:
+\begin{enumerate}
+\item \emph{(Smoothness and exact Gauss constraints)} $f_{0,\alpha}^{(R)} \in C_c^\infty(\R^6)$ is nonnegative, $E_0^{(R)}, B_0^{(R)} \in C_b^\infty(\R^3) \cap L^2(\R^3)$, $\nabla_x \cdot E_0^{(R)} = \rho_0^{(R)}$, and $\nabla_x \cdot B_0^{(R)} = 0$ pointwise on $\R^3$.
+\item \emph{(Uniform tails, exponential moments, and $L^1$ convergence)} For all $(x, v) \in \R^6$,
+\begin{equation}\label{eq:tail-R}
+  0 \le f_{0,\alpha}^{(R)}(x, v) \le (1 + \varepsilon_R)^k C_0 \langle v \rangle^{-k} \le 2^k C_0 \langle v \rangle^{-k}.
+\end{equation}
+If $\iint e^{\gamma q_\alpha(v)} f_{0,\alpha}\,dx\,dv < \infty$ for some $\gamma > 0$, then
+\[
+  \iint e^{\gamma q_\alpha(v)} f_{0,\alpha}^{(R)}\,dx\,dv \le e^{\gamma\varepsilon_R} \iint e^{\gamma q_\alpha(v)} f_{0,\alpha}\,dx\,dv,
+\]
+and any pointwise bound $f_{0,\alpha} \le C_0 e^{-\gamma q_\alpha(v)}$ acquires at most the factor $e^{\gamma\varepsilon_R}$. Moreover, $\sum_\alpha \iint q_\alpha f_{0,\alpha}^{(R)}\,dx\,dv \to \sum_\alpha \iint q_\alpha f_{0,\alpha}\,dx\,dv$, $\|\delta\rho_R\|_{L^1(\R^3)} \to 0$, and $f_{0,\alpha}^{(R)} \to f_{0,\alpha}$ uniformly on compact subsets of $\R^6$ as $R \to \infty$.
+\item \emph{($L^2$ convergence, uniform energy, and uniform $C_b^1$ field bounds)} As $R \to \infty$, we have $\|E_0^{(R)} - E_0\|_{L^2} + \|B_0^{(R)} - B_0\|_{L^2} \to 0$, $\Hcal_0^{(R)} \to \Hcal_0$ with $\sup_{R \ge 1} \Hcal_0^{(R)} \le \overline{\Hcal}_0 < \infty$, and
+\begin{equation}\label{eq:cb1-R}
+  \sup_{R \ge 1} \Bigl(\|E_0^{(R)}\|_{C_b^1(\R^3)} + \|B_0^{(R)}\|_{C_b^1(\R^3)}\Bigr) \le M_1 < \infty.
+\end{equation}
+\item \emph{(Higher regularity under $C^m$-admissibility)} When the datum is $C^m$-admissible ($m \ge 1$) with common minimum exponent $\tilde{k}_{m+1} > 3$ from~\eqref{eq:k-tilde}, there exist constants $\widetilde{C}_\beta, M_\gamma < \infty$ independent of $R \ge 1$ such that for all $1 \le |\beta| \le m + 1$ and $|\gamma| \le m + 1$,
+\begin{equation}\label{eq:cm-R}
+  \sup_{R \ge 1} \sup_{(x, v) \in \R^6} \langle v \rangle^{\tilde{k}_{m+1}} \bigl|\nabla_{x,v}^\beta f_{0,\alpha}^{(R)}(x, v)\bigr| \le \widetilde{C}_\beta, \qquad
+  \sup_{R \ge 1} \Bigl(\|\partial_x^\gamma E_0^{(R)}\|_{L^\infty} + \|\partial_x^\gamma B_0^{(R)}\|_{L^\infty}\Bigr) \le M_\gamma,
+\end{equation}
+and $(f_{0,\alpha}^{(R)}, E_0^{(R)}, B_0^{(R)}) \to (f_{0,\alpha}, E_0, B_0)$ in $C^{m+1}_\loc$ as $R \to \infty$.
+\end{enumerate}
+\end{lemma}
+
+We prove Lemma~\ref{lem:mollify} in Appendix~\ref{app:mollify} from~\eqref{eq:newton-est} and standard mollifier bounds.
+
+\subsection{Multispecies Energy Balance, Mass Normalization, and Signed-Impulse Invariance}\label{subsec:mass-norm}
+
+For any smooth multispecies solution $(f_\alpha, E, B)$ on $[0, t_*]$ with compactly supported particle densities and $(E, B) \in C_b^\infty \cap C([0, t_*]; L^2(\R^3))$, define the nonnegative energy density and Poynting--kinetic flux:
+\begin{align}
+  U(t, x) &:= \frac{|E(t, x)|^2 + |B(t, x)|^2}{2} + \sum_{\alpha=1}^N \int_{\R^3} q_\alpha(v) f_\alpha(t, x, v)\,dv, \label{eq:U}\\
+  S(t, x) &:= E(t, x) \times B(t, x) + \sum_{\alpha=1}^N \int_{\R^3} q_\alpha(v) u_\alpha(v) f_\alpha(t, x, v)\,dv. \label{eq:S}
+\end{align}
+
+\begin{lemma}[Multispecies energy and backward light-cone flux bound]\label{lem:energy}
+Set $\E(t) := \int_{\R^3} U(t, x)\,dx$, $\E_0 := \E(0) < \infty$, and $\Lext(T) := \frac{\emax}{\mmin} \sup_{t \in [0, T]} \|E_\ext(t)\|_{L^\infty_x}$. Then $|S| \le U$ pointwise. For every $T > 0$, every $0 \le t \le t_* \le T$, and every $x \in \R^3$,
+\begin{equation}\label{eq:energy-gronwall}
+  \E(t) \le \E_0 e^{\Lext(T) t} \le \E_0 e^{\Lext(T) T} =: \E_*(T),
+\end{equation}
+\begin{equation}\label{eq:cone-flux}
+  \int_0^t \int_{S^2} r^2 \left( G(s, x - r n)^2 + \sum_{\alpha=1}^N \int_{\R^3} q_\alpha(v) d_\alpha(n, v) f_\alpha(s, x - r n, v)\,dv \right) dn\,ds
+  \le 4 \E_*(T)\bigl(1 + \Lext(T) T\bigr),
+\end{equation}
+where $r = t - s$, $d_\alpha(n, v) = 1 - n \cdot u_\alpha(v)$, and $G = |E + n \times B| + |n \cdot B|$. If $E_\ext \equiv 0$, then $\E(t) \equiv \E_0$.
+\end{lemma}
+
+Lemma~\ref{lem:energy} follows from the local energy balance identity
+\begin{equation}\label{eq:energy-local}
+  \partial_t U + \nabla_x \cdot S = \sum_{\alpha=1}^N e_\alpha E_\ext \cdot \int_{\R^3} u_\alpha(v) f_\alpha\,dv,
+\end{equation}
+integrated over $\R^3$ and over the backward light cone (verified in Appendix~\ref{app:mollify}).
+
+\textbf{Exact mass normalization~\cite[(1.1)]{Kri26}.} To use the unit-mass dyadic partitions and exponent tables of~\cite{OAI26} for arbitrary species masses (with $\hat{q}(\hat{v}) \ge 1$ and $p\theta \ge 1$ even when $\mmin < 1$), we change variables in Sections~\ref{sec:tail}--\ref{sec:bootstrap}:
+\begin{equation}\label{eq:mass-norm}
+\begin{aligned}
+  \hat{v} := \frac{v}{m_\alpha}, \qquad
+  \hat{f}_\alpha(t, x, \hat{v}) &:= m_\alpha^3 f_\alpha(t, x, m_\alpha \hat{v}), \qquad
+  \lambda_\alpha := \frac{e_\alpha}{m_\alpha}, \\
+  \hat{q}(\hat{v}) := \sqrt{1 + |\hat{v}|^2} &= \frac{q_\alpha(v)}{m_\alpha} \ge 1, \qquad
+  u(\hat{v}) := \frac{\hat{v}}{\hat{q}(\hat{v})}.
+\end{aligned}
+\end{equation}
+Since $\hat{f}_\alpha\,d\hat{v} = f_\alpha\,dv$, we retain $\rho = \sum_\alpha e_\alpha \int \hat{f}_\alpha\,d\hat{v}$ and $j = \sum_\alpha e_\alpha \int u(\hat{v})\hat{f}_\alpha\,d\hat{v}$, with total energy $\frac{1}{2}\int(|E|^2+|B|^2)\,dx + \sum_\alpha m_\alpha \iint \hat{q}(\hat{v})\hat{f}_\alpha\,dx\,d\hat{v}$. The Vlasov equation becomes
+\begin{equation}\label{eq:vlasov-norm}
+  \partial_t \hat{f}_\alpha + u(\hat{v}) \cdot \nabla_x \hat{f}_\alpha + \lambda_\alpha \bigl(E + E_\ext + u(\hat{v}) \times (B + B_\ext)\bigr) \cdot \nabla_{\hat{v}} \hat{f}_\alpha = 0,
+\end{equation}
+with initial envelope $0 \le \hat{f}_{0,\alpha}^{(R)}(x, \hat{v}) \le \widehat{C}_0 \hat{q}(\hat{v})^{-k}$, where $\widehat{C}_0 := 2^k C_0 \mmax^3 \max(1, \mmin^{-k})$. All species share the unit-mass velocity $u(\hat{v})$, Lorentz factor $\hat{q}(\hat{v}) \ge 1$, and angular bound $1 - n\cdot u(\hat{v}) \ge (2\hat{q}(\hat{v})^2)^{-1}$. Returning to $V_\alpha = m_\alpha \widehat{V}_\alpha$ scales a uniform bound on $|\widehat{V}_\alpha(t, z) - \hat{v}_\inp|$ by at most $\mmax$.
+
+Along a receiver characteristic $(X_\beta(t), \widehat{V}_\beta(t))$ of species $\beta$, linearity of Maxwell's equations splits the normalized acceleration as
+\begin{equation}\label{eq:accel-split}
+  K_\beta(t) = \lambda_\beta \bigl(E_\homog + u_\beta \times B_\homog\bigr)(t, X_\beta(t))
+  + \lambda_\beta \bigl(E_\ext + u_\beta \times B_\ext\bigr)(t, X_\beta(t))
+  + \sum_{\alpha=1}^N \lambda_\beta e_\alpha K_{\beta,\alpha}(t),
+\end{equation}
+where $K_{\beta,\alpha}(t)$ is the unit-mass Glassey--Strauss retarded force of species $\alpha$ on $(X_\beta(t), \widehat{V}_\beta(t))$. As in~\cite{OAI26,Kri26}, integrating along a source trajectory rewrites the singular acceleration kernel as a time derivative plus lower-order terms, so the source acceleration cancels. Since~\eqref{eq:mass-norm} puts every species on the same unit-mass relation $|u|^2 = 1 - \hat{q}^{-2}$, we retain this identity for arbitrary charges and external fields.
+
+\begin{proposition}[Multispecies signed-cancellation invariance]\label{prop:signed}
+In variables~\eqref{eq:mass-norm}--\eqref{eq:vlasov-norm}, fix a species pair $(\beta, \alpha) \in \{1, \dots, N\}^2$. Let $(Y_\alpha(s), \widehat{V}_\alpha(s))$ be a retarded source trajectory of species $\alpha$ with velocity $u = u(\widehat{V}_\alpha(s))$, Lorentz factor $\hat{q} = \hat{q}(\widehat{V}_\alpha(s)) \ge 1$, and deficit $d = 1 - n \cdot u$. Set $a(t) = u(\widehat{V}_\beta(t))$, $\hat{q}_{\beta, X}(t) = \hat{q}(\widehat{V}_\beta(t)) \ge 1$, and $D = 1 - n \cdot a$. With $H := (D\,\Id + n \otimes a)/D$ and $g := (u - n)/d$ (so $H g = k_0 / d$), at any non-tip point of the retarded branch, the combined interior source-acceleration and transport kernel $K = -\frac{H}{r} \partial_s^{(u)} g - \frac{k_0}{r^2 \hat{q}^2 d^2}$ (in label measure $ds\,\hat{f}_{0,\alpha}(z)\,dz$, dropping $1/(4\pi)$) obeys the unit-mass identity of~\cite[Lemma~6.1]{OAI26} and~\cite[p.~4]{Kri26}:
+\begin{equation}\label{eq:signed-id}
+  K = -\left(\frac{k_0}{r d}\right)' + \frac{e}{r^2 D^2}\left(\frac{n}{\hat{q}_{\beta, X}^2 D} - a\right) + \frac{n (a_t \cdot k_0)}{r D^2}.
+\end{equation}
+Here $k_0 = u - (e/D) n$, the unsubscripted scalar $e := 1 - a \cdot u$ is the kinematic factor (distinct from the charges $e_\alpha$), and primes differentiate along the retarded species-$\alpha$ branch. The species-$\alpha$ source acceleration $b_\alpha = u' = \hat{q}^{-1}(\Id - u \otimes u)\lambda_\alpha(E + E_\ext + u \times (B + B_\ext))$ cancels out of the two undifferentiated terms identically, regardless of the signs of $e_\alpha$ and $e_\beta$.
+\end{proposition}
+
+We prove Proposition~\ref{prop:signed} in Appendix~\ref{app:mollify} directly from~\cite[Lemma~6.1]{OAI26}.
+
+\subsection{Fixed-\texorpdfstring{$R$}{R} Local Theory and Initial-Cone Bounds}\label{subsec:fixedR}
+
+\begin{proposition}[Fixed-$R$ smooth multispecies local existence and bounded-momentum continuation]\label{prop:fixedR}
+For each $R \ge 1$, the smooth datum $(f_{0,\alpha}^{(R)}, E_0^{(R)}, B_0^{(R)})$ of~\eqref{eq:f0R}--\eqref{eq:EB0R} ($f_{0,\alpha}^{(R)} \in C_c^\infty(\R^6)$) and $(E_\ext, B_\ext) \in C_b^\infty([0,\infty)\times\R^3; \R^6)$ generate a unique smooth classical solution $(f_\alpha^{(R)}, E^{(R)}, B^{(R)})$ on a maximal interval $[0, T_{\max}^{(R)})$ with $T_{\max}^{(R)} > 0$. On each compact subinterval $[0, t_*] \subset [0, T_{\max}^{(R)})$, the particle densities remain compactly supported in phase space and $(E^{(R)}, B^{(R)}) \in C_b^\infty([0, t_*]\times\R^3) \cap C([0, t_*]; H^s(\R^3))$ for all $s \ge 0$. If $T_{\max}^{(R)} < \infty$, then
+\begin{equation}\label{eq:continuation}
+  \limsup_{t \uparrow T_{\max}^{(R)}} \max_{1 \le \alpha \le N} \sup_{(x, v) \in \supp f_\alpha^{(R)}(t)} |v| = +\infty.
+\end{equation}
+\end{proposition}
+
+We prove Proposition~\ref{prop:fixedR} in Appendix~\ref{app:fixedR} by adapting the $H^s$ iteration of~\cite{OAI26,Kri26} to bounded external fields.
+
+Next, we replace the compact-velocity-support boundary estimates of~\cite[pp.~10 and~28]{OAI26} by a uniform spherical integral needing only $k > 3$.
+
+\begin{lemma}[Uniform-in-$R$ homogeneous wave and initial-cone boundary bounds for $k > 3$]\label{lem:init-cone}
+Under the hypotheses of Lemma~\ref{lem:mollify} with $k > 3$, there exists $C_\init < \infty$ independent of $R \ge 1$ such that for all $t \in [0, T_0]$ and $x \in \R^3$:
+\begin{enumerate}
+\item $|E^{\fr,(R)}(t, x)| + |B^{\fr,(R)}(t, x)| \le C_\init$.
+\item The retarded initial-sphere terms~\cite[(3.8)]{OAI26} obey $|E^{\bd,(R)}(t, x)| + |B^{\bd,(R)}(t, x)| \le C_\init\, t$.
+\item For every species pair $(\beta, \alpha)$, every receiver characteristic $X_\beta$, every interval $J \subset [0, t_*]$, every Lipschitz weight $0 \le \psi \le 1$ vanishing at $\partial J$, every cutoff sum $0 \le \chi \le 1$, and every $C^1$ matrix $\Pi$ with $\|\Pi\|_{L^\infty} \le 2$, the initial-cone boundary term $B_{0,\beta,\alpha}^{(R)}$ of~\cite[Proposition~6.3, (6.18)]{OAI26} satisfies
+\begin{equation}\label{eq:init-cone}
+  |B_{0,\beta,\alpha}^{(R)}| \le C_\init \int_J |\psi(t_0)|\,dt_0.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows from Kirchhoff's formula and~\eqref{eq:cb1-R}. For parts~(2)--(3), work in mass-normalized variables~\eqref{eq:mass-norm}. Fix $n_0 \in S^2$ and $\hat{v}_0 \in \R^3$, and write $u_0 = u(\hat{v}_0)$ and $d_0 = 1 - n_0 \cdot u_0$. From $2 d_0 = |n_0 - u_0|^2 + \hat{q}(\hat{v}_0)^{-2}$, we have $|n_0 - u_0|/d_0 \le \sqrt{2}\, d_0^{-1/2}$. For any receiver velocity $a = u(\widehat{V}_\beta(t_0))$ with $|a| < 1$, let $D = 1 - n_0 \cdot a$, $e = 1 - a \cdot u_0$, and $k_0 = u_0 - (e/D) n_0$. We rewrite
+\begin{equation}\label{eq:Dk0}
+  D k_0 = D(u_0 - n_0) + \bigl(a \cdot (u_0 - n_0)\bigr) n_0
+  \qquad \Longrightarrow \qquad
+  \frac{|D k_0|}{d_0} \le \frac{3 |u_0 - n_0|}{d_0} \le \frac{3\sqrt{2}}{\sqrt{d_0}}.
+\end{equation}
+At fixed radius $\rho = |\hat{v}_0| > 0$, we integrate in the polar angle $\vartheta = \angle(\hat{v}_0, n_0)$ and obtain
+\begin{equation}\label{eq:sphere-half}
+  \int_{S^2} \frac{d\omega}{\sqrt{1 - |u_0|\cos\vartheta}}
+  = 2\pi \int_{-1}^{1} \frac{ds}{\sqrt{1 - |u_0| s}}
+  = \frac{8\pi}{\sqrt{1 + |u_0|} + \sqrt{1 - |u_0|}} \le 8\pi.
+\end{equation}
+Integrating against $0 \le \hat{f}_{0,\alpha}^{(R)}(y_0, \hat{v}_0) \le \widehat{C}_0 \hat{q}(\hat{v}_0)^{-k}$ for $k > 3$, we have
+\begin{equation}\label{eq:theta-k}
+  \int_{\R^3} \frac{\hat{f}_{0,\alpha}^{(R)}(y_0, \hat{v}_0)}{\sqrt{1 - n_0 \cdot u(\hat{v}_0)}}\,d\hat{v}_0
+  \le 8\pi \widehat{C}_0 \int_0^\infty \frac{\rho^2}{(1 + \rho^2)^{k/2}}\,d\rho
+  =: \Theta_k \widehat{C}_0 < \infty,
+\end{equation}
+uniformly in $y_0 \in \R^3$, $n_0 \in S^2$, and $R \ge 1$. Substituting~\eqref{eq:theta-k} into~\cite[(3.8)]{OAI26} proves part~(2). Substituting~\eqref{eq:Dk0} and~\eqref{eq:theta-k} into the initial-cone change of variables $y_\inp = X_\beta(t_0) - t_0 n$ of~\cite[p.~28]{OAI26} (with Jacobian $t_0^2 D$) yields~\eqref{eq:init-cone}.
+\end{proof}
+
+\subsection{External Field Norm and Constant Dependence}\label{subsec:oai-audit}
+
+Define the finite-horizon external field norm
+\begin{equation}\label{eq:Mext}
+  \Mext(T_0) := \frac{\emax}{\mmin} \sup_{t \in [0, T_0]}\bigl(\|E_\ext(t)\|_{L^\infty_x} + \|B_\ext(t)\|_{L^\infty_x}\bigr).
+\end{equation}
+In Sections~\ref{sec:tail}--\ref{sec:bootstrap}, all constants from~\cite{OAI26} depend only on $T_0, \E_*(T_0), \widehat{C}_0, \Lext(T_0), \Mext(T_0)$, and $(M, A)$, and never on $R$ or the spatial support diameter; see Appendix~\ref{app:oai-audit}.
+
+\section{Tail Suppression for High-Momentum Bins}\label{sec:tail}
+
+Throughout Sections~\ref{sec:tail}--\ref{sec:bootstrap}, we work in mass-normalized variables~\eqref{eq:mass-norm}--\eqref{eq:vlasov-norm} and write $v, q, f_\alpha, V_\alpha$ for $\hat{v}, \hat{q}, \hat{f}_\alpha, \widehat{V}_\alpha$. Fix $T_0 > 0$, $R \ge 1$, and a compact subinterval $[0, t_*] \subset [0, \min(T_0, T_{\max}^{(R)}))$. We suppress the superscript $(R)$ while tracking that every quantitative constant stays independent of $R$ and $t_*$.
+
+Before introducing the dyadic ceiling $P$, we recall the retarded-force setup of~\cite[\S\S4--5]{OAI26}. Along a receiver trajectory $(X_\beta(t), V_\beta(t))$ of species $\beta$, the retarded force $K_{\beta,\alpha}(t)$ from species $\alpha$ integrates over the backward light cone $y = X_\beta(t) - r n$ ($r = t - s$, $n \in S^2$). Its integrand is bounded by four Glassey--Strauss majorants from~\cite[p.~20]{OAI26} plus the external magnetic remainder from $|B + B_\ext| \le |B| + \mmin\Mext(T_0)/\emax$:
+\[
+  T_r = \frac{f_\alpha}{r^2 p^2 \theta^2}, \quad
+  T_\perp = \frac{f_\alpha \phi}{r^2 p^2 \theta^3}, \quad
+  S_g = \frac{f_\alpha \phi G_\tot}{r p \theta^2}, \quad
+  S_b = \frac{f_\alpha \phi |B|}{r p}, \quad
+  S_{b,\ext} = C\Mext(T_0)\frac{f_\alpha \phi}{r p}.
+\]
+Here $\theta \asymp \sqrt{d/2}$, $\phi \asymp \sqrt{D/2}$, and $\sigma \asymp \sqrt{e/2}$ measure the angles between $n$, the source velocity $u$, and the receiver velocity $a$. The \emph{small sector} is the resonant cone $\theta < \kappa\phi$ ($\kappa > 0$ small), the \emph{remaining sector} is $\theta \ge \kappa\phi$, and $\Mcal$ denotes the bin hit measure controlled by total energy via~\cite[Lemma~4.1]{OAI26}.
+
+Unbounded momentum tails introduce three extra pieces: high-momentum source bins $p > P$, fast receivers $w > P$ (where $\phi \gtrsim 1/w$ produces $\log w$ dyads), and the cutoff overlap $p = P \to 2P$. We handle them in Sections~\ref{sec:tail}--\ref{sec:bulk}.
+
+Define the maximal global normalized momentum displacement across all species and all phase-space characteristics $z = (y_\inp, v_\inp) \in \R^6$ on $[0, t_*]$:
+\begin{equation}\label{eq:D-tstar}
+  D(t_*) := \sup_{0 \le t \le t_*} \sup_{1 \le \alpha \le N} \sup_{z \in \R^6} \bigl|V_\alpha(t, z) - v_\inp\bigr| < \infty.
+\end{equation}
+Pick any dyadic ceiling $P = 2^m$ satisfying
+\begin{equation}\label{eq:P-choice}
+  P \ge 1024\bigl(1 + D(t_*)\bigr), \qquad L := \log(2 + P).
+\end{equation}
+For any dyadic receiver energy scale $w = 2^j \ge 1$, set
+\begin{equation}\label{eq:w-tilde}
+  \tilde{w} := \min(w, P), \qquad S(\tilde{w}) := \frac{P^2 L}{\tilde{w}}.
+\end{equation}
+Fix a receiver characteristic $(X_\beta(t), V_\beta(t))$ of species $\beta$, a closed interval $J \subset [0, \tau] \subset [0, t_*]$ of length at most $I$ obeying
+\begin{equation}\label{eq:I-bound}
+  0 < I \le \min\bigl(1, (\tilde{w}/P)^2\bigr) = (\tilde{w}/P)^2,
+\end{equation}
+and any measurable set $T \subset \{t \in J : w/8 \le q(V_\beta(t)) \le 8 w\}$. We use the unit-mass dyadic retarded phase-space partition of~\cite[\S4.1]{OAI26}, with small fixed $\kappa > 0$ as in~\cite[p.~14]{OAI26}: $r / H_0 \asymp h$ ($H_0 = \max(1, T_0)$), $\sqrt{d/2} \asymp \theta$, $\sqrt{D/2} \asymp \phi$, $\sqrt{e/2} \asymp \sigma$, and $q(v) \in [p/128, p/32]$ with $p = 64\cdot 2^\ell$ ($\ell \ge 0$). We call bins with $64 \le p \le P$ \emph{bulk bins} and bins with $p > P$ \emph{tail bins}. Since $q(v) \ge 1$ in normalized variables, every dyadic bin satisfies $p\theta \ge 1$.
+
+For any source particle $(s, y, v)$ of species $\alpha$ in a tail bin $p > P$, its initial normalized momentum $v_\inp = V_\alpha(0; s, y, v)$ obeys
+\begin{equation}\label{eq:tail-qinit}
+  q(v_\inp) \ge q(v) - |v - v_\inp| \ge \frac{p}{128} - D(t_*) \ge \frac{p}{128} - \frac{P}{1024} \ge \frac{p}{256}.
+\end{equation}
+By Liouville conservation and~\eqref{eq:tail-R}, we have pointwise on every tail bin $p > P$,
+\begin{equation}\label{eq:tail-f}
+  0 \le f_\alpha(s, y, v) \le C_1 p^{-k}, \qquad C_1 := 256^k \widehat{C}_0.
+\end{equation}
+
+\begin{lemma}[Unconditional Tail-Suppression Lemma, valid for every $k > 2$]\label{lem:tail}
+Assume~\eqref{eq:energy-init}--\eqref{eq:tail-init} with $k > 2$ and~\eqref{eq:P-choice}. For every species pair $(\beta, \alpha)$, receiver scale $w \ge 1$, $I \in (0, 1]$, measurable set $T \subset J$, and $R \ge 1$, with no bootstrap assumption on tail particles, the total absolute retarded force from tail source bins $p > P$ (including $S_{b,\ext}$) obeys
+\begin{equation}\label{eq:tail-bound}
+  \int_T \bigl|K_{\beta,\alpha}^\tail(t)\bigr|\,dt \le C_\tail\, \sqrt{I}\, P^{-\delta(k)}, \qquad \delta(k) := \frac{k - 2}{2} > 0,
+\end{equation}
+where $C_\tail$ depends only on $k, C_0, \overline{\Hcal}_0, T_0, \mmin, \mmax, \emax, N, \Lext(T_0)$, and $\Mext(T_0)$, independent of $R, P, w, I, M$, and $A$.
+\end{lemma}
+
+By~\eqref{eq:tail-f}, every tail bin $p > P$ carries an extra factor $p^{-k}$. Balancing the near and far bounds against~\cite[Lemma~4.1]{OAI26} alone gives decay at least $P^{-(k-2)/2}$ across $T_r, T_\perp, S_g, S_b$, and $S_{b,\ext}$. We verify all eight cases in Appendix~\ref{app:tail}.
+
+\section{Bulk Closure Across All Receiver Scales}\label{sec:bulk}
+
+\subsection{The Extended Simultaneous Multispecies Bootstrap Assumption}\label{subsec:boot-hyp}
+
+Fix $P \ge P_0$ satisfying~\eqref{eq:P-choice} on $[0, t_*]$ and fix $\tau \in [0, t_*]$. Our simultaneous multispecies bootstrap hypothesis on $[0, \tau]$ asks that for every species $\beta \in \{1, \dots, N\}$, every characteristic $(X_\beta, V_\beta)$ starting from any $z \in \R^6$, every dyadic scale $w = 2^j \ge 1$ (with $\tilde{w} = \min(w, P)$ and $S(\tilde{w}) = P^2 L / \tilde{w}$), and every closed interval $[t_1, t_2] \subset [0, \tau]$ of length $I = t_2 - t_1 \le 1$ on which $w/8 \le q(V_\beta(t)) \le 8w$ throughout,
+\begin{equation}\label{eq:boot-hyp}
+  \bigl|V_\beta(t_2) - V_\beta(t_1)\bigr| \le B_{\tilde{w}}(I) := M P \sqrt{I} + A I S(\tilde{w}).
+\end{equation}
+Here $M P\sqrt{I}$ bounds short intervals and $A I S(\tilde{w}) = A I P^2 L/\tilde{w}$ bounds resonant intervals. For $w \le P$, we have $\tilde{w} = w$ and~\eqref{eq:boot-hyp} matches~\cite[(2.2)]{OAI26} on $I \le 1$. For $w > P$, we set $\tilde{w} = P$; then $I \le 1 = (\tilde{w}/P)^2$ and $m := \min(p, w) = p = \min(p, \tilde{w})$ for every bulk bin $p \le P$.
+
+\subsection{Polar-Cap Lumping Lemma for Ultra-Small Receiver Angles}\label{subsec:polar-cap}
+
+For a fast receiver $w > P$, dyadic splitting down to $\phi \sim 1/w$ produces $\log w$ dyads. Since $\theta \ge 1/p \ge 1/P$ on every bulk bin, we stop the $\phi$-split at $\phi = c_*/P$ and treat the polar cap as one region.
+
+\begin{lemma}[Polar-Cap Lumping Lemma for bulk sources $64 \le p \le P$ and $w > P$]\label{lem:polar-cap}
+Assume~\eqref{eq:boot-hyp} on $[0, \tau]$ and take $w > P$ (so $\tilde{w} = P$ and $I \le 1$). Fix $c_* := 1/4$, and split the receiver-angle range into the standard range $\phi \ge c_*/P$ (at most $C L$ dyadic bins) and the polar cap $\Ccal_P := \{D_\beta \le 8 c_*^2 / P^2\}$, which contains every dyadic bin with $\phi < c_*/P$. Then:
+\begin{enumerate}
+\item \emph{(Empty small sector on $\Ccal_P$)} For every bulk source bin $64 \le p \le P$, we have $\theta \ge 1/p \ge 1/P = 4 c_*/P$, so every bin with $\phi < c_*/P$ lies inside the remaining sector $\theta \ge \kappa\phi$ ($\kappa \le 1/4$) with $\sigma \asymp \theta$ and $\nu \asymp \theta$.
+\item \emph{(Geometric convergence for $T_r$, $T_\perp$, and $S_g$ on $\phi < c_*/P$)} Summing the bulk estimates over all $\phi < c_*/P$ and $64 \le p \le P$ (including all exceptional deficit bins) yields at most $C\bigl(P\sqrt{I} + (M + \sqrt{A}) I S(P)\bigr)$ with no $\log w$ loss.
+\item \emph{(Single-cap near bound for $S_b$ on $\Ccal_P$)} Lumping the entire polar cap $\Ccal_P$ into a single angular region without dyadic splitting in $\phi < c_*/P$, we have
+\begin{equation}\label{eq:polar-cap}
+  \sum_{64 \le p \le P} \sum_{\theta \le 1} \sum_{h \le 2} \int_{\Ccal_P} S_b\, r^2\,dt\,ds\,dn \le C P \sqrt{I}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+We prove Lemma~\ref{lem:polar-cap} in Appendix~\ref{app:polar-cap}.
+
+\subsection{Unified Direct Bounds, Direction Changes, and Weighted Signed Impulse}\label{subsec:unified-bulk}
+
+From Lemma~\ref{lem:tail} ($p > P$), Lemma~\ref{lem:polar-cap} ($\phi < c_*/P$), Appendix~\ref{subsec:ext-mag} ($S_{b,\ext} \le C \Mext(T_0) I P^{2/3} \le C \Mext(T_0) P \sqrt{I}$), and~\cite[Proposition~5.1]{OAI26} ($\phi \ge c_*/P$, at most $C L$ dyads), we obtain the direct bound in Proposition~\ref{prop:direct}. We then use Lemma~\ref{lem:dir-occ} to bound direction changes and occupation on resonant small-sector bins, and apply Proposition~\ref{prop:signed-impulse} to cancel the $\sqrt{\tilde{w}}$ factor (including the $p = P \to 2P$ overlap). We give the proofs for $w > P$ and $p = P \to 2P$ in Appendices~\ref{app:direct}--\ref{app:signed-impulse}.
+
+\begin{proposition}[Unified direct and absolute force bounds for all $w \ge 1$]\label{prop:direct}
+Assume~\eqref{eq:boot-hyp} on $[0, \tau]$, and let $T \subset J \subset [0, \tau]$ satisfy~\eqref{eq:I-bound} with $w/8 \le q(V_\beta) \le 8w$ on $T$. Set $B(I, \tilde{w}) := P\sqrt{I} + (M + \sqrt{A}) I S(\tilde{w})$. The combined integral over $T$ of the initial-data terms, external force, all tail bins $p > P$, and bulk ($p \le P$) contributions of $T_r$, $T_\perp$, $S_b$, $S_{b,\ext}$, and remaining-sector $S_g$ is at most $C B(I, \tilde{w})$. Moreover, the full absolute force satisfies
+\begin{equation}\label{eq:abs-force}
+  \int_T \bigl|K_\beta(t)\bigr|\,dt \le C \sqrt{\tilde{w}}\, B(I, \tilde{w}).
+\end{equation}
+\end{proposition}
+
+\begin{lemma}[Direction changes and improved occupation for all $w \ge 1$]\label{lem:dir-occ}
+Assume~\eqref{eq:boot-hyp} on $[0, \tau]$.
+\begin{enumerate}
+\item \emph{(Direction changes)} For any species $\beta$, any dyad $w \ge 1$ with $\tilde{w} \ge P^{3/5}$, any closed interval $J \subset [0, \tau]$ of length at most $(\tilde{w}/P)^2$ with $w/8 \le q(V_\beta) \le 8w$ on $J$, any $\delta \in [\tilde{w}^{-3/5}, \tilde{w}^{-1/10}]$, and $P \ge P_*(M, A)$, the number of first-exit intervals of chordal direction change $\delta$ for $\xi = V_\beta/|V_\beta|$ on $J$ is at most $C(M, A) L^6 / \delta$.
+\item \emph{(Improved occupation)} For any bulk small-sector bin ($64 \le p \le P$, $\theta < \kappa\phi$) obeying
+\begin{equation}\label{eq:imp-range}
+  p, \tilde{w} \ge P^{7/10}, \qquad j^{-49/100} \le \phi \le j^{-4/25} \qquad (j = p, \tilde{w}),
+\end{equation}
+and any $J \subset [0, \tau]$ of length at most $I \le (\tilde{w}/P)^2$, with $m = \min(p, \tilde{w}) = \min(p, w)$, $I_m^0 = (m/P)^2$, and $\beta_0 = 29/25$, we have for $P \ge P_*(M, A)$:
+\begin{equation}\label{eq:imp-occ}
+  \Mcal \le C \frac{h}{p} \phi^{-\beta_0} \max\Bigl(1,\; \frac{I}{I_m^0},\; \frac{h}{I_m^0}\Bigr),
+\end{equation}
+with $C$ independent of $M, A, R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proposition}[Receiver-coefficient selection, bulk/tail transition, and weighted signed impulse for all $w \ge 1$]\label{prop:signed-impulse}
+Assume~\eqref{eq:boot-hyp} on $[0, \tau]$. Let $J = [t_1, t_2] \subset [0, \tau]$ have length $I \le (\tilde{w}/P)^2$ with $w/8 \le q(V_\beta) \le 8w$ on $J$, and let $0 \le \psi \le 1$ be the endpoint-zero Lipschitz ramp function of~\cite[\S8.4]{OAI26} with ramp fraction $\eta \in (0, 1/2)$. For $P \ge P_*(M, A)$,
+\begin{equation}\label{eq:signed-impulse}
+  \Bigl|\int_J \psi(t) K_\beta(t)\,dt\Bigr|
+  \le C_\eta \Bigl(P \sqrt{I} + \bigl(M + \sqrt{A}\bigr) I S(\tilde{w})\Bigr),
+\end{equation}
+where $C_\eta$ is independent of $R, P, w, I, M, A$.
+\end{proposition}
+
+\section{Bootstrap Closure and Ball-Exit Doubling}\label{sec:bootstrap}
+
+\subsection{Uniform-in-\texorpdfstring{$R$}{R} Bootstrap Closure and Ball-Exit Doubling}\label{subsec:boot-close}
+
+When $D^{(R)}(t)$ doubles from $2^{n-1}$ to $2^n$, a particle starting at large $|v_\inp|$ may slow down through small energies $q \ll 2^n$, where $S(\tilde{w}) = P^2 L/\tilde{w}$ degrades. To prevent this, we use a Ball-Exit Lemma below: any continuous path in $\R^3$ traveling at least $\frac{7}{8}\cdot 2^{n-1}$ travels distance at least $2^{n-3}$ on a subinterval outside $\{|v| \le 2^{n-4}\}$. On that subinterval we have $q \ge 2^{n-4}$, so each doubling of $D^{(R)}$ takes time at least $c_0/(n+1)$.
+
+\begin{theorem}[Uniform-in-$R$ global momentum-displacement ceiling $\Dcal(T_0)$ for all $k > 3$]\label{thm:bootstrap}
+Let $(f_{0,\alpha}, E_0, B_0)$ be a $k$-admissible datum ($k > 3$) with $f_{0,\alpha} \in C^1(\R^6)$ and $\sup_{x \in \R^3} \int_{\R^3} |\nabla_x f_{0,\alpha}(x, v)|\,dv < \infty$, paired with $(E_\ext, B_\ext) \in C_b^\infty([0,\infty)\times\R^3; \R^6)$ and $\rho_\bg \equiv 0$ after Lemma~\ref{lem:bg}. Let $(f_{0,\alpha}^{(R)}, E_0^{(R)}, B_0^{(R)})$ be the smooth mollified approximants of~\eqref{eq:f0R}--\eqref{eq:EB0R}. For every finite horizon $T_0 > 0$, there exist constants $M, A \ge 1$, $P_0 \ge 1024$, and $\Dcal(T_0) < \infty$, independent of $R \ge 1$, such that every smooth approximant $(f_\alpha^{(R)}, E^{(R)}, B^{(R)})$ exists globally on $[0, \infty)$ ($T_{\max}^{(R)} = \infty$) and satisfies:
+\begin{enumerate}
+\item \emph{(Uniform signed-increment bound in mass-normalized variables)} For every $R \ge 1$, $t_* \in [0, T_0]$, dyadic $P \ge P_0$ obeying~\eqref{eq:P-choice} on $[0, t_*]$, species $\beta$, characteristic $z \in \R^6$, dyad $w \ge 1$, and $[t_1, t_2] \subset [0, t_*]$ of length $I \le 1$ on which $w/8 \le \hat{q}(\widehat{V}_\beta^{(R)}) \le 8w$, inequality~\eqref{eq:boot-hyp} holds.
+\item \emph{(Uniform global momentum-displacement ceiling in physical variables)} For every $R \ge 1$,
+\begin{equation}\label{eq:disp-phys}
+  \sup_{0 \le t \le T_0} \sup_{1 \le \alpha \le N} \sup_{z \in \R^6} \bigl|V_\alpha^{(R)}(t, z) - v_\inp\bigr| \le \Dcal(T_0) < \infty.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We pass to the mass-normalized variables~\eqref{eq:mass-norm}.
+
+\emph{Strict improvement and continuity closure.} Restoring the two $\eta I$-ramps in Proposition~\ref{prop:signed-impulse} and choosing $\eta \in (0, 1/2)$, $M, A, P_0$ independent of $R$ and $t_*$ shrinks the right-hand side of~\eqref{eq:boot-hyp} to $\frac{1}{4} B_{\tilde{w}}(I)$, closing part~(1) on $[0, t_*]$ by the continuity argument of~\cite[\S9, p.~41]{OAI26} using the finite fixed-$R$ force bound $C_*(R) < \infty$ (the explicit parameter choices and $C_*(R)$ appear in Appendix~\ref{app:boot-step1}).
+
+\emph{Ball-Exit Lemma and doubling-time divergence.} Let $\gamma \colon [s, t] \to \R^3$ be continuous with $|\gamma(t) - \gamma(s)| \ge \frac{7}{8}\cdot 2^{n-1}$ for some $n \ge 5$, and set $B := \{|v| \le 2^{n-4}\}$, which has diameter $2^{n-3}$. If $\gamma([s, t])$ avoids $B$, set $[a, b] := [s, t]$. Otherwise, let $\alpha_0$ and $\beta_0$ be the first and last hitting times of $B$. By the triangle inequality,
+\[
+  |\gamma(\alpha_0) - \gamma(s)| + |\gamma(t) - \gamma(\beta_0)|
+  \ge \frac{7}{8}\cdot 2^{n-1} - 2^{n-3} = \frac{5}{8}\cdot 2^{n-1} > 2^{n-2}.
+\]
+Hence one of the two subintervals $[a, b] \subset [s, t]$ obeys $|\gamma(b) - \gamma(a)| \ge 2^{n-3}$ and $|\gamma(\zeta)| \ge 2^{n-4}$ throughout $[a, b]$.
+
+Let $n_0 \ge 5$ be the smallest integer with $2048\cdot 2^{n_0} \ge P_0$ (independent of $R$). Since $2^{n_0} \ge 32 > 1$, we have $2048\cdot 2^n \ge 1024(1 + 2^n)$ for every $n \ge n_0$. Fix $t_* \in [0, \min(T_0, T_{\max}^{(R)}))$ and suppose $D^{(R)}(t_*) \ge 2^{N_*}$ for an integer $N_* > n_0$. Since $D^{(R)}(0) = 0$ and $D^{(R)}$ is $C_*(R)$-Lipschitz on $[0, t_*]$, for each $n \in \{n_0, \dots, N_*\}$ we let $t_n \in (0, t_*]$ be the first time with $D^{(R)}(t_n) = 2^n$. For each $n \in \{n_0 + 1, \dots, N_*\}$, pick a species $\beta_n$ and characteristic $z_n \in \R^6$ with $|V_{\beta_n}^{(R)}(t_n, z_n) - v_\inp| \ge 2^n - 2^{n-4}$. Let $s_n \in [t_{n-1}, t_n)$ be the last time before $t_n$ when $|V_{\beta_n}^{(R)}(s_n, z_n) - v_\inp| = 2^{n-1}$. Applying the Ball-Exit Lemma on $[s_n, t_n]$, we find $[a_n, b_n] \subset [s_n, t_n]$ such that
+\[
+  \bigl|V_{\beta_n}^{(R)}(b_n, z_n) - V_{\beta_n}^{(R)}(a_n, z_n)\bigr| \ge 2^{n-3}, \qquad
+  q\bigl(V_{\beta_n}^{(R)}(\zeta, z_n)\bigr) \ge 2^{n-4} \quad \forall\,\zeta \in [a_n, b_n].
+\]
+
+Set $q_{\min} := \min_{\zeta \in [a_n, b_n]} q(V_{\beta_n}^{(R)}(\zeta, z_n)) \ge 2^{n-4}$, attained at $\zeta_0$, and pick the dyad $w = 2^j$ with $w/2 \le q_{\min} < w$ (so $w > 2^{n-4}$). If $q \le 4w$ on all of $[a_n, b_n]$, set $[a_n', b_n'] := [a_n, b_n]$. Otherwise, stop at the first time $\zeta_1$ moving left or right from $\zeta_0$ where $q = 4w$. In either case, we have $w/2 \le q \le 4w$ on $[a_n', b_n']$ and $|V_{\beta_n}^{(R)}(b_n', z_n) - V_{\beta_n}^{(R)}(a_n', z_n)| \ge \min(2^{n-3}, 3w) > 2^{n-4}$. Set $\Delta_n := b_n' - a_n' \le t_n - t_{n-1}$. If $\Delta_n \le 1$, we apply part~(1) on $[0, t_n]$ with $P := 2048\cdot 2^n \ge 1024(1 + D^{(R)}(t_n))$ and $\tilde{w} = \min(w, P) \ge 2^{n-4} = 2^{-15} P$, so $S(\tilde{w}) \le 2^{15} P L$. We obtain $2^{n-4} \le M P\sqrt{\Delta_n} + 2^{15} A P L\,\Delta_n$. Dividing by $2^n$, we have
+\begin{equation}\label{eq:doubling-time}
+  t_n - t_{n-1} \ge \Delta_n
+  \ge \min\Bigl(1,\; \frac{c_1}{M^2},\; \frac{c_2}{A \log(2 + 2048\cdot 2^n)}\Bigr)
+  \ge \frac{c_0}{n + 1},
+\end{equation}
+where $c_0 > 0$ depends only on $M$ and $A$. Summing~\eqref{eq:doubling-time} over $n = n_0 + 1, \dots, N_*$, we see that $T_0 \ge c_0 \log\bigl(\frac{N_*+2}{n_0+2}\bigr)$, so $N_* \le (n_0 + 2) e^{T_0/c_0} - 2 =: N_{\max}(T_0)$. We set $\widehat{\Dcal}(T_0) := 2^{N_{\max}(T_0) + 1}$ to bound $D^{(R)}(t_*) \le \widehat{\Dcal}(T_0)$, and pass back to physical momenta via $V_\alpha = m_\alpha \widehat{V}_\alpha$ with $\Dcal(T_0) := \mmax \widehat{\Dcal}(T_0)$. Since the physical momentum support of $f_\alpha^{(R)}$ on $[0, \min(T_0, T_{\max}^{(R)}))$ stays below $2R + 1 + \Dcal(T_0)$, Proposition~\ref{prop:fixedR} rules out blowup before $T_0$. As $T_0 > 0$ was arbitrary, we conclude $T_{\max}^{(R)} = \infty$ and~\eqref{eq:disp-phys} holds for every $R \ge 1$.
+\end{proof}
+
+\section{Uniform \texorpdfstring{$C^0$}{C0}, \texorpdfstring{$C^1$}{C1}, and \texorpdfstring{$C^\infty$}{Cinfty} Regularity}\label{sec:reg}
+
+\subsection{Uniform \texorpdfstring{$C^0$}{C0} Electromagnetic Field and Density Bounds for Every \texorpdfstring{$k > 3$}{k > 3}}\label{subsec:c0}
+
+Returning to physical momenta $v \in \R^3$, we combine Liouville conservation with Lemma~\ref{lem:mollify}~\eqref{eq:tail-R} and Theorem~\ref{thm:bootstrap}. For all $R \ge 1$, $t \in [0, T]$, and $(x, v) \in \R^6$, we have
+\begin{equation}\label{eq:f-tail-t}
+  0 \le f_\alpha^{(R)}(t, x, v)
+  \le (1 + \varepsilon_R)^k C_0 \bigl(1 + \Dcal(T)\bigr)^k \langle v \rangle^{-k}
+  \le 2^k C_0 \bigl(1 + \Dcal(T)\bigr)^k \langle v \rangle^{-k}
+  =: \widetilde{C}_0(T) \langle v \rangle^{-k}.
+\end{equation}
+Integrating~\eqref{eq:f-tail-t} over $v \in \R^3$, we obtain for every $k > 3$ and every $0 \le \theta < k - 3$,
+\begin{equation}\label{eq:rhoj-mom}
+  \sup_{R \ge 1} \sup_{t \in [0, T]}
+  \Bigl(\|\rho^{(R)}(t)\|_{L^\infty_x} + \|j^{(R)}(t)\|_{L^\infty_x}
+  + \max_{1 \le \alpha \le N} \|\langle v\rangle^\theta f_\alpha^{(R)}(t)\|_{L^\infty_x L^1_v}\Bigr)
+  \le C(T, \theta) < \infty.
+\end{equation}
+Throughout Sections~\ref{subsec:c0}--\ref{subsec:c1}, we suppress the superscript $(R)$ while tracking that every constant stays independent of $R \ge 1$. Write $K = (E, B)$ and $\widetilde{K}_\alpha(t, x, v) := e_\alpha\bigl(E + E_\ext + u_\alpha(v) \times (B + B_\ext)\bigr)$.
+
+\begin{theorem}[Uniform-in-$R$ $L^\infty$ electromagnetic field bound for every $k > 3$]\label{thm:c0-field}
+Under~\eqref{eq:disp-phys} and~\eqref{eq:f-tail-t} with $k > 3$ (and more generally for any radial envelope $f_\alpha \le a(|v|)$ with $\int_0^\infty r^2 a(r)\,dr < \infty$ once~\eqref{eq:disp-phys} holds), there exists $C_0(T) < \infty$ independent of $R \ge 1$ such that
+\begin{equation}\label{eq:c0-field}
+  \sup_{R \ge 1} \sup_{t \in [0, T]} \bigl(\|E^{(R)}(t)\|_{L^\infty_x} + \|B^{(R)}(t)\|_{L^\infty_x}\bigr) \le C_0(T).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By the Glassey--Strauss retarded representation~\cite[Theorem~3]{GS86} (written in Eulerian cone measure from~\cite[(3.9)--(3.10)]{OAI26}), we have
+\begin{equation}\label{eq:GS-rep}
+  K(t, x) = K_\homog(t, x) + \sum_{\alpha=1}^N e_\alpha \Bigl(K_{\bdry,\alpha}(t, x) + K_{T,\alpha}(t, x) + K_{S,\alpha}(t, x)\Bigr).
+\end{equation}
+Here $K_\homog$ is uniformly bounded by Lemma~\ref{lem:init-cone}(1). On the backward light cone $|y - x| = t - s$ with outward unit vector $\omega := (y - x)/(t - s) = -n \in S^2$ (so $y = x + (t - s)\omega$) and $d_\alpha := 1 + u_\alpha(v)\cdot\omega = 1 - n\cdot u_\alpha(v)$, the three retarded terms are
+\begin{align*}
+  K_{\bdry,\alpha}(t, x) &= \frac{1}{4\pi t} \int_{|y - x| = t} \int_{\R^3} H_{0,\alpha}(\omega, v) f_{0,\alpha}(y, v)\,dv\,dS(y), \\
+  K_{T,\alpha}(t, x) &= \frac{1}{4\pi} \int_0^t \int_{|y - x| = t - s} \frac{1}{(t - s)^2} \int_{\R^3} H_{T,\alpha}(\omega, v) f_\alpha(s, y, v)\,dv\,dS(y)\,ds, \\
+  K_{S,\alpha}(t, x) &= \frac{1}{4\pi} \int_0^t \int_{|y - x| = t - s} \frac{1}{t - s} \int_{\R^3} H_{S,\alpha}(\omega, v) \cdot \bigl(\widetilde{K}_\alpha f_\alpha\bigr)(s, y, v)\,dv\,dS(y)\,ds.
+\end{align*}
+Since $|\omega + u_\alpha| \le \sqrt{2 d_\alpha}$, $|\omega \times u_\alpha| \le \sqrt{2 d_\alpha}$, $1 - |u_\alpha|^2 = m_\alpha^2 q_\alpha^{-2}$, and $|(\omega + u_\alpha)\cdot(\Id - u_\alpha\otimes u_\alpha)| \lesssim \sqrt{d_\alpha}$, the kernels of~\cite[(3.10)]{OAI26} satisfy
+\begin{equation}\label{eq:GS-kernels}
+  |H_{0,\alpha}(\omega, v)| \lesssim d_\alpha^{-1/2}, \qquad
+  |H_{T,\alpha}(\omega, v)| \lesssim q_\alpha^{-2} d_\alpha^{-3/2}, \qquad
+  |H_{S,\alpha}(\omega, v)| \lesssim q_\alpha^{-1} d_\alpha^{-1}.
+\end{equation}
+We integrate over $\hat{v} \in S^2$ at fixed $\omega$ and $\rho = |v|$, where $d_\alpha \asymp \vartheta^2 + q_\alpha^{-2}$ for $\vartheta = \angle(v, -\omega)$, and obtain
+\begin{equation}\label{eq:ang-int-0}
+  \int_{S^2} d_\alpha^{-1/2}\,d\hat{v} \lesssim 1, \qquad
+  \int_{S^2} q_\alpha^{-2} d_\alpha^{-3/2}\,d\hat{v} \lesssim q_\alpha^{-1}, \qquad
+  \int_{S^2} q_\alpha^{-1} d_\alpha^{-1}\,d\hat{v} \lesssim q_\alpha^{-1} \log(2 + q_\alpha).
+\end{equation}
+Integrating against~\eqref{eq:f-tail-t} over $v \in \R^3$, we have $|K_{\bdry,\alpha}| \lesssim t$ ($k > 3$), $|K_{T,\alpha}| \lesssim t$ ($k > 2$), and $|K_{S,\alpha}| \lesssim \int_0^t (t - s)(1 + \|K(s)\|_{L^\infty_x})\,ds$ ($k > 2$). Gr\"onwall's inequality then yields~\eqref{eq:c0-field}.
+\end{proof}
+
+\subsection{Momentum-Scale Characteristic Jacobian Lemma}\label{subsec:jac}
+
+Introduce the cumulative field-gradient budget
+\begin{equation}\label{eq:M-budget}
+  M(t) := 2 + \int_0^t \|\nabla_x K^{(R)}(s)\|_{L^\infty_x}\,ds \qquad (0 \le t \le T),
+\end{equation}
+so $M'(t) = \|\nabla_x K^{(R)}(t)\|_{L^\infty_x}$. Set $P_0(T) := 4\bigl(\mmax + 1 + \Dcal(T)\bigr)$. Whenever $q_\alpha(v) \ge P_0(T)$, Theorem~\ref{thm:bootstrap} keeps $q_\alpha(V_\alpha(s; t, x, v)) \ge \frac{1}{2} q_\alpha(v)$ for all $s \in [0, t]$. Across all $v \in \R^3$, we also have $q_\alpha(V_\alpha(s)) \ge q_\alpha(v)/(1 + T F_{\max}/\mmin)$, where $F_{\max} := \emax(C_0(T) + \|K_\ext\|_{L^\infty})$. Figure~\ref{fig:shells}(b) shows how the relativistic factor $\|D_v u_\alpha(v)\| = q_\alpha(v)^{-1}$ damps the characteristic Jacobian across momentum scales $P / M(t)$.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_shells_damping_145.pdf}
+\caption{\textbf{Dyadic momentum-shell convergence thresholds and momentum-scale characteristic damping.}
+\textbf{(a)}~Exact dyadic momentum-shell decay exponents across $k \in [2, 7]$ for the three nested estimates proved here: Tail-Suppression Lemma~\ref{lem:tail} ($\delta(k) = (k-2)/2$, convergent for $k > 2$), local $H^1_x$ Fourier--Duhamel shells of Theorem~\ref{thm:h1} ($k - 3$, summable for every $k > 3$), and dynamic-shell $C^1$ Glassey--Strauss shells of Theorem~\ref{thm:c1} ($k - 4$, closing by linear Gr\"onwall for $k > 4$ and Osgood--Gr\"onwall at the endpoint $k = 4$), improving well past the prior $k > 6$ threshold of~\cite{LS14}.
+\textbf{(b)}~Characteristic Jacobian damping of Lemma~\ref{lem:jac} versus $P/M(t)$ (shown at representative budget $M = 16$): while unscaled Gr\"onwall yields a flat ceiling $e^M$ (red dashed, used only on low bounded momenta $P \le P_0(T)$), the relativistic damping factor $\sqrt{M/P}$ lowers intermediate shells smoothly and collapses high-momentum shells $P > M(t)/2$ to $O(1)$ spatial Jacobian $|\nabla_x X_\alpha| \le C_J$, allowing direct differentiation without a second integration by parts.}
+\label{fig:shells}
+\end{figure}
+
+\begin{lemma}[Momentum-Scale Characteristic Jacobian Lemma]\label{lem:jac}
+There exists $C_J(T) \ge 1$ depending only on $T, \mmin, \mmax, \emax, \|K_\ext\|_{C_b^1}$, and $C_0(T)$ (independent of $R \ge 1$ and $M(t)$) such that for every species $\alpha$ and every $(t, x, v) \in [0, T]\times\R^6$ with $P := q_\alpha(v)$:
+\begin{enumerate}
+\item \emph{(Low bounded momenta $P \le 2 P_0(T)$)}
+\begin{equation}\label{eq:jac-low}
+  |\nabla_{x,v} X_\alpha(0; t, x, v)| + |\nabla_{x,v} V_\alpha(0; t, x, v)| \le C_J(T) \exp\bigl(C_J(T) M(t)\bigr).
+\end{equation}
+\item \emph{(Intermediate momenta $P_0(T) < P \le 2 M(t)$)}
+\begin{equation}\label{eq:jac-mid}
+  |\nabla_{x,v} X_\alpha(0; t, x, v)| + |\nabla_{x,v} V_\alpha(0; t, x, v)| \le C_J(T) M(t) \exp\left(C_J(T)\sqrt{\frac{M(t)}{P}}\right).
+\end{equation}
+\item \emph{(High momenta $P > \max(P_0(T), M(t)/2)$)}
+\begin{align}
+  |\nabla_x X_\alpha(0; t, x, v)| &\le C_J(T), &
+  |\nabla_x V_\alpha(0; t, x, v)| &\le C_J(T) M(t), \label{eq:jac-high-x}\\
+  |\nabla_v X_\alpha(0; t, x, v)| &\le \frac{C_J(T)}{P}, &
+  |\nabla_v V_\alpha(0; t, x, v)| &\le C_J(T). \label{eq:jac-high-v}
+\end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $u = t - s \in [0, t]$, $Z_X(u) := |\partial X_\alpha(t - u; t, x, v)|$, and $Z_V(u) := |\partial V_\alpha(t - u; t, x, v)|$ for $\partial \in \{\partial_{x_j}, \partial_{v_j}\}$. We differentiate the characteristic ODEs and apply $\|D_v u_\alpha(V)\| = q_\alpha(V)^{-1}$, $|u_\alpha| < 1$, and Theorem~\ref{thm:c0-field}. We obtain
+\begin{equation}\label{eq:jac-ode}
+  \frac{d Z_X}{du} \le \frac{1}{q_\alpha(V)} Z_V, \qquad
+  \frac{d Z_V}{du} \le C_1\bigl(1 + L(u)\bigr) Z_X + \frac{C_1}{q_\alpha(V)} Z_V,
+\end{equation}
+where $L(u) := \|\nabla_x K(t - u)\|_{L^\infty_x}$ and $C_1 := \emax(1 + C_0(T) + \|K_\ext\|_{C_b^1})$. When $P \le 2 P_0(T)$, we use $q_\alpha(V) \ge \mmin$ and Gr\"onwall's inequality to obtain~\eqref{eq:jac-low}.
+
+Suppose now $P > P_0(T)$, so $q_\alpha(V(t - u)) \ge P/2$ on all of $[0, t]$. Set $\gamma := \sqrt{M(t)/P}$ and define $Q_P(u) := \gamma Z_X(u) + P^{-1} Z_V(u)$. From~\eqref{eq:jac-ode}, we have
+\[
+  \frac{d Q_P}{du} \le \left(2\gamma + \frac{C_1(1 + L(u))}{P\gamma} + \frac{2 C_1}{P}\right) Q_P(u).
+\]
+Since $\int_0^t L(u)\,du \le M(t)$ and $P^{-1} \le \sqrt{M(t)/P}$, we integrate over $u \in [0, t]$ and obtain $Q_P(u) \le Q_P(0)\exp\bigl(C_2(T)\sqrt{M(t)/P}\bigr)$.
+\begin{enumerate}
+\item For $\partial = \partial_{x_j}$, we have $Q_P(0) = \gamma$. Hence $Z_X(u) \le \exp(C_2\sqrt{M/P})$ and $Z_V(u) \le \sqrt{P M}\exp(C_2\sqrt{M/P})$, which proves the $\nabla_x$-bound in~\eqref{eq:jac-mid} for $P \le 2 M(t)$. When $P > \max(P_0(T), M(t)/2)$, we have $\sqrt{M(t)/P} < \sqrt{2}$, so $Z_X(u) \le e^{\sqrt{2} C_2}$. Substituting this bound into the second inequality of~\eqref{eq:jac-ode} and applying Gr\"onwall, we obtain $Z_V(u) \le C_J(T) M(t)$, proving~\eqref{eq:jac-high-x}.
+\item For $\partial = \partial_{v_j}$, we have $Q_P(0) = 1/P$. Hence $Z_X(u) \le (P M)^{-1/2}\exp(C_2\sqrt{M/P})$ and $Z_V(u) \le \exp(C_2\sqrt{M/P})$, which yields the $\nabla_v$-bound in~\eqref{eq:jac-mid} for $P \le 2 M(t)$. When $P > \max(P_0(T), M(t)/2)$, integrating the first line of~\eqref{eq:jac-ode} yields~\eqref{eq:jac-high-v}. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Dynamic Momentum-Shell \texorpdfstring{$C^1$}{C1} Closure and Higher Regularity}\label{subsec:c1}
+
+Using Lemma~\ref{lem:jac}, we split momentum space into three regions to prove uniform $C^1$ bounds down to $k = 4$. For $P > M(t)/2$ (Part~A), we have $|\nabla_x X_\alpha| = O(1)$, so differentiating the Glassey--Strauss representation directly integrates with no second integration by parts. On each intermediate shell $P_0(T) < P \le M(t)$ (Part~B), we take a shell-adapted tip cutoff $\delta_P = J_P(t)^{-1}$ and obtain $O(M(t) P^{4-k})$ per shell; summing over the $O(\log M)$ shells stays $O(M(t))$ for $k > 4$ and hits the Osgood bound $O(M(t)\log(2 + M(t)))$ at $k = 4$. Low momenta $P \le 2 P_0(T)$ (Part~C) behave as in the compact-support case.
+
+\begin{theorem}[Uniform-in-$R$ $C^1$ regularity for every $k \ge 4$]\label{thm:c1}
+Let $(f_{0,\alpha}, E_0, B_0)$ be $k$-admissible and $C^1$-admissible~\eqref{eq:deriv-init-1}--\eqref{eq:k-tilde} with $k \ge 4$ and common minimum exponent $\tilde{k}_2 > 3$. Then there exists $C_1(T) < \infty$ independent of $R \ge 1$ such that
+\begin{equation}\label{eq:c1-bound}
+  \sup_{R \ge 1} \sup_{t \in [0, T]}
+  \Bigl(\|\nabla_x E^{(R)}(t)\|_{L^\infty_x} + \|\nabla_x B^{(R)}(t)\|_{L^\infty_x}
+  + \max_{1 \le \alpha \le N} \|\langle v\rangle^{\tilde{k}_2} \nabla_{x,v} f_\alpha^{(R)}(t)\|_{L^\infty_{x,v}}\Bigr)
+  \le C_1(T).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $t \in (0, T]$ and $x \in \R^3$. We shift $y = x + z$ and differentiate~\eqref{eq:GS-rep} in $x_i$. By Kirchhoff's formula and Lemma~\ref{lem:mollify}(4) (which bounds $\|E_0^{(R)}, B_0^{(R)}\|_{C_b^2} \le M_2$), we have a uniform bound on $\partial_{x_i} K_\homog$. For the initial-sphere term, we shift $y = x + t\omega$ and combine~\eqref{eq:GS-kernels}, \eqref{eq:cm-R} ($\tilde{k}_2 > 3$), and $\int_{S^2} d_\alpha^{-1/2}\,d\omega \le 8\pi$ from~\eqref{eq:sphere-half}:
+\begin{equation}\label{eq:dx-bdry}
+  |\partial_{x_i} K_{\bdry,\alpha}(t, x)|
+  \lesssim t \int_{S^2} \int_{\R^3} d_\alpha^{-1/2} |\nabla_x f_{0,\alpha}(x + t\omega, v)|\,dv\,d\omega
+  \lesssim t \widetilde{C}_1 \int_{\R^3} \langle v\rangle^{-\tilde{k}_2}\,dv
+  \lesssim t \widetilde{C}_1.
+\end{equation}
+
+Fix a static smooth radial dyadic partition of unity $1 \equiv \phi_0(q_\alpha(v)) + \sum_{j = 1}^\infty \phi_j(q_\alpha(v))$ on $\R^3_v$. Here $\supp(\phi_0) \subset \{q_\alpha \le 2 P_0(T)\}$, and each $\phi_j$ ($j \ge 1$) is supported on $2^{j-1} P_0(T) \le q_\alpha \le 2^{j+1} P_0(T)$ with $|\nabla_v \phi_j| \lesssim (2^j P_0(T))^{-1}$. At the frozen evaluation time $t$, set $J(t) := \max\bigl(\{0\} \cup \{j \ge 1 : P_j := 2^j P_0(T) \le M(t)\}\bigr)$ and group the partition into three smooth pieces with no thin transition layers:
+\[
+  \psi_\low := \phi_0, \qquad
+  \psi_{P_j} := \phi_j \quad (1 \le j \le J(t)), \qquad
+  \psi_\high := \sum_{j > J(t)} \phi_j.
+\]
+Then $\supp(\psi_\high) \subset \{q_\alpha(v) \ge \max(P_0(T), M(t)/2)\}$, so Lemma~\ref{lem:jac}(3) holds on $\supp(\psi_\high)$ by continuity at the endpoint. Each intermediate shell $\psi_P$ with $P = P_j \in (P_0(T), M(t)]$ satisfies $P/2 \le q_\alpha(v) \le 2P \le 2 M(t)$, where Lemma~\ref{lem:jac}(2) applies. We split $\partial_{x_i} K_{T,\alpha} + \partial_{x_i} K_{S,\alpha}$ into Parts~A, B, and~C.
+
+\emph{Part A (High-momentum tail $\psi_\high$, direct differentiation with no second IBP).} Differentiating $K_{T,\alpha}$ and $K_{S,\alpha}$ in $x_i$ moves $\partial_{y_i}$ onto $f_\alpha$ and $\widetilde{K}_\alpha$. On $\supp(\psi_\high)$, from Lemma~\ref{lem:jac}~\eqref{eq:jac-high-x}, Liouville transport, and Lemma~\ref{lem:mollify}(4), we have uniformly for $s \in [0, t]$:
+\begin{equation}\label{eq:high-dyf}
+  |\partial_{y_i} f_\alpha(s, y, v)| \le C(T)\bigl(1 + M(t)\bigr) \langle v\rangle^{-\tilde{k}_2}.
+\end{equation}
+We integrate~\eqref{eq:high-dyf} against~\eqref{eq:ang-int-0} over $q_\alpha(v) \ge M(t)/2$. Both $\partial_{y_i} f_\alpha$ integrals in $K_{T,\alpha}^\high$ and $K_{S,\alpha}^\high$ are at most
+\begin{multline*}
+  C(T) \int_0^t (1 + t - s)\bigl(1 + M(t)\bigr) \int_{q_\alpha \ge M(t)/2} q_\alpha^{-1}\log(2 + q_\alpha)\langle v\rangle^{-\tilde{k}_2}\,dv\,ds \\
+  \lesssim C(T) M(t)^{3 - \tilde{k}_2}\log(2 + M(t)) \le C'(T),
+\end{multline*}
+since $\tilde{k}_2 > 3$. For the $(\partial_{y_i}\widetilde{K}_\alpha) f_\alpha$ term in $\partial_{x_i} K_{S,\alpha}^\high$, we use~\eqref{eq:f-tail-t} and~\eqref{eq:ang-int-0} to obtain at most $C(T) M(t) \cdot M(t)^{2 - k}\log(2 + M(t)) \le C'(T)$ since $k \ge 4 > 3$. Hence Part~A is at most $C'(T)$.
+
+\emph{Part B (Intermediate shells $P = P_j \in (P_0(T), M(t)]$, angular Glassey--Strauss with shell-adapted cutoff $\delta_P$).} On each shell $P$, expand $\partial_{y_i}(\widetilde{K}_\alpha f_\alpha) = (\partial_{y_i}\widetilde{K}_\alpha) f_\alpha + \widetilde{K}_\alpha(\partial_{y_i} f_\alpha)$ inside $\partial_{x_i} K_{S,\alpha}$. Keeping $H_{S,\alpha}$ fixed, we bound the first piece via~\eqref{eq:f-tail-t} and~\eqref{eq:ang-int-0} by $C(T) M(t) P^{2-k}\log(2 + P)$.
+
+For the remaining $\partial_{y_i} f_\alpha$ terms in $K_{T,\alpha}$ and $K_{S,\alpha}$, we use the tangential-transport decomposition
+\[
+  \partial_{y_i} = \frac{\omega_i}{d_\alpha} S_\alpha + b_{ij}(\omega, v) T_j, \qquad
+  b_{ij}(\omega, v) := \delta_{ij} - \frac{\omega_i (u_\alpha)_j}{d_\alpha}, \qquad
+  S_\alpha := \partial_s + u_\alpha\cdot\nabla_y, \qquad
+  T_j := -\omega_j \partial_s + \partial_{y_j},
+\]
+with $d_\alpha = 1 + u_\alpha(v)\cdot\omega$. Along the cone $r = t - s$ ($y = x + r\omega$), we have $T_j(r) = \omega_j$, $b_{ij}\omega_j = \omega_i/d_\alpha$, $|b_{ij} T_j(\omega_\ell)| \lesssim r^{-1} d_\alpha^{-1/2}$, $|b_{ij} T_j(d_\alpha)| \lesssim r^{-1}$, $|\sum_j T_j(b_{ij})| \lesssim r^{-1} d_\alpha^{-1}$, and $|\nabla_v d_\alpha| \lesssim q_\alpha^{-1} d_\alpha^{1/2}$. We integrate $T_j$ by parts on the cone and $S_\alpha f_\alpha = -\nabla_v\cdot(\widetilde{K}_\alpha f_\alpha)$ by parts in $v$, and obtain:
+\begin{enumerate}
+\item Four kernel-differentiated integrals whose kernels on $\supp(\psi_P)$ obey
+\begin{equation}\label{eq:partB-kernels}
+\begin{aligned}
+  |K_{TT, P}| &\lesssim r^{-3} q_\alpha^{-2} d_\alpha^{-5/2}, &
+  |K_{TS, P}| &\lesssim r^{-2} q_\alpha^{-3} d_\alpha^{-3}(|K| + |K_\ext|), \\
+  |K_{ST, P}^{(1)}| &\lesssim r^{-2} q_\alpha^{-1} d_\alpha^{-2}(|K| + |K_\ext|), &
+  |K_{SS, P}| &\lesssim r^{-1} q_\alpha^{-2} d_\alpha^{-5/2}(|K| + |K_\ext|)^2.
+\end{aligned}
+\end{equation}
+\item The field-differentiated tangential term $K_{ST, P}^{(2)}$ when $T_j$ hits $\widetilde{K}_\alpha$ in $K_{S,\alpha}[\widetilde{K}_\alpha(b_{ij} T_j f_\alpha)]$. By~\eqref{eq:maxwell} and~\eqref{eq:rhoj-mom}, we have $|\partial_s K| + |\nabla_y K| \lesssim \|\nabla_x K(s)\|_{L^\infty_x} + C(T)$, while $|b_{ij} H_{S,\alpha}| \lesssim q_\alpha^{-1} d_\alpha^{-2}$. Therefore,
+\begin{equation}\label{eq:KST2}
+  |K_{ST, P}^{(2)}| \lesssim r^{-1} q_\alpha^{-1} d_\alpha^{-2}\bigl(\|\nabla_x K(s)\|_{L^\infty_x} + C(T)\bigr).
+\end{equation}
+\item Initial-time $s = 0$ boundary integrals from $T_j$-integration by parts, with kernels $t^{-2} q_\alpha^{-2} d_\alpha^{-5/2}$ and $t^{-1} q_\alpha^{-1} d_\alpha^{-2}(|K(0)| + |K_\ext|)$.
+\end{enumerate}
+
+Every angular kernel in~\eqref{eq:partB-kernels}--\eqref{eq:KST2} and the $s = 0$ boundary terms has exact $S^2$-integral $O(q_\alpha)$:
+\begin{equation}\label{eq:ang-int-1}
+  \int_{S^2} q_\alpha^{-2} d_\alpha^{-5/2}\,d\hat{v} \lesssim q_\alpha, \qquad
+  \int_{S^2} q_\alpha^{-3} d_\alpha^{-3}\,d\hat{v} \lesssim q_\alpha, \qquad
+  \int_{S^2} q_\alpha^{-1} d_\alpha^{-2}\,d\hat{v} \lesssim q_\alpha.
+\end{equation}
+To handle the singular kernel $K_{TT, P}$, recall that $q_\alpha(v) \in [P/2, 2P]$ on $\supp(\psi_P)$. From Lemma~\ref{lem:jac}(2), define the shell Jacobian ceiling and tip cutoff
+\begin{equation}\label{eq:delta-P}
+  J_P(t) := C_J(T) M(t) \exp\left(C_J(T)\sqrt{\frac{2 M(t)}{P}}\right), \qquad
+  \delta_P := \min\bigl(t,\; J_P(t)^{-1}\bigr).
+\end{equation}
+On the tip $t - \delta_P \le s \le t$, we keep $\partial_{y_i} f_\alpha$ undifferentiated. By Lemma~\ref{lem:jac}(2) and~\eqref{eq:ang-int-0}, this region contributes at most $C(T)\delta_P J_P(t) \int_{P/2 \le q_\alpha \le 2P} q_\alpha^{-1}\langle v\rangle^{-\tilde{k}_2}\,dv \lesssim C(T) P^{2 - \tilde{k}_2}$. On the outer cone $0 \le s \le t - \delta_P$ and the cutoff sphere $s = t - \delta_P$, from~\eqref{eq:ang-int-1} and~\eqref{eq:f-tail-t}, we obtain at most $C(T)\bigl(\log(2 + M(t)) + \sqrt{M(t)/P}\bigr) P^{4-k}$. In $K_{TS, P}$, $K_{ST, P}^{(1)}$, $K_{SS, P}$, and the $s = 0$ boundary terms, surface area $4\pi r^2$ cancels $r^{-2}$ (or leaves $r$), yielding $C(T)(1 + t) P^{4-k}$. Finally, $K_{ST, P}^{(2)}$ in~\eqref{eq:KST2} contributes $C(T) M(t) P^{4-k}$ by~\eqref{eq:ang-int-1} and~\eqref{eq:f-tail-t}.
+
+We sum over all intermediate dyads $P = P_j \in (P_0(T), M(t)]$ (at most $C\log(2 + M(t))$ shells) and obtain:
+\begin{enumerate}
+\item $\sum_P P^{2-\tilde{k}_2} \lesssim 1$ (since $\tilde{k}_2 > 3$) and $\sum_P M(t) P^{2-k}\log(2+P) \lesssim M(t)$ (since $k \ge 4$);
+\item $\sum_{P \le M(t)} (\log(2 + M(t)) + \sqrt{M(t)/P}) P^{4-k} \lesssim (\log(2 + M(t)))^2 + \sqrt{M(t)} \lesssim M(t)$ for all $k \ge 4$;
+\item $\sum_{P \le M(t)} M(t) P^{4-k} \lesssim M(t)$ for $k > 4$, and $\lesssim M(t)\log(2 + M(t))$ for $k = 4$.
+\end{enumerate}
+
+\emph{Part C (Low bounded momenta $\psi_\low$, $q_\alpha(v) \le 2 P_0(T)$).} We apply~\eqref{eq:partB-kernels}--\eqref{eq:ang-int-1} with tip cutoff $\delta_\low := \min\bigl(t,\, C_J(T)^{-1} e^{-C_J(T) M(t)}\bigr)$ from Lemma~\ref{lem:jac}(1). Since $\log(t/\delta_\low) \lesssim 1 + M(t)$, we bound Part~C by $C(T) M(t)$.
+
+\emph{Closure by Gr\"onwall and Osgood--Gr\"onwall.} Adding~\eqref{eq:dx-bdry} and Parts~A, B, and~C, we have
+\begin{equation}\label{eq:osgood}
+  M'(t) = \|\nabla_x K^{(R)}(t)\|_{L^\infty_x} \le
+  \begin{cases}
+    C(T) M(t) & \text{if } k > 4, \\
+    C(T) M(t)\log\bigl(2 + M(t)\bigr) & \text{if } k = 4.
+  \end{cases}
+\end{equation}
+From $M(0) = 2$, linear Gr\"onwall yields $M(t) \le 2 e^{C(T) t}$ for $k > 4$. At $k = 4$, Osgood--Gr\"onwall ($\frac{d}{dt}\log(2 + M(t)) \le C(T)\log(2 + M(t))$) yields $M(t) \le 4^{e^{C(T) t}}$. Substituting this $R$-independent bound into Lemma~\ref{lem:jac} and Liouville transport with~\eqref{eq:cm-R}, we obtain~\eqref{eq:c1-bound}.
+\end{proof}
+
+\begin{theorem}[All-order $C^m$/$C^\infty$ uniform regularity induction for every $k \ge 4$]\label{thm:cm}
+Suppose $(f_{0,\alpha}, E_0, B_0)$ is $k$-admissible ($k \ge 4$) and $C^m$-admissible ($m \ge 2$), with common minimum exponent $\tilde{k}_{m+1} > 3$ from~\eqref{eq:k-tilde}. There exists $C_m(T) < \infty$ independent of $R \ge 1$ such that
+\begin{equation}\label{eq:cm-bound}
+  \sup_{R \ge 1} \sup_{t \in [0, T]}
+  \Bigl(\|\nabla_x^m E^{(R)}(t)\|_{L^\infty_x} + \|\nabla_x^m B^{(R)}(t)\|_{L^\infty_x}
+  + \max_{1 \le \alpha \le N} \sum_{|\beta| \le m} \|\langle v\rangle^{\tilde{k}_{m+1}} \nabla_{x,v}^\beta f_\alpha^{(R)}(t)\|_{L^\infty_{x,v}}\Bigr)
+  \le C_m(T).
+\end{equation}
+\end{theorem}
+
+Given Theorem~\ref{thm:c1}, we prove Theorem~\ref{thm:cm} in Appendix~\ref{app:cm} by linear induction on $m$ using Fa\`a di Bruno's formula and the single-integration-by-parts representation for $\partial_x^\gamma K$ ($|\gamma| = m - 1$).
+
+\section{Local \texorpdfstring{$H^1$}{H1} Regularity, Limits, and Uniqueness}\label{sec:limits}
+
+\subsection{Uniform Local \texorpdfstring{$H^1_x$}{H1x} Field Regularity and Renormalized Solutions for Every \texorpdfstring{$k > 3$}{k > 3}}\label{subsec:h1}
+
+We now prove a local $H^1_x$ estimate for $(E^{(R)}, B^{(R)})$ and construct renormalized limits for all $k > 3$ directly, without appealing to~\cite{DL89}.
+
+\begin{theorem}[Uniform local $H^1$ field regularity and constructive renormalized solutions for all $k > 3$]\label{thm:h1}
+Under the hypotheses of Theorem~\ref{thm:kgt3} ($k > 3$), for every $T > 0$ and radius $L > 0$, there exists $C_H(T, L) < \infty$ independent of $R \ge 1$ such that $(f_\alpha^{(R)}, E^{(R)}, B^{(R)})$ obeys~\eqref{eq:h1-bounds}. Along a subsequence $R_j \to \infty$:
+\begin{enumerate}
+\item $(E^{(R_j)}, B^{(R_j)}) \to (E, B)$ strongly in $C([0, T]; L^2(B_L))$ for every $T, L > 0$, with $(E, B) \in L^\infty([0, T]; H^1_\loc(\R^3) \cap L^\infty(\R^3)) \cap W^{1,\infty}([0, T]; L^2_\loc(\R^3))$. Meanwhile, $f_\alpha^{(R_j)} \rightharpoonup^* f_\alpha$ weak-star in $L^\infty([0, T]\times\R^6)$ and in $C([0, T]; L^2_\loc\text{-weak})$, obeying~\eqref{eq:poly-prop}--\eqref{eq:h1-bounds} with $(1+\varepsilon_R)^k \to 1$ and $e^{\gamma\varepsilon_R} \to 1$ for every $t \in [0, T]$.
+\item $(f_\alpha, E, B)$ solves~\eqref{eq:vlasov}--\eqref{eq:rhoj} in distributions and is a renormalized solution: for every $\beta \in C^1(\R)$ with bounded derivative on $[0, \widetilde{C}_0(T)]$,
+\begin{equation}\label{eq:renorm}
+  \partial_t \beta(f_\alpha) + u_\alpha(v) \cdot \nabla_x \beta(f_\alpha) + \nabla_v \cdot \bigl(\widetilde{K}_\alpha \beta(f_\alpha)\bigr) = 0
+  \qquad \text{in } \mathcal{D}'\bigl((0, T)\times\R^6\bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Auxiliary cut-off Maxwell system and divergence bounds.} We continue with the reduced electric field $\widetilde{E} = E - E_\bg$ of Lemma~\ref{lem:bg} (in original variables, one adds $\chi\rho_\bg \in L^2(\R^3)$ to $\nabla_x\cdot E_\aux$ in~\eqref{eq:aux-div}). Fix $T > 0$, $L > 0$, and a smooth spatial cutoff $\chi \in C_c^\infty(\R^3)$ equal to $1$ on $B_{L + T + 1}(0)$. Drop the superscript $(R)$ and solve the linear auxiliary Maxwell system on $[0, T]\times\R^3$ with compactly supported smooth data $(\chi E_0, \chi B_0)$ and source $\chi j$:
+\begin{equation}\label{eq:aux-maxwell}
+  \partial_t E_\aux - \nabla_x \times B_\aux = -\chi j, \qquad
+  \partial_t B_\aux + \nabla_x \times E_\aux = 0.
+\end{equation}
+By finite speed of propagation ($\le 1$), we have $(E_\aux, B_\aux) \equiv (E, B)$ on $[0, T]\times B_L(0)$. Standard $L^2$ Maxwell energy bounds yield $\|(E_\aux, B_\aux)(t)\|_{L^2(\R^3)} \le C_{\chi, T}$ uniformly in $R$. We take divergences in~\eqref{eq:aux-maxwell} and apply $\partial_t\rho + \nabla_x\cdot j = 0$:
+\begin{equation}\label{eq:aux-div}
+  \nabla_x \cdot B_\aux(t) = \nabla_x\chi \cdot B_0, \qquad
+  \nabla_x \cdot E_\aux(t) = \chi \rho(t) + \nabla_x\chi \cdot E_0 - \int_0^t \nabla_x\chi \cdot j(s)\,ds.
+\end{equation}
+By~\eqref{eq:cb1-R} and~\eqref{eq:rhoj-mom}, both divergences stay uniformly bounded in $L^\infty([0, T]; L^2(\R^3))$.
+
+\emph{Transverse Fourier--Duhamel shell estimate for all $k > 3$.} For $\xi \in \R^3\setminus\{0\}$, set $n := \xi/|\xi|$, $\Pi := \Id - n\otimes n$, and $\sigma \in \{+1, -1\}$. Define the transverse Maxwell modes
+\[
+  Z_\sigma(t, \xi) := \Pi \widehat{E}_\aux(t, \xi) + \sigma n \times \widehat{B}_\aux(t, \xi).
+\]
+Since $|Z_+|^2 + |Z_-|^2 = 2(|\Pi\widehat{E}_\aux|^2 + |\Pi\widehat{B}_\aux|^2)$, bounding $\||\xi| Z_\sigma(t)\|_{L^2_\xi}$ together with~\eqref{eq:aux-div} controls $\|(E_\aux, B_\aux)(t)\|_{H^1(\R^3)}$. Taking the spatial Fourier transform of~\eqref{eq:aux-maxwell}, we have $(\partial_t - i\sigma|\xi|) Z_\sigma = -\Pi\widehat{\chi j}$. By Duhamel's formula,
+\begin{equation}\label{eq:duhamel}
+  Z_\sigma(t, \xi) = e^{i\sigma|\xi| t} Z_\sigma(0, \xi)
+  - \sum_{\alpha=1}^N e_\alpha \int_0^t e^{i\sigma|\xi|(t - s)} \int_{\R^3} \Pi u_\alpha(v) \widehat{F_\alpha}(s, \xi, v)\,dv\,ds,
+\end{equation}
+where $F_\alpha := \chi f_\alpha$ satisfies the cut-off Vlasov equation
+\[
+  (\partial_s + u_\alpha(v)\cdot\nabla_x) F_\alpha = -\nabla_v\cdot G_\alpha + h_\alpha, \qquad
+  G_\alpha := \widetilde{K}_\alpha F_\alpha, \qquad
+  h_\alpha := (u_\alpha\cdot\nabla_x\chi) f_\alpha.
+\]
+In Fourier space,
+\[
+  \partial_s\bigl(e^{-i\sigma|\xi| s}\widehat{F_\alpha}\bigr)
+  = -i|\xi|(\sigma + n\cdot u_\alpha) e^{-i\sigma|\xi| s}\widehat{F_\alpha}
+  + e^{-i\sigma|\xi| s}\bigl(-\nabla_v\cdot\widehat{G_\alpha} + \widehat{h_\alpha}\bigr).
+\]
+Define
+\[
+  a_{\sigma,\alpha}(n, v) := \frac{\Pi u_\alpha(v)}{\sigma + n\cdot u_\alpha(v)}, \qquad
+  d_\sigma := 1 + \sigma n\cdot u_\alpha(v) = |\sigma + n\cdot u_\alpha(v)| \ge \frac{m_\alpha^2}{2 q_\alpha(v)^2}.
+\]
+We multiply~\eqref{eq:duhamel} by $-i|\xi|$ and integrate by parts once in $s \in [0, t]$, then once in $v \in \R^3$ on the $-\nabla_v\cdot\widehat{G_\alpha}$ term. We obtain
+\begin{equation}\label{eq:xi-Z}
+\begin{aligned}
+  |\xi|\,|Z_\sigma(t, \xi)| &\le |\xi|\,|Z_\sigma(0, \xi)|
+  + \sum_{\alpha=1}^N |e_\alpha|\int_{\R^3} |a_{\sigma,\alpha}|\bigl(|\widehat{F_\alpha}(t)| + |\widehat{F_\alpha}(0)|\bigr)\,dv \\
+  &\quad + \sum_{\alpha=1}^N |e_\alpha|\int_0^t \int_{\R^3} \bigl(|\nabla_v a_{\sigma,\alpha}|\,|\widehat{G_\alpha}| + |a_{\sigma,\alpha}|\,|\widehat{h_\alpha}|\bigr)\,dv\,ds.
+\end{aligned}
+\end{equation}
+Since $|\Pi u_\alpha| \le \sqrt{2 d_\sigma}$ and $|\nabla_v d_\sigma| \le \sqrt{2 d_\sigma}/q_\alpha$, we have
+\begin{equation}\label{eq:a-ptwise}
+  |a_{\sigma,\alpha}(n, v)| \lesssim d_\sigma^{-1/2}, \qquad
+  |\nabla_v a_{\sigma,\alpha}(n, v)| \lesssim q_\alpha(v)^{-1} d_\sigma^{-1}.
+\end{equation}
+Decompose $\R^3_v$ into dyadic shells $\Acal_0 := \{q_\alpha(v) \le 2\mmax\}$ and $\Acal_P := \{P/2 \le q_\alpha(v) \le 2P\}$ for $P = 2^j \mmax$ ($j \ge 1$). Integrating the squares of~\eqref{eq:a-ptwise} on $\Acal_P$ with $d_\sigma \asymp \vartheta^2 + q_\alpha^{-2}$, we obtain uniformly for $\xi \ne 0$,
+\begin{equation}\label{eq:a-l2}
+  \|a_{\sigma,\alpha}\|_{L^2_v(\Acal_P)} \lesssim P^{3/2}\sqrt{\log(2 + P)}, \qquad
+  \|\nabla_v a_{\sigma,\alpha}\|_{L^2_v(\Acal_P)} \lesssim P^{3/2}.
+\end{equation}
+By Plancherel's theorem in $x$,~\eqref{eq:f-tail-t}, and~\eqref{eq:c0-field}, we have on each shell $\Acal_P$,
+\[
+  \|\widehat{F_\alpha}, \widehat{G_\alpha}, \widehat{h_\alpha}\|_{L^2_\xi L^2_v(\Acal_P)}
+  = \|F_\alpha, G_\alpha, h_\alpha\|_{L^2_x L^2_v(\Acal_P)}
+  \le C_{\chi, T} \bigl(P^3 \cdot P^{-2k}\bigr)^{1/2} = C_{\chi, T} P^{3/2 - k}.
+\]
+We apply Cauchy--Schwarz in $v$ on each shell $\Acal_P$ in~\eqref{eq:xi-Z} and take $L^2_\xi$ via Minkowski's inequality. By~\eqref{eq:cb1-R}, we have $\||\xi| Z_\sigma(0)\|_{L^2_\xi} \lesssim \|\chi E_0, \chi B_0\|_{H^1_x} \le C_\chi$. Shell $P$ contributes at most $C_{\chi, T} P^{3-k}\sqrt{\log(2 + P)}$. Since $k > 3$, the dyadic sum over $P = 2^j \mmax$ converges (Figure~\ref{fig:shells}(a)), and we obtain $\sup_{t \in [0, T]} \|(E_\aux, B_\aux)(t)\|_{H^1(\R^3)} \le C_H(T, L)$. Since $(E, B) = (E_\aux, B_\aux)$ on $[0, T]\times B_L$, from~\eqref{eq:maxwell} and~\eqref{eq:rhoj-mom} we also have $\|(\partial_t E, \partial_t B)\|_{L^\infty([0, T]; L^2(B_L))} \le C_H(T, L)$, which proves~\eqref{eq:h1-bounds}.
+
+\emph{Compactness, distributional limit, and $W^{1,2}_\loc$ commutator renormalization.} By~\eqref{eq:h1-bounds} and Aubin--Lions / Rellich--Kondrachov compactness, a diagonal subsequence $R_j \to \infty$ converges strongly in $C([0, T]; L^2(B_L))$ for the fields and weak-star in $L^\infty([0, T]\times\R^6)$ for $f_\alpha^{(R_j)}$ to a global distributional solution $(f_\alpha, E, B)$ with drift $b_\alpha \in L^\infty([0, T]; W^{1,2}_\loc(\R^6))$, which is renormalized via~\cite[Lemma~II.1]{DL89b}. The full limit-passage and commutator verification is given in Appendix~\ref{app:h1-limit}.
+\end{proof}
+
+\subsection{Classical Limit Passage (\texorpdfstring{$k \ge 4$}{k >= 4}) and Exact Energy Balance}\label{subsec:classical-energy}
+
+\begin{proposition}[Global classical limit for $k \ge 4$ and exact energy balance in original variables]\label{prop:classical-energy}
+Under the hypotheses of Theorem~\ref{thm:kge4} ($k \ge 4$, $C^m$-admissible with $m \ge 2$ or $C^\infty$-admissible), along a subsequence $R_j \to \infty$ (and along the full net $R \to \infty$ via Theorem~\ref{thm:unique}), $(f_\alpha^{(R)}, E^{(R)}, B^{(R)})$ converges in $C^{m-1}_\loc$ to a global classical solution $(f_\alpha, E, B)$ on $[0, \infty)$ satisfying~\eqref{eq:disp-ceiling}--\eqref{eq:h1-bounds}, with uniformly bounded $C^{m-1,1}([0, T]\times\R^6) \times C^{m-1,1}([0, T]\times\R^3)$ norms on finite slabs $[0, T]$ (in $C^m_\loc$ if $C^{m+1}$-admissible, and in $C^\infty_\loc$ if $C^\infty$-admissible). For both the classical $k \ge 4$ solutions of Theorem~\ref{thm:kge4} and the rough $k > 3$ renormalized limits of Theorem~\ref{thm:kgt3} (Theorem~\ref{thm:h1}), total energy obeys
+\[
+  \Hcal(t) = \Hcal_0 + \int_0^t \int_{\R^3} E_\ext \cdot j\,dx\,ds \qquad \forall\, t \ge 0
+\]
+in the original variables. When $E_\ext \equiv 0$, we have exact conservation $\Hcal(t) = \Hcal_0$ in the original variables (even with $B_\ext \not\equiv 0$ or $\rho_\bg \not\equiv 0$), and in general $\Hcal(t) \le \Hcal_0 e^{\Lext(T) t}$.
+\end{proposition}
+
+\subsection{Shrinking-Cone Weighted \texorpdfstring{$L^2$}{L2} Uniqueness and Continuous Dependence}\label{subsec:unique}
+
+\begin{theorem}[Uniqueness and continuous dependence on shrinking light cones for every $k > 3$]\label{thm:unique}
+Fix $T > 0$, $k > 3$, and $k_2 > 3$. Let $(f_\alpha^{(1)}, E^{(1)}, B^{(1)})$ and $(f_\alpha^{(2)}, E^{(2)}, B^{(2)})$ be two classical $C^1$ solutions of~\eqref{eq:vlasov}--\eqref{eq:rhoj} on $[0, T]$ with $(E^{(i)}, B^{(i)}) \in C_b^1([0, T]\times\R^3)$ and
+\begin{equation}\label{eq:uniq-hyp}
+  0 \le f_\alpha^{(i)}(t, x, v) \le C \langle v\rangle^{-k}, \qquad
+  |\nabla_v f_\alpha^{(2)}(t, x, v)| \le C \langle v\rangle^{-k_2} \qquad (1 \le \alpha \le N).
+\end{equation}
+Set $\sigma := \frac{1}{2}\min(k, k_2) \in (\frac{3}{2}, \infty)$, $h_\alpha := f_\alpha^{(1)} - f_\alpha^{(2)}$, $e := E^{(1)} - E^{(2)}$, and $b := B^{(1)} - B^{(2)}$. For every $L > T$, the shrinking-cone weighted $L^2$ energy
+\begin{equation}\label{eq:HL}
+  H_L(t) := \int_{B_{L - t}(0)} \left(|e(t, x)|^2 + |b(t, x)|^2 + \sum_{\alpha=1}^N \int_{\R^3} \langle v\rangle^{2\sigma} |h_\alpha(t, x, v)|^2\,dv\right) dx
+\end{equation}
+is finite and obeys $H_L(t) \le e^{\Lambda t} H_L(0)$ for all $t \in [0, T]$, where $\Lambda$ depends only on $N, \emax, C, \sigma,\allowbreak \|K^{(1)}\|_{L^\infty}$, and $\|K_\ext\|_{L^\infty}$. For any $k \ge 4$ datum in Theorem~\ref{thm:kge4}, we obtain uniqueness in this class, convergence of the full net $(f_\alpha^{(R)}, E^{(R)}, B^{(R)})$ in $C^{m-1}_\loc$ (and in $C^\infty_\loc$ when $C^\infty$-admissible) as $R \to \infty$ with no subsequences, and uniform continuity in $H_L(t)$ over data sets with uniform $C$ and $\|K\|_{L^\infty}$ bounds.
+\end{theorem}
+
+We prove Proposition~\ref{prop:classical-energy} in Appendix~\ref{app:classical-energy} and Theorem~\ref{thm:unique} in Appendix~\ref{app:unique}.
+
+\begin{proof}[Proof of Theorems~\ref{thm:kge4}--\ref{thm:ext}]
+By Lemma~\ref{lem:bg}, we reduce $\rho_\bg$ into the smooth external field. By Lemma~\ref{lem:mollify} and Proposition~\ref{prop:fixedR}, we obtain smooth compactly supported approximants $(f_\alpha^{(R)}, E^{(R)}, B^{(R)})$ obeying uniform energy and initial-cone bounds (Lemmas~\ref{lem:energy} and~\ref{lem:init-cone}).
+
+For $k > 3$, we combine Proposition~\ref{prop:signed}, Lemmas~\ref{lem:tail}, \ref{lem:polar-cap}, and~\ref{lem:dir-occ}, Propositions~\ref{prop:direct} and~\ref{prop:signed-impulse}, Appendix~\ref{subsec:ext-mag}, and Theorem~\ref{thm:bootstrap} to obtain the uniform displacement bound $\Dcal(T)$ and global existence at every $R \ge 1$. From Theorems~\ref{thm:c0-field} and~\ref{thm:h1}, we obtain uniform $L^\infty$ and local $H^1_x$ bounds and global finite-energy renormalized limits obeying the energy balance of Proposition~\ref{prop:classical-energy}. This proves Theorem~\ref{thm:kgt3}.
+
+For $k \ge 4$, Theorems~\ref{thm:c1} and~\ref{thm:cm} give uniform $C^m$ and $C^\infty$ bounds. From Proposition~\ref{prop:classical-energy} and Theorem~\ref{thm:unique}, we obtain the global classical limit, uniqueness, full-net convergence as $R \to \infty$, and continuous dependence. This proves Theorem~\ref{thm:kge4}. Proposition~\ref{prop:nonvac} proves Theorem~\ref{thm:sharp}, and carrying $(E_\ext, B_\ext, \rho_\bg)$ throughout proves Theorem~\ref{thm:ext}.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:kge4}--\ref{thm:ext} prove global smooth solutions for all spatially localized finite-energy Maxwell--J\"uttner plasmas and all finite-energy $C^\infty$-admissible power-law plasmas with $k \ge 4$ (including spatially localized product data with $k > 4$). For all $k > 3$, they also give uniform momentum-change bounds, bounded fields and charge densities, local $H^1$ field bounds, and global finite-energy renormalized solutions. Two open problems remain.
+
+\needspace{5\baselineskip}\par\medskip\noindent\textbf{Open Question 8.1 (Smooth solutions on the strip $3 < k < 4$).}\par\nopagebreak\noindent
+Without decay in $x$ on $3 < k < 4$, Theorem~\ref{thm:kgt3} rules out charge-density blowup and yields $H^1_\loc$ fields, while Proposition~\ref{prop:nonvac}(3) gives explicit $C^\infty$-admissible finite-energy data across the strip. In Theorem~\ref{thm:c1}, the differentiated tangential term $K_{ST,P}^{(2)}$ adds $M(t) P^{4-k}$ on each shell $P \le M(t)$, which sums to $M(t)\log(2 + M(t))$ at $k = 4$ and $M(t)^{5-k}$ on $3 < k < 4$. Can sharper angular bounds or Besov and Strichartz tools replace the $L^\infty_x$ gradient closure and yield global smooth solutions on $3 < k < 4$ without spatial decay?
+
+\needspace{5\baselineskip}\par\medskip\noindent\textbf{Open Question 8.2 (Uniqueness in the $H^1_\loc \cap L^\infty$ renormalized class).}\par\nopagebreak\noindent
+The rough $k > 3$ renormalized limits of Theorem~\ref{thm:h1} have fields $(E, B) \in L^\infty([0, T]; H^1_\loc(\R^3) \cap L^\infty(\R^3))$, which suffices for DiPerna--Lions renormalization but falls short of the $C_b^1$ fields used in Theorem~\ref{thm:unique}. Does uniqueness hold in $H^1_\loc \cap L^\infty$ on $3 < k < 4$, or does weak-strong uniqueness extend down to $H^1_\loc$ fields with $k > 3$ tails?
+
+\appendix
+
+\section{External Magnetic Balance and Explicit Non-Vacuous Data Families}\label{sec:appendix}
+
+\subsection{Bulk External Magnetic Remainder \texorpdfstring{$S_{b,\ext}$}{S\_\{b,ext\}}}\label{subsec:ext-mag}
+
+For bulk bins $64 \le p \le P$ with $B_\ext \not\equiv 0$, we write $|B + B_\ext| \le |B| + \mmin \Mext(T_0)/\emax$. This leaves the $L^2$ budget $\int_{\R^3} |B|^2\,dx \le 2\E_*(T_0)$ unchanged and separates out $S_{b,\ext} := C \Mext(T_0) f_\alpha \phi/(r p)$, even if $E_\ext \equiv 0$ and $\Lext(T_0) = 0$. From $N \le C p^3 \nu^2$ and $\Mcal \le C I \phi^2/\theta^2$ in~\cite[Lemma~4.1]{OAI26}, we have
+\[
+  \int_{\mathrm{bin}} S_{b,\ext}\, r^2\,dt\,ds\,dn
+  \le C \Mext(T_0) I \min\Bigl(h^2 p^2 \nu^2 \phi^3,\; \frac{\phi}{p h \theta^2}\Bigr).
+\]
+Balancing $h^2$ with $h^{-1}$ (exponents $1/3$ and $2/3$), we obtain $C \Mext(T_0) I \nu^{2/3} \theta^{-4/3} \phi^{5/3}$. We sum $\sigma$ to get $\theta^{-2/3}$, sum $\theta \ge 1/p$ to get $p^{2/3}$, sum geometrically in $\phi \le 1$ to get $C$ uniformly in $w \ge 1$, and sum $64 \le p \le P$ to obtain $C \Mext(T_0) I P^{2/3} \le C \Mext(T_0) P\sqrt{I}$. Tail bins $p > P$ are handled in Appendix~\ref{app:tail}, case~(8).
+
+\subsection{Non-Vacuity at \texorpdfstring{$k = 4$}{k = 4} and Across \texorpdfstring{$3 < k < 4$}{3 < k < 4}}\label{subsec:nonvac}
+
+\begin{proposition}[Explicit $C^\infty$-admissible finite-energy data saturating $k = 4$ and $3 < k < 4$]\label{prop:nonvac}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Non-continuation for $k \le 3$~\cite{Shu26}).} Consider one unit-charge species with zero external field and any bounded non-increasing radial envelope $a(r)$ satisfying $\int_1^\infty r^2 a(r)\,dr = \infty$. In particular, this holds for $a(r) = (1 + r)^{-k}$ with $0 \le k \le 3$ (rescaled to $a(r)/(4\pi)$ in rationalized units so the density multiplies by $4\pi$), and for any constant sub-envelope when $k < 0$. Then~\cite[Theorems~1.1 and~6.1]{Shu26} constructs smooth finite-energy compatible data with $0 \le f_0(x, v) \le a(|v|)$ whose local classical solution admits no classical continuation past $t = 1$.
+\item \emph{(Non-vacuous $C^\infty$-admissible finite-energy datum at $k = 4$).} Fix any smooth radial bump $0 \le \phi \in C_c^\infty(\R^3)$ with $\phi(0) = 1$, and define
+\begin{equation}\label{eq:nv-k4}
+  f_0(x, v) := \phi\bigl(x \log(2 + \langle v\rangle)\bigr)\, \langle v\rangle^{-4}, \qquad
+  E_0 := \Ncal(\rho_{f_0}), \qquad B_0 := 0.
+\end{equation}
+Then $f_0 \in C^\infty(\R^6)$ saturates $f_0(0, v) = \langle v\rangle^{-4}$ for every $v \in \R^3$, has finite total energy $\Hcal_0 < \infty$, and satisfies all $C^\infty$-admissibility conditions~\eqref{eq:energy-init}--\eqref{eq:deriv-init-m} with $k = 4$ and $k_\beta = 4 - \varepsilon > 3$ for every multi-index $\beta$ and every $\varepsilon \in (0, 1)$. By Theorem~\ref{thm:kge4}, it generates a unique global $C^\infty$ classical solution on $[0, \infty)$.
+\item \emph{(Non-vacuous $C^\infty$-admissible finite-energy data across $3 < k < 4$).} For any $k \in (3, 4)$, fix smooth bumps $0 \le \phi \in C_c^\infty(B_1(0))$ with $\phi(0) = 1$, $0 \le \psi \in C_c^\infty((1, 2))$ with $\psi(3/2) = 1$, and $0 \le \chi_\ang \in C_c^\infty(B_{1/2}(0))$ with $\chi_\ang(0) = 1$. Set $P_n := 2^n$ ($n \ge 1$), $\beta_0 := \frac{5 - k}{4} \in (\frac{1}{4}, \frac{1}{2})$, $e_1 := (1, 0, 0)$, and define the angular-beam datum
+\begin{equation}\label{eq:nv-strip}
+  f_0(x, v) := \phi(x) \sum_{n=1}^{\infty} P_n^{-k}\, \psi\bigl(|v| / P_n\bigr)\, \chi_\ang\bigl(P_n^{\beta_0}(\hat{v} - e_1)\bigr), \qquad
+  E_0 := \Ncal(\rho_{f_0}), \qquad B_0 := 0.
+\end{equation}
+Then $f_0 \in C^\infty(\R^6)$ saturates $f_0(0, \frac{3}{2} P_n e_1) = P_n^{-k} \asymp \langle v\rangle^{-k}$ on every shell $n \ge 1$, obeys $0 \le f_0(x, v) \le C_0\langle v\rangle^{-k}$, has finite kinetic energy $\iint_{\R^6} q(v) f_0\,dx\,dv < \infty$, and satisfies~\eqref{eq:deriv-init-1}--\eqref{eq:deriv-init-m} with $k_\beta \ge k > 3$. Moreover, $\rho_{f_0}(x) = c_0 \phi(x) \in C_c^\infty(\R^3)$ and $E_0 \in C_b^\infty(\R^3) \cap L^2(\R^3)$ by Lemma~\ref{lem:bg}, so Theorem~\ref{thm:kgt3} applies across $3 < k < 4$. Both~\eqref{eq:nv-k4} and~\eqref{eq:nv-strip} have compact support in $x$, placing them inside the overlapping spatially decaying class announced in~\cite[Remark~1.4]{HWX26}. The open problem on $3 < k < 4$ concerns global classical regularity without extra pointwise spatial decay.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part~(2), take unit mass $m = 1$ (so $q(v) = \langle v\rangle$). Since $\langle v\rangle = \sqrt{1 + |v|^2} \in C^\infty(\R^3)$ stays $\ge 1$, we have $f_0 \in C^\infty(\R^6)$ everywhere, including at $v = 0$. Substituting $y = x \log(2 + \langle v\rangle)$, we obtain
+\begin{align*}
+  \iint_{\R^6} q(v) f_0(x, v)\,dx\,dv
+  &= \|\phi\|_{L^1(\R^3)} \int_{\R^3} \frac{\langle v\rangle^{-3}}{[\log(2 + \langle v\rangle)]^3}\,dv \\
+  &= 4\pi \|\phi\|_{L^1} \int_0^\infty \frac{r^2\,dr}{(1 + r^2)^{3/2}[\log(2 + \sqrt{1 + r^2})]^3} < \infty.
+\end{align*}
+On $\supp f_0$ we have $|x| \lesssim [\log(2 + \langle v\rangle)]^{-1}$, and $|\partial_v^\gamma \log(2 + \langle v\rangle)| \lesssim \langle v\rangle^{-|\gamma|}$ for $|\gamma| \ge 1$. For every multi-index $\beta = (\beta_x, \beta_v)$ and every $\varepsilon \in (0, 1)$, we therefore have
+\[
+  |\partial_x^{\beta_x}\partial_v^{\beta_v} f_0(x, v)|
+  \le C_\beta \langle v\rangle^{-4 - |\beta_v|}[\log(2 + \langle v\rangle)]^{|\beta_x|}
+  \le C_{\beta,\varepsilon}\langle v\rangle^{-(4 - \varepsilon)}.
+\]
+Thus $\rho_{f_0} \in C_b^\infty \cap L^1$, and $E_0 = \Ncal(\rho_{f_0}) \in C_b^\infty \cap L^2$ by Lemma~\ref{lem:bg}.
+
+For part~(3), the shells $P_n < |v| < 2 P_n$ are pairwise disjoint, so $f_0 \in C^\infty(\R^6)$, $0 \le f_0 \le C_0\langle v\rangle^{-k}$, and $f_0(0, \frac{3}{2} P_n e_1) = P_n^{-k}$. Since the angular bump $\chi_\ang(P_n^{\beta_0}(\hat{v} - e_1))$ covers $S^2$-area $\asymp P_n^{-2\beta_0}$ and $4 - k - 2\beta_0 = -\frac{k - 3}{2} < 0$, we have
+\[
+  \iint_{\R^6} q(v) f_0(x, v)\,dx\,dv
+  \asymp \|\phi\|_{L^1} \sum_{n=1}^\infty P_n^{1-k}\cdot P_n^3\cdot P_n^{-2\beta_0}
+  = \|\phi\|_{L^1} \sum_{n=1}^\infty P_n^{-(k - 3)/2} < \infty.
+\]
+Similarly, $\rho_{f_0}(x) = c_0\phi(x) \in C_c^\infty(\R^3)$ with $c_0 \asymp \sum_{n=1}^\infty P_n^{3 - k - 2\beta_0} < \infty$, so $E_0 \in C_b^\infty \cap L^2$ by Lemma~\ref{lem:bg}. Since $|\nabla_v \hat{v}| \lesssim P_n^{-1}$ and $1 - \beta_0 = \frac{k - 1}{4} > \frac{1}{2} > 0$, every multi-index $\beta = (\beta_x, \beta_v)$ obeys
+\[
+  |\partial_x^{\beta_x}\partial_v^{\beta_v} f_0(x, v)|
+  \le C_\beta \langle v\rangle^{-k - |\beta_v|(1 - \beta_0)}.
+\]
+This establishes~\eqref{eq:deriv-init-1}--\eqref{eq:deriv-init-m} with $k_\beta \ge k > 3$.
+\end{proof}
+
+\section{Deferred Setup Proofs and Constant Tracking for Section 2}\label{app:setup}
+
+\subsection{Proofs of Lemmas~\ref{lem:bg}, \ref{lem:mollify}, \ref{lem:energy}, and Proposition~\ref{prop:signed}}\label{app:mollify}
+
+\begin{proof}[Proof of Lemma~\ref{lem:bg}]
+Pick a smooth radial cutoff $\eta \in C_c^\infty(\R^3)$ with $\eta(z) = 1$ on $|z| \le 1$ and $\eta(z) = 0$ outside $|z| \le 2$. Split $K_{\mathrm{N}}(z) := \frac{1}{4\pi} z |z|^{-3} = K_\loc + K_{\mathrm{far}}$, where $K_\loc := \eta K_{\mathrm{N}} \in L^1(\R^3)$ obeys $\|K_\loc\|_{L^1} \le 2$ and $K_{\mathrm{far}} := (1 - \eta) K_{\mathrm{N}} \in C^\infty(\R^3)$ satisfies $|\partial_z^\gamma K_{\mathrm{far}}(z)| \le c_\gamma \langle z\rangle^{-2-|\gamma|} \in L^\infty(\R^3)$ for every multi-index $\gamma$. Placing derivatives on $g$ in $K_\loc * g$ and on $K_{\mathrm{far}}$ in $K_{\mathrm{far}} * g$ gives~\eqref{eq:newton-est}, so $E_\bg \in C_b^\infty(\R^3)$. By $L^1$--$L^\infty$ interpolation, $\|\rho_\bg\|_{L^{6/5}} \le \|\rho_\bg\|_{L^1}^{5/6}\|\rho_\bg\|_{L^\infty}^{1/6} < \infty$, and the Hardy--Littlewood--Sobolev inequality yields $\|E_\bg\|_{L^2} \le C_{\mathrm{HLS}}\|\rho_\bg\|_{L^{6/5}} < \infty$. Since $\rho_\bg \in C_b^\infty \cap L^1$, the Newtonian potential $\Phi_\bg(x) := \frac{1}{4\pi}\int_{\R^3} |x - y|^{-1}\rho_\bg(y)\,dy$ lies in $C^2(\R^3)$ with $-\nabla_x \Phi_\bg = E_\bg$ and $-\Delta_x \Phi_\bg = \rho_\bg$ pointwise, so $\nabla_x \cdot E_\bg = \rho_\bg$ and $\nabla_x \times E_\bg = 0$. Since $E + E_\ext = \widetilde{E} + \widetilde{E}_\ext$, the shift is exact and preserves the regularity of $E_0$.
+\end{proof}
+
+We next note why Section~\ref{subsec:mollify} mollifies $C_b^1$ initial Maxwell data: taking $f_0 = 0$, $E_0 = 0$, a nonzero constant vector $c \in \R^3$, and $B_0(x) = g(|x|)(c\times x)$ with $g(r) := \eta(r)|r - 1|^{1+\alpha}$ ($0 < \alpha < 1$) yields the Kirchhoff trace
+\[
+  E(t, 0) = t\Bigl(2 g(t) + \frac{2}{3} t g'(t)\Bigr) c,
+\]
+which fails to be differentiable at $t = 1$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:mollify}]
+Fix any $(y, w)$ in the Euclidean ball $|(y, w)| \le \varepsilon_R \le \frac{1}{2}$. Since $|w| \le \varepsilon_R$, we have
+\[
+  \langle v\rangle \le \langle v - w\rangle + \varepsilon_R \le (1 + \varepsilon_R)\langle v - w\rangle, \qquad
+  q_\alpha(v + w) \le q_\alpha(v) + \varepsilon_R.
+\]
+From~\eqref{eq:f0R} and~\eqref{eq:tail-init}, we obtain~\eqref{eq:tail-R} with $(1 + \varepsilon_R)^k \to 1$ as $R \to \infty$, along with the exponential moment and pointwise exponential bounds with factor $e^{\gamma\varepsilon_R}$. By dominated convergence using $q_\alpha(v) \le q_\alpha(v - w) + \varepsilon_R$, we see that $\sum_\alpha \iint q_\alpha f_{0,\alpha}^{(R)}\,dx\,dv \to \sum_\alpha \iint q_\alpha f_{0,\alpha}\,dx\,dv$. We also have
+\[
+  \|\delta\rho_R\|_{L^1} \le \|\rho_0^{(R)} - \rho_0\|_{L^1} + \|\zeta_{\varepsilon_R}^{(3)} * \rho_0 - \rho_0\|_{L^1} \to 0.
+\]
+
+To prove~\eqref{eq:cb1-R}, combine $\sup_x \int |\nabla_x f_{0,\alpha}(x, v)|\,dv \le C_1'$ with Fubini's theorem and the fundamental theorem of calculus. We see that $\rho_0 \in W^{1,\infty}(\R^3)$ with $\|\nabla_x \rho_0\|_{L^\infty} \le N \emax C_1'$. Differentiating $\chi(x/R) f_{0,\alpha}$ in~\eqref{eq:f0R}, we obtain
+\[
+  \|\nabla_x \rho_0^{(R)}\|_{L^\infty} \le C(C_0 I_k + C_1'), \qquad I_k := \int_{\R^3} \langle v\rangle^{-k}\,dv < \infty,
+\]
+uniformly in $R \ge 1$. Hence $\|\delta\rho_R\|_{W^{1,\infty}}$ stays bounded. Applying~\eqref{eq:newton-est} at orders $0$ and $1$, we bound $\|\Ncal(\delta\rho_R)\|_{C_b^1}$ uniformly. By $L^1$--$L^\infty$ interpolation and Hardy--Littlewood--Sobolev, we have $\|\Ncal(\delta\rho_R)\|_{L^2} \le C_{\mathrm{HLS}} \|\delta\rho_R\|_{L^{6/5}} \to 0$. Since $\zeta_{\varepsilon_R}^{(3)} * (E_0, B_0) \to (E_0, B_0)$ in $L^2$ with uniformly bounded $C_b^1$ norms and $\nabla_x \cdot (\zeta_{\varepsilon_R}^{(3)} * E_0) = \zeta_{\varepsilon_R}^{(3)} * \rho_0$, parts~(1)--(3) follow.
+
+Under $C^m$-admissibility, we apply $\partial_x^{\beta_x}\partial_v^{\beta_v}$ ($1 \le |\beta| \le m + 1$) to $\chi(x/R)\chi(v/R) f_{0,\alpha}$ in~\eqref{eq:f0R}. By Leibniz's rule, each term is bounded by $R^{-|\mu|} |\partial^{\beta-\mu} f_{0,\alpha}| \lesssim \langle v\rangle^{-\tilde{k}_{m+1}}$, since $R^{-1} \le 1$ and $\tilde{k}_{m+1} \le k_{\beta-\mu}$ for every $\mu \le \beta$ (setting $k_0 := k$). Integrating in $v$ with $\tilde{k}_{m+1} > 3$, we bound $\|\delta\rho_R\|_{C_b^{m+1}}$ uniformly, and~\eqref{eq:newton-est} yields~\eqref{eq:cm-R}. We truncate the $v$-integral of $\partial_x^\gamma f_{0,\alpha}^{(R)}$ ($|\gamma| \le m + 1$) at $|v| > V_0$ via~\eqref{eq:cm-R} and see that $\partial_x^\gamma \delta\rho_R \to 0$ uniformly on compact subsets of $\R^3$ as $R \to \infty$. We split
+\[
+  \partial_x^\gamma \Ncal(\delta\rho_R) = K_\loc * (\partial_x^\gamma \delta\rho_R) + (\partial_x^\gamma K_{\mathrm{far}}) * \delta\rho_R.
+\]
+The local convolution vanishes on compact sets, while the far term vanishes uniformly since $\|\delta\rho_R\|_{L^1} \to 0$. Hence $(E_0^{(R)}, B_0^{(R)}) \to (E_0, B_0)$ in $C^{m+1}_\loc$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:energy}]
+We multiply~\eqref{eq:vlasov} by $q_\alpha(v)$ and integrate in $v$, noting that $\nabla_v q_\alpha = u_\alpha$ and $u_\alpha \cdot (u_\alpha \times (B + B_\ext)) \equiv 0$. Summing over $\alpha$ and adding Poynting's identity cancels the self-consistent electric work, yielding~\eqref{eq:energy-local}. Since $|u_\alpha| < 1$ and $q_\alpha \ge \mmin$, the right-hand side of~\eqref{eq:energy-local} is at most $\Lext(T) U$ in magnitude. Integrating over $\R^3$ and applying Gr\"onwall's inequality on $[0, t_*] \subset [0, T]$ gives~\eqref{eq:energy-gronwall}. Applying the divergence theorem to~\eqref{eq:energy-local} on the backward light cone $\{(s, y) : 0 \le s \le t,\, |y - x| \le t - s\}$ and noting $U - n \cdot S = \frac{1}{2}(|E + n \times B|^2 + |n \cdot B|^2) + \sum_\alpha \int q_\alpha d_\alpha f_\alpha\,dv$ with $G^2 \le 2(|E + n\times B|^2 + |n\cdot B|^2)$ yields~\eqref{eq:cone-flux}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:signed}]
+Under~\eqref{eq:mass-norm}, we have $|u|^2 = 1 - \hat{q}^{-2}$ and $|a|^2 = 1 - \hat{q}_{\beta,X}^{-2}$ for every species. Hence $t' = d/D$, $r' = d/D - 1$, and $r n' = N_0 := \frac{d}{D}(a - n) + n - u$. The algebraic identities
+\[
+  N_0 \cdot u - d r' - \hat{q}^{-2} = -\frac{e d}{D}, \qquad
+  N_0 + \frac{n(N_0 \cdot a)}{D} + k_0 = \frac{d}{D}\left(a - \frac{n}{\hat{q}_{\beta,X}^2 D}\right)
+\]
+hold as in~\cite[Lemma~6.1]{OAI26} for any source acceleration $b_\alpha$, including external fields. Summing~\eqref{eq:accel-split} over $\alpha = 1, \dots, N$ multiplies constants by at most $N \emax^2 / \mmin$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:fixedR} (Fixed-\texorpdfstring{$R$}{R} Local Theory)}\label{app:fixedR}
+
+\begin{proof}[Proof of Proposition~\ref{prop:fixedR}]
+Fix $R \ge 1$. We first verify that the mollified initial fields lie in $H^s(\R^3)$ for every $s \ge 0$ (with $R$-dependent norms). By Lemma~\ref{lem:mollify}(3), we have $E_0^{(R)} \in L^2(\R^3)$, $\nabla_x \cdot E_0^{(R)} = \rho_0^{(R)} \in C_c^\infty(\R^3) \subset H^s$, and $\nabla_x \times E_0^{(R)} = \nabla_x \times (\zeta_{\varepsilon_R}^{(3)} * E_0) \in H^s$ by Young's inequality (since $\nabla_x \times \Ncal(\delta\rho_R) = 0$). From
+\[
+  |\xi|^2|\widehat{E}_0^{(R)}|^2 = |\xi \cdot \widehat{E}_0^{(R)}|^2 + |\xi \times \widehat{E}_0^{(R)}|^2,
+\]
+we obtain $E_0^{(R)} \in H^s(\R^3)$ for all $s \ge 0$, and similarly for $B_0^{(R)} = \zeta_{\varepsilon_R}^{(3)} * B_0$. In the $H^s$ energy iteration~\cite[\S\S10.1--10.2]{OAI26},~\cite[\S6]{Kri26},~\cite[Remark~1.2]{LS15}, the external force is $v$-divergence-free. Its commutator adds at most $C_s \|K_\ext\|_{W^{s,\infty}} \|f_\alpha^{(R)}\|_{H^s}$ and cancels in differences of two solutions. We choose a local time step depending on $\|K_\ext\|_{W^{s,\infty}}$ and the support radius, and obtain a unique smooth solution on $[0, T_{\max}^{(R)})$.
+
+To prove~\eqref{eq:continuation}, suppose $\max_\alpha \sup_{(x,v) \in \supp f_\alpha^{(R)}(t)} |v| \le Q_* < \infty$ on $[0, t_*]$ for every $t_* < T_{\max}^{(R)} < \infty$. Transport of the initial maximum yields~\eqref{eq:f-tail-t} for any $k > 4$ with an $(R, Q_*)$-dependent constant. Substituting this bound into~\eqref{eq:GS-rep}--\eqref{eq:ang-int-0}, we bound $(E^{(R)}, B^{(R)})$ in $L^\infty$ on $[0, t_*]$. Integrating the force bound supplies a fixed-$R$ substitute for~\eqref{eq:disp-phys} without using Theorem~\ref{thm:bootstrap}. We feed the initial derivative bounds of $(f_{0,\alpha}^{(R)}, E_0^{(R)}, B_0^{(R)})$ into Sections~\ref{subsec:jac}--\ref{subsec:c1} and obtain uniform $C^1$ bounds~\eqref{eq:c1-bound}, and hence uniform $H^6$ bounds via~\cite[(10.6)]{OAI26} plus the external commutator estimate. This contradicts maximality of $T_{\max}^{(R)}$.
+\end{proof}
+
+\subsection{Tracking of Constants from \texorpdfstring{\cite{OAI26}}{[OAI26]}}\label{app:oai-audit}
+
+We record here how each component of~\cite{OAI26} used in Sections~\ref{sec:tail}--\ref{sec:bootstrap} transfers without spatial-diameter or $R$ dependence.
+
+We replace~\cite[Lemma~3.1]{OAI26} by Lemma~\ref{lem:energy}, using the mass-weighted energy $\E_*(T_0)$ and external factor $\Lext(T_0)$. We apply~\cite[Proposition~3.3]{OAI26} at fixed $R$, where particle densities have compact support, and replace its initial-support bound~\cite[(3.11)]{OAI26} by Lemma~\ref{lem:init-cone}(1)--(2).
+
+In~\cite[Lemma~4.1, \S\S4.3--4.4]{OAI26}, every constant depends only on $T_0, \E_*(T_0), \widehat{C}_0$, and $(M, A)$ via~\eqref{eq:boot-hyp}. For $w > P$, cell stability~\cite[(4.13)]{OAI26} uses $\tilde{w} = P$ and $m = \min(p, w) = p \le \tilde{w}$, so
+\[
+  S(\tilde{w}) = P L \le \frac{P^2 L}{m}.
+\]
+On bulk bins $64 \le p \le P$ with $\phi \ge c_*/P$ (at most $C L$ dyads), we use~\cite[Proposition~5.1, \S5.3]{OAI26}; Lemma~\ref{lem:polar-cap} covers $\phi < c_*/P$ and Lemma~\ref{lem:tail} covers $p > P$.
+
+For signed cancellation~\cite[Lemma~6.1, Proposition~6.3]{OAI26}, we use Proposition~\ref{prop:signed} with Lemma~\ref{lem:init-cone}(3) replacing~\cite[(6.18)]{OAI26}. Lemma~\ref{lem:dir-occ} extends~\cite[Lemmas~7.1--7.2]{OAI26} to all $w \ge 1$ with $\tilde{w} = \min(w, P)$, retaining $\|\Pi\|_{L^\infty} \le 2$ and absorbing tail terms via Lemma~\ref{lem:tail}. Proposition~\ref{prop:signed-impulse} and Theorem~\ref{thm:bootstrap} extend~\cite[Lemmas~8.1--8.4, Proposition~8.5, \S9]{OAI26} to all $w \ge 1$, with the $p = P \to 2P$ overlap bounded in Appendix~\ref{app:signed-impulse}. Compact support of $f_\alpha^{(R)}$ at fixed $R$ enters only to justify Fubini's theorem qualitatively and give a finite continuity bound $C_*(R)$, never entering $M, A, P_0$, or $\Dcal(T_0)$.
+
+\section{Deferred Dyadic Verifications for Sections 3 and 4}\label{app:dyadic}
+
+\subsection{Proof of Lemma~\ref{lem:tail} (Unconditional Tail Suppression)}\label{app:tail}
+
+\begin{proof}[Proof of Lemma~\ref{lem:tail}]
+Fix a tail bin with $p > P$, angular scales $\theta, \phi$ (plus $\sigma$ in the remaining sector), and radial scale $h \le 2$, absorbing $H_0$ into constants. Write $\nu = \theta$ in the small sector and $\nu = \min(\theta, \sigma)$ in the remaining sector; then $\theta \ge 1/p$, $\nu \le \theta \le 1$, and $\phi \le 1$. By~\eqref{eq:tail-f}, we have
+\begin{equation}\label{eq:tail-N}
+  N(t, s, n) := \int_{\mathrm{bin}} f_\alpha(s, X_\beta(t) - r n, v)\,dv \le C p^{3 - k} \nu^2.
+\end{equation}
+Writing $\Mcal$ for the bin hit measure (distinct from the bootstrap constant $M$ in~\eqref{eq:boot-hyp}), we recall from~\cite[(5.7)]{OAI26} the volume and occupation bounds
+\begin{equation}\label{eq:tail-M-int}
+\begin{aligned}
+  \int_{\mathrm{bin}} dt\,ds\,dn &\le C I h \phi^2, \qquad
+  \int_{\mathrm{bin}} N\,dt\,ds\,dn \le \frac{C \Mcal}{h^2 \phi^2}, \\
+  \int_{\mathrm{bin}} N^2\,dt\,ds\,dn &\le C \min\Bigl(I h \phi^2 p^{6 - 2k} \nu^4,\; \frac{p^{3-k} \nu^2 \Mcal}{h^2 \phi^2}\Bigr).
+\end{aligned}
+\end{equation}
+We use only the two crude occupation estimates of~\cite[Lemma~4.1, (4.7)--(4.8)]{OAI26} supplied by Lemma~\ref{lem:energy}:
+\begin{equation}\label{eq:crude-occ}
+  \Mcal \le C \frac{\max(I, h)}{p}, \qquad \Mcal \le C I \frac{\phi^2}{\theta^2}.
+\end{equation}
+Alongside the four pointwise majorants in~\cite[p.~20]{OAI26} under measure $dy = r^2 ds\,dn$, the bound $|B + B_\ext| \le |B| + \mmin \Mext(T_0)/\emax$ adds one extra term $S_{b,\ext} := C \Mext(T_0) f_\alpha \phi/(r p)$:
+\[
+  T_r = \frac{f_\alpha}{r^2 p^2 \theta^2}, \quad
+  T_\perp = \frac{f_\alpha \phi}{r^2 p^2 \theta^3}, \quad
+  S_g = \frac{f_\alpha \phi G_\tot}{r p \theta^2}, \quad
+  S_b = \frac{f_\alpha \phi |B|}{r p}, \quad
+  S_{b,\ext} = C \Mext(T_0)\frac{f_\alpha \phi}{r p}.
+\]
+Here $G_\tot := G + 2\mmin\Mext(T_0)/\emax$ satisfies $\sum_\phi G_{\tot,\phi} \le C(T_0, \E_*(T_0), \Lext, \Mext)$. Applying Cauchy--Schwarz, \eqref{eq:tail-M-int}, and~\cite[(5.4)--(5.6)]{OAI26} (with $\sum_\phi G_{\tot,\phi} \le C$, $\sum_\phi F_\phi \le C$ over dyadic $\phi \le 1$, and $F = F_\phi$ for $h \le I$, $F = 1$ for $h > I$), we obtain the single-bin near and far bounds:
+\begin{itemize}
+\item $T_r$: near bound $C I h p^{1 - k} (\nu/\theta)^2 \phi^2$.
+\item $T_\perp$: near bound $C I h p^{1 - k} \theta^{-3} \nu^2 \phi^3$; far bound $C \Mcal / (h^2 \phi p^2 \theta^3)$.
+\item $S_g$: near bound $C \sqrt{I h}\, p^{2 - k} (\nu/\theta)^2 \phi^2 \sqrt{G_{\tot,\phi}}$ (using $I \le \sqrt{I}$ for $I \le 1$); far bound $C \sqrt{I}\sqrt{p^{1-k} \Mcal}\, \nu (\theta^2 h)^{-1} \sqrt{G_{\tot,\phi}}$.
+\item $S_b$: near bound $C \sqrt{I(I+h) h}\, p^{2 - k} \nu^2 \phi \sqrt{F}$; far bound $C \sqrt{I + h}\sqrt{p^{1-k} \Mcal}\, \nu (\phi h)^{-1} \sqrt{F}$.
+\item $S_{b,\ext}$: near bound $C \Mext(T_0) I h^2 p^{2 - k} \nu^2 \phi^3$.
+\end{itemize}
+
+We sum over $h, \sigma, \theta, \phi$, and $p > P$ using the dyadic balancing identity
+\[
+  \sum_{h \in 2^\Z} \min\bigl(a h^\alpha,\; b h^{-\beta}\bigr)
+  \le C_{\alpha,\beta}\, a^{\beta/(\alpha+\beta)} b^{\alpha/(\alpha+\beta)},
+  \qquad \sum_\sigma \nu^s \le C_s \theta^s \quad (s > 0).
+\]
+This yields the eight tail bounds:
+\begin{enumerate}
+\item For $T_r$, we sum the near bound directly and obtain $C I \sum_{p > P} p^{1-k}\log p \le C \sqrt{I}\, P^{-(k-2)/2}$ ($k > 1$).
+\item For $T_\perp$ with $h \le I$, we insert $\Mcal \le C I / p$ and balance $h^1$ against $h^{-2}$ to obtain $C I p^{(-1-2k)/3}\allowbreak\theta^{-3}\nu^{4/3}\phi^{5/3}$. Summing $\sigma$, $\theta \ge 1/p$, and $\phi \le 1$ yields $C I \sum_{p > P} p^{-(2k-4)/3} \le C \sqrt{I}\, P^{-(2k-4)/3}$ ($k > 2$).
+\item For $T_\perp$ with $h > I$, we insert $\Mcal \le C h / p$ and balance $h^1$ against $h^{-1}$ to obtain $C \sqrt{I}\, p^{-1-k/2}\allowbreak\theta^{-3}\nu\phi$. Summing $\sigma$, $\theta \ge 1/p$, and $\phi \le 1$ yields $C \sqrt{I} \sum_{p > P} p^{-(k-2)/2} \le C \sqrt{I}\, P^{-(k-2)/2}$ ($k > 2$).
+\item For $S_g$ (all sectors) with $h \le I$, we insert $\Mcal \le C I / p$ and balance $h^{1/2}$ against $h^{-1}$ to get $C I^{2/3} p^{(8-5k)/6}\allowbreak\nu^{5/3}\theta^{-2}\phi^{4/3}\allowbreak\sqrt{G_{\tot,\phi}}$. Summing $\sigma, \theta \ge 1/p$ and applying Cauchy--Schwarz in $\phi \le 1$, we obtain $C \sqrt{I} \sum_{p > P} p^{-5(k-2)/6} \le C \sqrt{I}\, P^{-5(k-2)/6}$ ($k > 2$).
+\item For $S_g$ (all sectors) with $h > I$, we insert $\Mcal \le C h / p$ and balance $h^{1/2}$ against $h^{-1/2}$ to get $C \sqrt{I}\, p^{(4-3k)/4}\allowbreak\nu^{3/2}\theta^{-2}\phi\allowbreak\sqrt{G_{\tot,\phi}}$. Summing $\sigma, \theta \ge 1/p$ and applying Cauchy--Schwarz in $\phi \le 1$, we obtain $C \sqrt{I} \sum_{p > P} p^{-3(k-2)/4} \le C \sqrt{I}\, P^{-3(k-2)/4}$ ($k > 2$).
+\item For $S_b$ with $h \le I$, we use $I + h \le 2I$, $F = F_\phi$, and $\Mcal \le C I / p$. Balancing $h^{1/2}$ against $h^{-1}$, we get $C I p^{(8-5k)/6}\nu^{5/3}\phi^{1/3}\sqrt{F_\phi}$. Summing $\sigma, \theta \le 1$ and applying Cauchy--Schwarz in $\phi \le 1$ yields $C \sqrt{I}\, P^{-(5k-8)/6}$ ($k > 8/5$).
+\item For $S_b$ with $h > I$, we use $I + h \le 2h$, $F = 1$, and $\Mcal \le C I \phi^2/\theta^2$. Balancing $h^1$ against $h^{-1/2}$, we get $C \sqrt{I}\, p^{-(2k-3)/3}\nu^{4/3}\theta^{-2/3}\phi^{1/3}$. Geometric angular summation~\cite[(5.12)]{OAI26} yields $C \sqrt{I}\, P^{-(2k-3)/3}$ ($k > 3/2$).
+\item For $S_{b,\ext}$ ($p > P$), we sum the near bound $C \Mext(T_0) I h^2 p^{2-k}\nu^2\phi^3$ over $h \le 2$, $\sigma, \theta \le 1$, $\phi \le 1$, and $p > P$, and obtain $C \Mext(T_0) I P^{2-k} \le C \Mext(T_0)\sqrt{I}\, P^{-(k-2)}$ ($k > 2$).
+\end{enumerate}
+For every $k > 2$, we have $\frac{2k-3}{3} > \frac{k-2}{2}$, $\frac{5k-8}{6} > \frac{k-2}{2}$, and $k - 2 > \frac{k-2}{2}$. Every term decays at least as fast as $P^{-(k-2)/2}$, which proves~\eqref{eq:tail-bound}.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:polar-cap} (Polar-Cap Lumping Lemma)}\label{app:polar-cap}
+
+\begin{proof}[Proof of Lemma~\ref{lem:polar-cap}]
+In unit-mass coordinates~\eqref{eq:mass-norm}, $q(v) \ge 1$ implies $\theta \ge 1/p \ge 1/P = 4 c_*/P > 4\phi$, which proves~(1). For~(2), every bulk bin on $\phi < c_*/P$ satisfies $\nu \asymp \theta$ and $\theta \ge 1/p$. The near bounds in~\cite[(5.8)]{OAI26} hold for all $h \le 2$, including deficit bins $h \le \lambda \le C P^{-2}$, and sum with no $\log w$ loss:
+\begin{enumerate}
+\item For $T_r$, we sum $C I h p \phi^2$ over $h \le 2$, $\theta \ge 1/p$ ($O(L)$ dyads), $p \le P$, and $\phi < c_*/P$, obtaining $C I L / P \ll C I S(P)$.
+\item For $T_\perp$, we sum $C I h p \theta^{-1} \phi^3$ over $h \le 2$, $\theta \ge 1/p$ ($\le C p$), $p \le P$ ($\le C P^2$), and $\phi < c_*/P$ ($\le C P^{-3}$), obtaining $C I / P \ll C I S(P)$.
+\item For $S_g$, we sum $C I \sqrt{h}\, p^2 \phi^2 \sqrt{G_{\tot,\phi}}$ over $h \le 2$, $\theta \ge 1/p$ ($O(L)$ dyads), $p \le P$ ($\le C P^2$), and apply Cauchy--Schwarz over $\phi < c_*/P$ ($\sum_{\phi < c_*/P} \phi^2 \sqrt{G_{\tot,\phi}} \le C/P^2$), obtaining $C I L \ll C I S(P)$.
+\end{enumerate}
+
+For~(3), the spherical cap $\Ccal_P = \{n \in S^2 : D_\beta \le 8 c_*^2/P^2\}$ has area at most $C/P^2$. Since $S_b = f_\alpha \sqrt{D_\beta} |B| / (r p)$, Cauchy--Schwarz on $\Ccal_P$ yields
+\[
+  \int_{\Ccal_P} S_b\, r^2\,dt\,ds\,dn
+  \le \frac{1}{p}\Bigl(\int_{\Ccal_P} r^2 D_\beta |B|^2\,dt\,ds\,dn\Bigr)^{1/2}
+  \Bigl(\int_{\Ccal_P} N^2\,dt\,ds\,dn\Bigr)^{1/2}.
+\]
+We change variables via $(t, n) \mapsto y = X_\beta(t) - (t - s) n$ (Jacobian $r^2 D_\beta$) and apply Lemma~\ref{lem:energy}; this bounds the first factor by $C\sqrt{I + h}$. From $N \le C p^3 \theta^2$ and $\int_{\Ccal_P} dt\,ds\,dn \le C I h / P^2$, the second factor is at most $C p^3 \theta^2 \sqrt{I h} / P$. Summing $C \sqrt{I(I+h) h}\, p^2 \theta^2 / P \le C \sqrt{I h}\, p^2 \theta^2 / P$ geometrically over $h \le 2$, $\theta \le 1$, and $p \le P$, we obtain $C \sqrt{I}\sum_{p \le P} p^2/P \le C P\sqrt{I}$. This proves~\eqref{eq:polar-cap}.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:direct} (Unified Direct and Absolute Force Bounds)}\label{app:direct}
+
+\begin{proof}[Proof of Proposition~\ref{prop:direct}]
+If $w \le P$, then $\tilde{w} = w$. Here~\cite[Proposition~5.1]{OAI26} and Appendix~\ref{subsec:ext-mag}'s bulk $S_{b,\ext}$ bound control the bulk, Lemma~\ref{lem:tail} bounds the tail by $C_\tail \sqrt{I} \le C B(I, w)$, and the direct external force contributes at most $C \Mext(T_0) I \le C B(I, w)$.
+
+If $w > P$, then $\tilde{w} = P$ and $I \le 1$. On $\phi < c_*/P$, the small sector is empty and Lemma~\ref{lem:polar-cap} bounds all bulk remaining-sector terms by $C B(I, P)$. On $\phi \ge c_*/P$ (at most $C L$ dyads),~\cite[\S5.3]{OAI26} applies with $m = p$ and $S(P) = P L$. The plain small-sector $S_g$ term yields $C I^{3/4} P^{3/2} \le C \sqrt{P}\, P\sqrt{I}$, and the parameter terms yield $C I(\sqrt{M} + (A L)^{1/4})\sqrt{P} \sum_{p \le P} p \le C \sqrt{P}\,(M + \sqrt{A}) I S(P)$. Adding Lemma~\ref{lem:tail}, we obtain~\eqref{eq:abs-force}.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:dir-occ} (Direction Changes and Improved Occupation)}\label{app:dir-occ}
+
+\begin{proof}[Proof of Lemma~\ref{lem:dir-occ}]
+For $w \le P$, we have $\tilde{w} = w$, and parts~(1)--(2) follow from~\cite[Lemmas~7.1--7.2]{OAI26}. We use Lemma~\ref{lem:init-cone}(3) for $B_0$ with the rescaled projector $\Pi := \frac{1}{8} w P_X / |V_\beta|$ ($\|\Pi\|_{L^\infty} \le 2$), Lemma~\ref{lem:tail} for tail bins $p > P$, and the bulk/tail cutoff transition estimate of Appendix~\ref{app:signed-impulse} for overlapping $p = P \to p' = 2P$ cutoff derivatives.
+
+Now take $w > P$, so $\tilde{w} = P$, $I \le 1$, $\delta \in [P^{-3/5}, P^{-1/10}]$, and $|V_\beta| \ge q(V_\beta)/2 \ge w/16$ (since $w > P \ge 1024$). In part~(1), we retain the full partition of unity including $p' > P$ and select the bulk bins ($64 \le p \le P$, $\theta < \kappa\phi$, $p\theta\sqrt{h} \le 1$). This enforces $\phi > 1/(\kappa P) > c_*/P$, leaving $O(L)$ dyads in $p, \theta, \phi$. Selected radial sums over arbitrarily small $h$ converge geometrically via $\sqrt{h}$ as in~\cite[(7.4)]{OAI26}, and the complementary $p\theta\sqrt{h} > 1$ bins contain finitely many radial dyads. We apply Proposition~\ref{prop:signed} (\cite[Proposition~6.3]{OAI26}) with the same rescaled projector $\Pi := \frac{1}{8} w P_X / |V_\beta|$, which obeys $\|\Pi\|_{L^\infty} \le 2$ and $|\int \psi \Pi K_\beta\,dt| \ge \frac{1}{16} w \delta$ on each complete interval:
+\begin{enumerate}
+\item Receiver and projector derivatives~\cite[(7.5)]{OAI26} contribute at most $(C L^2/w)\int_J |K_\beta|\,dt \le C(M,A)(P^{3/2}/w) L^3 \le C(M,A) P^{1/2} L^3$.
+\item Weight derivatives contribute $C L^2 N_c$, the initial-cone term $B_0$ contributes $C_\init$ by Lemma~\ref{lem:init-cone}(3), and tail bins contribute $C_\tail$ by Lemma~\ref{lem:tail}.
+\item Across $p = P \to p' = 2P$, bulk/tail boundary cutoff derivatives contribute at most $C_\tail + C P^{3-k} \ll C P$ (verified in Appendix~\ref{app:signed-impulse}).
+\item Bulk small-sector remaining terms contribute $C(M,A) P L^5 \le C(M,A) w L^5$, since $m = p$ yields $p/m = 1$.
+\end{enumerate}
+Summing over $N_c$ complete intervals, we have
+\[
+  \frac{1}{16} N_c w \delta \le C(M,A) P L^6 + C L^2 N_c.
+\]
+Since $w\delta > P\delta \ge P^{2/5} \gg C L^2$, we absorb $C L^2 N_c$ and obtain $N_c \le C(M,A)(P/w) L^6 / \delta \le C(M,A) L^6/\delta$.
+
+For~(2) with $w > P$ ($m = p$, $I_m^0 = (p/P)^2$), on any extended source interval of length at most $C_T \lambda_0 \le 1$,~\eqref{eq:boot-hyp} keeps $|\Delta V_\beta| \le P/10 < w/10$ and $q \asymp w$. Picking the nearest dyad $w'$ for a reference hit as on~\cite[p.~32]{OAI26} keeps $\min(w', P)$ comparable to $\min(w, P)$ even near a band edge. Part~(1) partitions directions into at most $C(M,A) L^6/\phi$ cells at $\delta = c_2\phi \in [P^{-3/5}, P^{-1/10}]$, and the speed deficit satisfies $O(w^{-2}) \le O(P^{-2}) \le O(m^{-2}) \ll \phi$. The monotone-crossing argument of~\cite[pp.~32--33]{OAI26} therefore applies directly.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:signed-impulse} (Selection and Bulk/Tail Transition)}\label{app:signed-impulse}
+
+\begin{proof}[Proof of Proposition~\ref{prop:signed-impulse}]
+We keep the full smooth partition of unity $\sum_j \beta_j \equiv 1$ across all dyads $p \ge 64$, including tail bins $p' > P$. Define the selection index set $\Scal$ strictly inside the bulk small sector ($64 \le p \le P$, $\theta < \kappa\phi$, which forces $\phi > c_*/P$) by~\cite[(8.6)--(8.8)]{OAI26}, replacing $w$ by $\tilde{w}$ in the third row of~\cite[(8.6)]{OAI26} via Lemma~\ref{lem:dir-occ}(2) and taking weight $W = (P\theta)^{-\epsilon}\phi^\epsilon h^\epsilon$ ($\epsilon = 10^{-5}$). Set $\chi := \sum_{j \in \Scal} \beta_j$.
+
+We bound the four contributions in turn:
+\begin{enumerate}
+\item \emph{Unselected tail and bulk bins.} Unselected tail bins $p > P$ contribute at most $C_\tail\sqrt{I}$ by Lemma~\ref{lem:tail}. Unselected bulk small-sector $S_g$ bins and $\sum_\Scal W \le C$ follow from~\cite[Lemma~8.1]{OAI26}, and Proposition~\ref{prop:direct} bounds all remaining unselected bulk terms.
+\item \emph{Receiver coefficient on selected bulk bins~\cite[Lemma~8.2]{OAI26}.} Since $\tilde{w} = \min(w, P) \le w$, we have $w^{-1} \le \tilde{w}^{-1}$ and
+\[
+  U = w^{-1} \min\bigl\{h^2 (p\theta)^3,\; (p\theta h \phi^2)^{-1}\bigr\}
+  \le \tilde{w}^{-1} \min\bigl\{h^2 (p\theta)^3,\; (p\theta h \phi^2)^{-1}\bigr\} =: \widetilde{U}.
+\]
+Write $\tilde{w} = P^z$ with $z \in [0, 1]$ and $c = 1 - z \ge 0$ (so $z = 1, c = 0$ when $w \ge P$). Every rational inequality in~\cite[(8.11)--(8.20)]{OAI26} holds with $\tilde{w}$ and Lemma~\ref{lem:dir-occ}(2), yielding $U \le \widetilde{U} \le \tilde{w}^{-1/2} W$. Summing over $\Scal$, we obtain total receiver coefficient $\le C \tilde{w}^{-1/2}$. Multiplying by Proposition~\ref{prop:direct}'s bound~\eqref{eq:abs-force} ($\le C\sqrt{\tilde{w}}\, B(I, \tilde{w})$) yields $C B(I, \tilde{w})$.
+\item \emph{Cutoff derivative transitions.} Since $\sum_j \beta_j \equiv 1$ on $p \ge 64$, every derivative $\partial\chi = -\sum_{j \notin \Scal} \partial\beta_j$ lives on overlaps between selected bulk bins ($p \le P$) and unselected adjacent bins ($p' \le P$ or $p' = 2P$). On a \emph{bulk neighbor} ($p' \le P$), we have $m = \min(p', w) = \min(p', \tilde{w})$, and the bin violates either the near or far condition in~\cite[(8.8)]{OAI26} (or lies in a structural neighbor $\theta \ge \kappa\phi$), so~\cite[Lemmas~8.3--8.4]{OAI26} apply directly with $B(I, \tilde{w})$. On a \emph{tail neighbor} ($p' = 2P > P$), the momentum cutoff $\beta_p(q)$ is unaffected by geometric derivatives $\partial_{(r,n)}$ and velocity-angle derivatives $\partial_u$, so those terms stay inside $p \le P$. We bound all source and spatial cutoff errors on overlapping tail bins ($p' = 2P$, enlarged small sector $\theta \lesssim \phi$) directly: Lemma~\ref{lem:tail} bounds the source-cutoff majorants~\cite[(6.12)]{OAI26} by $C_\tail\sqrt{I}\,P^{-\delta(k)}$. For the spatial transition error $C f_\alpha \phi/(r^2\theta)$ in~\cite[(6.13)]{OAI26}, we use $N \le C (p')^{3-k}\theta^2$ from~\eqref{eq:tail-N}, $n$-area $O(\phi^2)$, and $ds$-length $O(h)$ to obtain $C I h (p')^{3-k} \theta \phi^3$. Summing geometrically over $h \le 2$, $\theta \lesssim \phi \le 1$, and $p' \ge 2P$, we obtain at most $C I P^{3-k} \ll C P\sqrt{I}$ whenever $k > 3$.
+\item \emph{Initial-cone boundary and direct external impulse.} By Lemma~\ref{lem:init-cone}(3), these terms are at most $(C_\init + C \Mext(T_0)) I \le C P\sqrt{I}$.
+\end{enumerate}
+Summing over $\alpha = 1, \dots, N$ in~\eqref{eq:accel-split}, we establish~\eqref{eq:signed-impulse}.
+\end{proof}
+
+\subsection{Strict Improvement and Continuity Closure for Theorem~\ref{thm:bootstrap}}\label{app:boot-step1}
+
+\begin{proof}[Strict improvement and continuity closure in Theorem~\ref{thm:bootstrap}]
+Fix $R \ge 1$, $t_* \in [0, \min(T_0, T_{\max}^{(R)}))$, and dyadic $P \ge P_0$ satisfying~\eqref{eq:P-choice} on $[0, t_*]$. Suppose~\eqref{eq:boot-hyp} holds on $[0, \tau] \subset [0, t_*]$. Fix $\beta$, $z \in \R^6$, a dyad $w \ge 1$, and $J = [t_1, t_2] \subset [0, \tau]$ of length $I \in (0, 1]$ with $w/8 \le q(V_\beta) \le 8w$. If $w \le P$ and $B_w(I) \ge 32w$, then
+\[
+  \bigl|V_\beta(t_2) - V_\beta(t_1)\bigr| \le q(V_\beta(t_2)) + q(V_\beta(t_1)) \le 16w \le \frac{1}{2} B_w(I).
+\]
+Otherwise, requiring $M \ge 32$ enforces $I \le (w/P)^2 = (\tilde{w}/P)^2$. If $w > P$, then $\tilde{w} = P$ and $I \le 1 = (\tilde{w}/P)^2$ holds directly.
+
+Condition~\eqref{eq:I-bound} holds in all remaining cases, so Proposition~\ref{prop:signed-impulse} yields~\eqref{eq:signed-impulse}. Restoring the two monotone ramps of length $\eta I$ by integration by parts and~\eqref{eq:boot-hyp}, as in~\cite[\S9, (9.2)]{OAI26}, we have
+\[
+  \bigl|V_\beta(t_2) - V_\beta(t_1)\bigr|
+  \le \bigl(C_\eta + 2 M \sqrt{\eta}\bigr) P \sqrt{I}
+  + \Bigl(C_\eta\bigl(M + \sqrt{A}\bigr) + 2 A \eta\Bigr) I S(\tilde{w}).
+\]
+Choose $\eta \in (0, 1/2)$ with $2\sqrt{\eta} \le 1/8$ and $2\eta \le 1/8$, and set
+\[
+  M := \max(32,\, 8 C_\eta), \qquad
+  A := \max\bigl(1,\, 16 C_\eta M,\, 256 C_\eta^2\bigr), \qquad
+  P_0 := \max\bigl(1024,\, P_*(M, A)\bigr).
+\]
+Then $C_\eta + 2 M\sqrt{\eta} \le \frac{1}{4} M$ and $C_\eta M + C_\eta\sqrt{A} + 2 A\eta \le (\frac{1}{16} + \frac{1}{16} + \frac{1}{8}) A = \frac{1}{4} A$. We obtain $|V_\beta(t_2) - V_\beta(t_1)| \le \frac{1}{4} B_{\tilde{w}}(I) \le \frac{1}{2} B_{\tilde{w}}(I)$, where $\eta, M, A, P_0$ are independent of $R$ and $t_*$. At fixed $R$, the smooth fields obey the finite force bound
+\[
+  C_*(R) := \frac{\emax}{\mmin} \sup_{[0, t_*] \times \R^3} \bigl(|E^{(R)}| + |B^{(R)}| + |E_\ext| + |B_\ext|\bigr) < \infty
+\]
+uniformly in $z \in \R^6$, so the continuity argument of~\cite[\S9, p.~41]{OAI26} closes~\eqref{eq:boot-hyp} on $[0, t_*]$.
+\end{proof}
+
+\section{Deferred Proofs for Sections 6 and 7}\label{app:limits}
+
+\subsection{Proof of Theorem~\ref{thm:cm} (All-Order \texorpdfstring{$C^m$/$C^\infty$}{Cm/Cinfty} Induction)}\label{app:cm}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cm}]
+We induct on $m \ge 2$. The base cases $m = 0, 1$ are Theorems~\ref{thm:c0-field} and~\ref{thm:c1}. Assume~\eqref{eq:cm-bound} through order $m - 1$, noting that $\tilde{k}_m \ge \tilde{k}_{m+1}$.
+
+\emph{Linear characteristic bound at order $m$.} Differentiating the characteristic system $m$ times in $(x, v)$ places every product of lower-order ($\le m - 1$) derivatives inside the induction hypothesis. Only $(\nabla^m X_\alpha, \nabla^m V_\alpha)$ and $\nabla_x^m K$ enter at order $m$, and they enter linearly. By Gr\"onwall's inequality, we have
+\begin{equation}\label{eq:char-m}
+  |\nabla_{x,v}^m X_\alpha(0; t, x, v)| + |\nabla_{x,v}^m V_\alpha(0; t, x, v)|
+  \le C_m'(T)\left(1 + \int_0^t \|\nabla_x^m K(s)\|_{L^\infty_x}\,ds\right).
+\end{equation}
+Applying Fa\`a di Bruno's formula to $f_\alpha(t, x, v) = f_{0,\alpha}(X_0, V_0)$ with Lemma~\ref{lem:mollify}(4)~\eqref{eq:cm-R} and $\tilde{k}_{m+1} > 3$, we obtain for every multi-index $\beta$ with $|\beta| = m$:
+\begin{equation}\label{eq:df-m}
+  |\nabla_{x,v}^\beta f_\alpha(t, x, v)|
+  \le C_m''(T) \langle v\rangle^{-\tilde{k}_{m+1}}\left(1 + \int_0^t \|\nabla_x^m K(s)\|_{L^\infty_x}\,ds\right).
+\end{equation}
+
+\emph{Single-integration-by-parts representation for $\partial_x^\gamma K$ ($|\gamma| = m - 1$) and direct differentiation.} Apply $\partial_x^\gamma$ ($|\gamma| = m - 1$) to~\eqref{eq:vlasov}--\eqref{eq:gauss}. Setting $g_\alpha := \partial_x^\gamma f_\alpha$ and using $\nabla_v \cdot (\partial_x^\eta \widetilde{K}_\alpha) \equiv 0$, we obtain
+\begin{equation}\label{eq:high-vlasov}
+  S_\alpha g_\alpha = -\nabla_v \cdot \left(\sum_{\eta \le \gamma} \binom{\gamma}{\eta} (\partial_x^\eta \widetilde{K}_\alpha)\,\partial_x^{\gamma - \eta} f_\alpha\right)
+  =: -\nabla_v \cdot F_{\gamma,\alpha}.
+\end{equation}
+At fixed $R$, the truncated solutions are smooth with compactly supported particle densities, so the linear single-integration-by-parts formula~\eqref{eq:GS-rep} applies to $\partial_x^\gamma K$ with density $g_\alpha$ and flux $F_{\gamma,\alpha}$. We shift $y = x + z$ and apply $\partial_{x_i}$ to~\eqref{eq:GS-rep} for $\partial_x^\gamma K$:
+\begin{enumerate}
+\item $\partial_{x_i}\partial_x^\gamma K_\homog$ is the spatial derivative of the free wave with data $(\partial_x^\gamma E_0^{(R)},\allowbreak \nabla\times\partial_x^\gamma B_0^{(R)})$ and $(\partial_x^\gamma B_0^{(R)},\allowbreak -\nabla\times\partial_x^\gamma E_0^{(R)})$, which is bounded uniformly by $\|E_0^{(R)}, B_0^{(R)}\|_{C_b^{m+1}} \le M_{m+1}$.
+\item For $\partial_{x_i}\partial_x^\gamma K_{\bdry,\alpha}$, we combine~\eqref{eq:GS-kernels}, \eqref{eq:cm-R}, and $\int_{S^2} d_\alpha^{-1/2}\,d\omega \le 8\pi$ to obtain
+\[
+  |\partial_{x_i}\partial_x^\gamma K_{\bdry,\alpha}|
+  \le C t \widetilde{C}_m \int_{\R^3} \langle v\rangle^{-\tilde{k}_{m+1}}\,dv
+  \lesssim t \widetilde{C}_m \qquad (\tilde{k}_{m+1} > 3).
+\]
+\item For $\partial_{x_i}\partial_x^\gamma K_{T,\alpha}$ and $\partial_{x_i}\partial_x^\gamma K_{S,\alpha}$, we integrate $|H_{T,\alpha}| |\partial_{y_i}\partial_x^\gamma f_\alpha|$ and $|H_{S,\alpha}| |\partial_{y_i} F_{\gamma,\alpha}|$ via~\eqref{eq:ang-int-0} and~\eqref{eq:df-m} ($\tilde{k}_{m+1} > 3 > 2$), obtaining at most $C_m(T)\bigl(1 + \int_0^t \|\nabla_x^m K(s)\|_{L^\infty_x}\,ds\bigr)$.
+\end{enumerate}
+Summing over $|\gamma| = m - 1$ and $i \in \{1, 2, 3\}$, we obtain
+\[
+  \|\nabla_x^m K(t)\|_{L^\infty_x} \le C_m^*(T)\left(1 + \int_0^t \|\nabla_x^m K(s)\|_{L^\infty_x}\,ds\right).
+\]
+Linear Gr\"onwall combined with~\eqref{eq:char-m}--\eqref{eq:df-m} proves~\eqref{eq:cm-bound}.
+\end{proof}
+
+\subsection{Compactness and Renormalization Verification for Theorem~\ref{thm:h1}}\label{app:h1-limit}
+
+\begin{proof}[Proof of limit passage and renormalization]
+By~\eqref{eq:h1-bounds} and Aubin--Lions / Rellich--Kondrachov compactness, a diagonal subsequence $R_j \to \infty$ obeys $(E^{(R_j)}, B^{(R_j)}) \to (E, B)$ strongly in $C([0, T]; L^2(B_L))$ for every $T, L > 0$, with $(E, B) \in L^\infty([0, T]; H^1_\loc(\R^3) \cap L^\infty(\R^3))$, while $f_\alpha^{(R_j)} \rightharpoonup^* f_\alpha$ weak-star in $L^\infty([0, T]\times\R^6)$. Since $k > 3$ in~\eqref{eq:f-tail-t}, we have $\rho^{(R_j)} \rightharpoonup^* \rho$ and $j^{(R_j)} \rightharpoonup^* j$. Strong $L^2_\loc$ convergence of the fields and weak-star $L^\infty$ convergence of $f_\alpha^{(R_j)}$ let us pass to the limit in $\widetilde{K}_\alpha^{(R_j)} f_\alpha^{(R_j)}$, yielding a global distributional solution of~\eqref{eq:vlasov}--\eqref{eq:rhoj}.
+
+For any $\varphi \in C_c^\infty(\R^6)$, $\frac{d}{dt}\langle f_\alpha^{(R_j)}(t), \varphi\rangle$ stays uniformly bounded by~\eqref{eq:vlasov}, \eqref{eq:f-tail-t}, and~\eqref{eq:c0-field}. By density and diagonal extraction, we obtain convergence in $C([0, T]; L^2_\loc\text{-weak})$ with initial datum $f_{0,\alpha}$, together with weak $H^1_\loc$ continuity of $(E, B)$ and a weakly continuous $L^2_\loc$ representative of $(\partial_t E, \partial_t B)$. Lower semicontinuity and monotone exhaustion transfer~\eqref{eq:poly-prop}--\eqref{eq:h1-bounds} to the limit at all $t \in [0, T]$ with $(1+\varepsilon_R)^k \to 1$ and $e^{\gamma\varepsilon_R} \to 1$.
+
+Finally, the limit drift $b_\alpha(t, x, v) := (u_\alpha(v), \widetilde{K}_\alpha(t, x, v))$ obeys $\nabla_{x,v}\cdot b_\alpha = 0$ and lies in $L^\infty([0, T]; W^{1,2}_\loc(\R^6)) \subset L^1_{\loc, t} W^{1,1}_{\loc, x, v}$, with $f_\alpha \in L^\infty([0, T]\times\R^6)$. Convolving $\partial_t f_\alpha + \nabla_{x,v}\cdot(b_\alpha f_\alpha) = 0$ against a phase-space mollifier $\rho_\varepsilon \in C_c^\infty(B_\varepsilon(0) \subset \R^6)$, we obtain
+\[
+  (\partial_t + b_\alpha\cdot\nabla_{x,v})(f_\alpha * \rho_\varepsilon) = r_\varepsilon, \qquad
+  r_\varepsilon := b_\alpha\cdot\nabla_{x,v}(f_\alpha * \rho_\varepsilon) - \nabla_{x,v}\cdot\bigl((b_\alpha f_\alpha) * \rho_\varepsilon\bigr).
+\]
+By the DiPerna--Lions commutator lemma~\cite[Lemma~II.1]{DL89b}, $\|r_\varepsilon\|_{L^1(K)} \le C\|f_\alpha\|_{L^\infty}\|\nabla_{x,v} b_\alpha\|_{L^1(K_\varepsilon)}$ and $r_\varepsilon \to 0$ in $L^1_\loc((0, T)\times\R^6)$ as $\varepsilon \downarrow 0$. Applying the classical chain rule to $\beta(f_\alpha * \rho_\varepsilon)$ and letting $\varepsilon \downarrow 0$, we obtain~\eqref{eq:renorm}.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:classical-energy} (Classical Limit and Exact Energy Balance)}\label{app:classical-energy}
+
+\begin{proof}[Proof of Proposition~\ref{prop:classical-energy}]
+By Theorems~\ref{thm:c0-field}, \ref{thm:c1}, and~\ref{thm:cm}, all spatial and velocity derivatives of $(f_\alpha^{(R)}, E^{(R)}, B^{(R)})$ through order $m$ stay uniformly bounded in $R$ on $[0, T]$ with velocity exponent $\tilde{k}_{m+1} > 3$. We integrate~\eqref{eq:cm-bound} over $v$ to bound $\nabla_x^\gamma \rho^{(R)}$ and $\nabla_x^\gamma j^{(R)}$ in $L^\infty([0, T]\times\R^3)$ for $|\gamma| \le m$. Differentiating~\eqref{eq:vlasov}--\eqref{eq:maxwell} in $t$, we bound all spacetime derivatives up to order $m$ on $[0, T]$. By the Arzel\`a--Ascoli theorem and diagonal extraction, we extract a subsequence converging in $C^{m-1}_\loc$ (with bounded $C^{m-1,1}$ norms on finite slabs, and in $C^\infty_\loc$ when $C^\infty$-admissible). By dominated convergence via~\eqref{eq:f-tail-t} ($k > 3$), we pass to the limit in $\rho$, $j$, and the characteristics, obtaining~\eqref{eq:disp-ceiling}--\eqref{eq:exp-prop} with $(1+\varepsilon_R)^k \to 1$ and $e^{\gamma\varepsilon_R} \to 1$.
+
+To prove the original-variable energy identity for both $k \ge 4$ classical solutions and $k > 3$ renormalized limits, we restore $E_\bg \in L^2(\R^3)$ to the electric field without assuming pointwise finiteness of $\int q_\alpha f_\alpha\,dv$ or global strong convergence. Lower semicontinuity of the $L^2$ norm and monotone exhaustion by compact phase-space cutoffs yield $\sup_{0 \le s \le T} \Hcal(s) < \infty$. By Theorem~\ref{thm:h1}, $(E, B) \in L^\infty([0, T]; H^1_\loc(\R^3)) \cap W^{1,\infty}([0, T]; L^2_\loc(\R^3))$ has weakly continuous $H^1_\loc$ and $L^2_\loc$ time-derivative representatives. The product rule therefore validates Poynting's identity against $\chi_\rho(x) := \chi(x/\rho)$ on $[0, t]\times\R^3$.
+
+Next, we test~\eqref{eq:vlasov} against $q_\alpha(v)\chi_M(v)\chi_\rho(x)$, where $\chi_M(v) := \chi(v/M)$, and sum over $\alpha$. For large $M$, $|q_\alpha(v)\nabla_v\chi_M(v)|$ remains bounded on $M \le |v| \le 2M$. Finite kinetic energy (so $\iint f_\alpha\,dx\,dv \le \mmin^{-1}\Hcal < \infty$) and~\eqref{eq:c0-field} send the $M$-cutoff error to $0$ as $M \to \infty$ by dominated convergence. Self-consistent electric work $\int_0^t \int_{\R^3} \chi_\rho E\cdot j\,dx\,ds$ cancels Poynting's identity, while $B + B_\ext$ performs no work. Letting $\rho \to \infty$ removes the $O(\rho^{-1})\int_0^t \Hcal(s)\,ds$ spatial boundary term, and we obtain
+\[
+  \Hcal(t) = \Hcal_0 + \int_0^t \int_{\R^3} E_\ext\cdot j\,dx\,ds \qquad \forall\, t \ge 0.
+\]
+In particular, $\Hcal(t) = \Hcal_0$ when $E_\ext \equiv 0$, and $\Hcal(t) \le \Hcal_0 e^{\Lext(T) t}$ by Gr\"onwall's inequality.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:unique} (Shrinking-Cone Uniqueness)}\label{app:unique}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unique}]
+Since $|h_\alpha|^2 \le 4 C^2 \langle v\rangle^{-2k}$ and $2k - 2\sigma \ge k > 3$, the integral $\int_{\R^3} \langle v\rangle^{2\sigma}|h_\alpha|^2\,dv$ is bounded uniformly in $(t, x)$, so $H_L(t) < \infty$. Taking differences in~\eqref{eq:vlasov}--\eqref{eq:maxwell}, we obtain
+\begin{align*}
+  \partial_t h_\alpha + u_\alpha\cdot\nabla_x h_\alpha + \widetilde{K}_\alpha^{(1)}\cdot\nabla_v h_\alpha
+  &= -e_\alpha(e + u_\alpha\times b)\cdot\nabla_v f_\alpha^{(2)}, \\
+  \partial_t e - \nabla_x\times b = -\sum_{\alpha=1}^N e_\alpha \int_{\R^3} u_\alpha h_\alpha\,dv, &\qquad
+  \partial_t b + \nabla_x\times e = 0.
+\end{align*}
+We differentiate $H_L(t)$, justifying $v$-integration by parts with cutoffs $\chi(v/M)$ since $\langle v\rangle^{2\sigma}|h_\alpha|^2 \lesssim \langle v\rangle^{-k} \to 0$ as $|v| \to \infty$:
+\begin{enumerate}
+\item On $\partial B_{L-t}(0)$ with outward normal $n$, the boundary term is
+\[
+  -\int_{\partial B_{L-t}} \left(|e|^2 + |b|^2 + 2(e\times b)\cdot n + \sum_{\alpha=1}^N \int_{\R^3} (1 + u_\alpha\cdot n)\langle v\rangle^{2\sigma}|h_\alpha|^2\,dv\right) dS \le 0.
+\]
+\item Integrating $\widetilde{K}_\alpha^{(1)}\cdot\nabla_v(\langle v\rangle^{2\sigma}|h_\alpha|^2)$ by parts with $\nabla_v\cdot\widetilde{K}_\alpha^{(1)} = 0$ adds at most $2\sigma\emax(\|K^{(1)}\|_{L^\infty} + \|K_\ext\|_{L^\infty})\int \langle v\rangle^{2\sigma}|h_\alpha|^2\,dv$.
+\item Since $2\sigma > 3$, Cauchy--Schwarz yields
+\[
+  \left|\int_{\R^3} u_\alpha h_\alpha\,dv\right|^2
+  \le \left(\int_{\R^3} \langle v\rangle^{-2\sigma}\,dv\right)\left(\int_{\R^3} \langle v\rangle^{2\sigma}|h_\alpha|^2\,dv\right).
+\]
+\item On the right-hand side of the $h_\alpha$ equation, Cauchy--Schwarz and~\eqref{eq:uniq-hyp} add at most $\int \langle v\rangle^{2\sigma}|h_\alpha|^2\,dv + 2\emax^2(|e|^2 + |b|^2)\int \langle v\rangle^{2\sigma}|\nabla_v f_\alpha^{(2)}|^2\,dv$, where $\int \langle v\rangle^{2\sigma - 2k_2}\,dv < \infty$ since $2 k_2 - 2\sigma \ge k_2 > 3$.
+\end{enumerate}
+We therefore have $H_L'(t) \le \Lambda H_L(t)$, so $H_L(t) \le e^{\Lambda t} H_L(0)$. Since $\{B_{L-t}(0) : L > T\}$ covers $\R^3$, uniqueness, full-net convergence, and stability follow.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\medskip
+{\footnotesize
+\begin{thebibliography}{23}
+\raggedright
+
+\bibitem{Big20}
+L.~Bigorgne,
+\emph{Sharp asymptotic behavior of solutions of the 3d Vlasov--Maxwell system with small data},
+Comm.\ Math.\ Phys.\ \textbf{376} (2020), 893--992,
+\url{https://doi.org/10.1007/s00220-019-03604-3}
+
+\bibitem{BGP03}
+F.~Bouchut, F.~Golse, and C.~Pallard,
+\emph{Classical solutions and the Glassey--Strauss theorem for the 3D Vlasov--Maxwell system},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{170} (2003), 1--15 (arXiv:math/0301175v1),
+\url{https://arxiv.org/abs/math/0301175}
+
+\bibitem{DL89}
+R.~J.~DiPerna and P.-L.~Lions,
+\emph{Global weak solutions of Vlasov--Maxwell systems},
+Comm.\ Pure Appl.\ Math.\ \textbf{42} (1989), 729--757,
+\url{https://doi.org/10.1002/cpa.3160420603}
+
+\bibitem{DL89b}
+R.~J.~DiPerna and P.-L.~Lions,
+\emph{Ordinary differential equations, transport theory and Sobolev spaces},
+Invent.\ Math.\ \textbf{98} (1989), 511--547,
+\url{https://doi.org/10.1007/BF01393835}
+
+\bibitem{Gla96}
+R.~T.~Glassey,
+\emph{The Cauchy Problem in Kinetic Theory},
+Society for Industrial and Applied Mathematics (SIAM), Philadelphia, 1996,
+\url{https://doi.org/10.1137/1.9781611971477}
+
+\bibitem{GS86}
+R.~T.~Glassey and W.~A.~Strauss,
+\emph{Singularity formation in a collisionless plasma could occur only at high velocities},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{92} (1986), 59--90,
+\url{https://doi.org/10.1007/BF00250732}
+
+\bibitem{GS87}
+R.~T.~Glassey and W.~A.~Strauss,
+\emph{High velocity particles in a collisionless plasma},
+Math.\ Methods Appl.\ Sci.\ \textbf{9} (1987), 46--52,
+\url{https://doi.org/10.1002/mma.1670090105}
+
+\bibitem{GS89}
+R.~T.~Glassey and W.~A.~Strauss,
+\emph{Large velocities in the relativistic Vlasov--Maxwell equations},
+J.\ Fac.\ Sci.\ Univ.\ Tokyo Sect.\ IA Math.\ \textbf{36} (1989), 615--627.
+
+\bibitem{HWX26}
+F.~Huang, J.~Wu, and H.~Xiong,
+\emph{Global classical solutions of the repulsive relativistic Vlasov--Poisson system},
+version~2 (2026), arXiv:2611.01004v2,
+\url{https://arxiv.org/abs/2611.01004}
+
+\bibitem{KS02}
+S.~Klainerman and G.~Staffilani,
+\emph{A new approach to study the Vlasov--Maxwell system},
+Commun.\ Pure Appl.\ Anal.\ \textbf{1} (2002), 103--125,
+\url{https://doi.org/10.3934/cpaa.2002.1.103}
+
+\bibitem{Kri26}
+A.~Kriebel,
+\emph{Signed impulse estimates and global smooth solutions for finite multispecies relativistic Vlasov--Maxwell},
+Zenodo (October~6, 2026),
+\url{https://zenodo.org/records/23203334}
+
+\bibitem{LS14}
+J.~Luk and R.~M.~Strain,
+\emph{Strichartz estimates and moment bounds for the relativistic Vlasov--Maxwell system II.\ Continuation criteria in the 3D case},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{219} (2016), 445--552 (arXiv:1406.0169v1),
+\url{https://doi.org/10.1007/s00205-015-0899-1}
+
+\bibitem{LS14a}
+J.~Luk and R.~M.~Strain,
+\emph{Strichartz estimates and moment bounds for the relativistic Vlasov--Maxwell system I.\ The 2-D and $2\frac{1}{2}$-D cases},
+preprint (2014), arXiv:1406.0168v1,
+\url{https://arxiv.org/abs/1406.0168}
+
+\bibitem{LS15}
+J.~Luk and R.~M.~Strain,
+\emph{A new continuation criterion for the relativistic Vlasov--Maxwell system},
+Comm.\ Math.\ Phys.\ \textbf{331} (2014), 1005--1027 (arXiv:1406.0165v1),
+\url{https://arxiv.org/abs/1406.0165}
+
+\bibitem{OAI26}
+OpenAI,
+\emph{Global classical solutions of the three-dimensional relativistic Vlasov--Maxwell system},
+preprint (September~23, 2026),
+\url{https://github.com/openai/math}
+
+\bibitem{Pal05}
+C.~Pallard,
+\emph{On the boundedness of the momentum support of solutions to the relativistic Vlasov--Maxwell system},
+Indiana Univ.\ Math.\ J.\ \textbf{54} (2005), 1395--1410,
+\url{https://doi.org/10.1512/iumj.2005.54.2596}
+
+\bibitem{Pat16}
+N.~Patel,
+\emph{Three new results on continuation criteria for the 3D relativistic Vlasov--Maxwell system},
+J.\ Differential Equations \textbf{264} (2018), 1841--1885 (arXiv:1607.07416v1),
+\url{https://arxiv.org/abs/1607.07416}
+
+\bibitem{Shu26}
+J.~M.~Shunia,
+\emph{Finite-energy momentum tails obstructing classical Vlasov--Maxwell continuation},
+HexagonMath (December~6, 2026),
+\url{https://hexagonmath.org/2612.00563v1}
+
+\bibitem{SAI10}
+R.~Sospedra-Alfonso and R.~Illner,
+\emph{Classical solvability of the relativistic Vlasov--Maxwell system with bounded spatial density},
+Math.\ Methods Appl.\ Sci.\ \textbf{33} (2010), 751--757,
+\url{https://doi.org/10.1002/mma.1191}
+
+\bibitem{Wan18}
+X.~Wang,
+\emph{Propagation of regularity and long time behavior of the 3D massive relativistic transport equation II: Vlasov--Maxwell system},
+preprint (2018), arXiv:1804.06566v3,
+\url{https://arxiv.org/abs/1804.06566}
+
+\bibitem{Wan20}
+X.~Wang,
+\emph{Global solution of the 3D relativistic Vlasov--Maxwell system for large radial data},
+preprint (2020), arXiv:2003.14192v2,
+\url{https://arxiv.org/abs/2003.14192}
+
+\bibitem{Wan26}
+X.~Wang,
+\emph{Large data global solution of the 3D RVM system with cylindrical symmetry II: Pointwise estimates},
+preprint (July~2026), arXiv:2607.14685v1,
+\url{https://arxiv.org/abs/2607.14685}
+
+\bibitem{WY20}
+D.~Wei and S.~Yang,
+\emph{On the 3D relativistic Vlasov--Maxwell system with large Maxwell field},
+Comm.\ Math.\ Phys.\ \textbf{383} (2021), 2275--2307 (arXiv:2005.06130v1),
+\url{https://arxiv.org/abs/2005.06130}
+
+\end{thebibliography}}
+
+\end{document}
