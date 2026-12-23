@@ -71,7 +71,7 @@
 \begin{document}
 
 \begin{abstract}
-Whether three-dimensional relativistic plasmas stay smooth without momentum cutoffs has long stood open in kinetic theory. Prior general nonsymmetric large-data results required compact momentum support, while Shunia (2026) showed that tails in momentum $v$ decaying as $(1 + |v|^2)^{-k/2}$ with $k \le 3$ can fail to continue past time $t = 1$. We remove the momentum cutoff across the integrable-tail range for finite-energy multispecies Vlasov--Maxwell plasmas, with no smallness, symmetry, neutrality, or pointwise spatial decay, allowing bounded external fields and static background charges. For every $k > 3$, we prove a uniform momentum-change bound, bounded fields and charge densities, locally square-integrable field gradients, and global renormalized solutions. For every $k \ge 4$, covering localized Maxwell--J\"uttner thermal plasmas and power-law plasmas with $k > 4$, we prove global smooth solutions, uniqueness, and exact energy balance (conserved absent an external electric field).\footnotemark[2]
+Whether three-dimensional relativistic plasmas stay smooth without momentum cutoffs has long stood open in kinetic theory. Prior general nonsymmetric large-data results required compact momentum support, while Shunia (2026) showed that tails in momentum $v$ decaying as $(1 + |v|^2)^{-k/2}$ with $k \le 3$ can fail to continue past time $t = 1$. We remove the momentum cutoff across the integrable-tail range for finite-energy multispecies Vlasov--Maxwell plasmas, with no smallness, symmetry, neutrality, or pointwise spatial decay, allowing static background charges and bounded external fields with bounded derivatives. For every $k > 3$, we prove a uniform momentum-change bound, bounded fields and charge densities, locally square-integrable field gradients, and global renormalized solutions. For every $k \ge 4$, covering localized Maxwell--J\"uttner thermal plasmas and power-law plasmas with $k > 4$, we prove global smooth solutions, uniqueness, and exact energy balance (conserved absent an external electric field).\footnotemark[2]
 \end{abstract}
 
 \maketitle
@@ -79,6 +79,7 @@ Whether three-dimensional relativistic plasmas stay smooth without momentum cuto
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-15, 18:27 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25250260}{doi:10.5281/zenodo.25250260} (latest \href{https://doi.org/10.5281/zenodo.25250259}{25250259}) $\cdot$ \href{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v1.11}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.02451}{Hexagon 2612.02451}
 \item \textbf{2026-12-23, 01:55 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25548861}{doi:10.5281/zenodo.25548861} $\cdot$ \href{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v2}{GitHub v2}
+\item \textbf{2026-12-23, 22:20 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25582467}{doi:10.5281/zenodo.25582467} $\cdot$ \href{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v3}{GitHub v3}
 \end{itemize}}
 \footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v1.11/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 8 of 10 checked statements are proved unconditionally (scalar and geometric estimates, among them the ball-exit step of Theorem~5.1 and the scalar comparison steps behind the damping bounds of Lemma~6.2 and the growth bounds of Theorem~6.3, stated from differential inequalities that this paper proves by hand), and 2 (the cutoff-independent bounds on the momentum change and on the field-gradient budget, used for Theorems~1.1, 1.2, 1.3, and~1.4) are proved from estimates that this paper proves by hand, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem~1.1, Theorem~1.2, Theorem~1.3, and Theorem~1.4 are not formalized as stated.}
 \setcounter{footnote}{2}
@@ -91,14 +92,14 @@ A central question in kinetic theory asks whether a collisionless three-dimensio
 \]
 a theorem highlighted in Glassey's monograph~\cite[Chapter~5]{Gla96} and reproved by Klainerman--Staffilani~\cite{KS02} and Bouchut--Golse--Pallard~\cite{BGP03}. Later criteria replaced $Q(t)$ with bounded kinetic energy density~\cite{GS87,GS89}, bounded planar momentum projections~\cite{LS15}, velocity moments $\|p_0^\theta f\|_{L^q_x L^1_p}$~\cite{Pal05,SAI10,LS14,Pat16}, or bounded field integrals along paths~\cite{LS14}. Without compact support in $v$, global smooth existence stayed open~\cite{LS14,Pat16}; earlier work needed small data or small initial density~\cite{Wan18,Big20,WY20} (with decay $(1+|x|+|v|)^{-9-}$ in~\cite[Theorem~1]{WY20}), spherical symmetry~\cite{Wan20}, cylindrical symmetry~\cite{Wan26}, or lower space dimensions~\cite{LS14a}.
 
-\begin{figure}[!p]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=\textwidth]{figs/fig1_timeline_145.pdf}
 \caption{\textbf{Global regularity for the three-dimensional relativistic Vlasov--Maxwell system across momentum-tail decay exponents.}
 \textbf{(a)}~Earlier continuation and small-data results: Glassey--Strauss~\cite{GS86} assumed bounded momentum support $Q(t) < \infty$, Luk--Strain's~\cite{LS14} $p_0^3$-moment test needed $k > 6$ for power-law tails, and Wei--Yang~\cite{WY20} treated small densities with $k > 9$.
 \textbf{(b)}~Large-data compact-support results: OpenAI~\cite{OAI26} (one species) and Kriebel~\cite{Kri26} (multispecies) established global smooth solutions for $f_0 \in C_c^\infty(\R^6)$, leaving polynomial and Maxwell--J\"uttner tails open.
 \textbf{(c)}~Non-continuation cliff: Shunia~\cite{Shu26} constructed smooth finite-energy data for $k \le 3$ that admit no classical continuation past $t = 1$, leaving the large-data impulse bound for $k > 3$ open~\cite[\S7]{Shu26}.
-\textbf{(d)}~This paper: keeps the $k \le 3$ barrier, proves a uniform momentum-displacement bound, bounded fields and charge densities, local $H^1$ field regularity, and global renormalized solutions across $k > 3$ (Theorem~\ref{thm:kgt3}), and establishes global $C^\infty$ classical existence, uniqueness, and exact energy balance (with conservation when $E_\ext \equiv 0$) for $k \ge 4$, spatially localized Maxwell--J\"uttner thermal plasmas, and bounded external electromagnetic fields (Theorems~\ref{thm:kge4}, \ref{thm:sharp}, and~\ref{thm:ext}).}
+\textbf{(d)}~This paper: keeps the $k \le 3$ barrier, proves a uniform momentum-displacement bound, bounded fields and charge densities, local $H^1$ field regularity, and global renormalized solutions across $k > 3$ (Theorem~\ref{thm:kgt3}), and establishes global $C^\infty$ classical existence, uniqueness, and exact energy balance (with conservation when $E_\ext \equiv 0$) for $k \ge 4$, spatially localized Maxwell--J\"uttner thermal plasmas, and bounded external electromagnetic fields with bounded derivatives (Theorems~\ref{thm:kge4}, \ref{thm:sharp}, and~\ref{thm:ext}).}
 \label{fig:timeline}
 \end{figure}
 
@@ -169,7 +170,7 @@ where the particle charge and current densities are
   \rho(t, x) := \sum_{\alpha=1}^N e_\alpha \int_{\R^3} f_\alpha(t, x, v)\,dv, \qquad
   j(t, x) := \sum_{\alpha=1}^N e_\alpha \int_{\R^3} u_\alpha(v) f_\alpha(t, x, v)\,dv.
 \end{equation}
-Throughout, $C_b^m(\R^3)$ denotes functions with bounded spatial derivatives up to order $m$, and $C_b^\infty = \bigcap_{m \ge 0} C_b^m$. We write $C^{r,1}_\loc([0,\infty)\times\R^d)$ for $C^r$ functions whose $r$-th spacetime derivatives are uniformly Lipschitz on every finite time slab $[0, T]\times\R^d$. Bounded external fields do not confine fast particles, whose Larmor radius grows linearly with $|v|$. Theorem~\ref{thm:ext} needs no confinement assumption.
+Throughout, $C_b^m(\R^3)$ denotes $C^m$ functions with bounded spatial derivatives up to order $m$, $C_b^m([0,\infty)\times\R^3)$ (respectively $C_b^m([0, T]\times\R^3)$) denotes $C^m$ functions whose mixed spacetime derivatives $\partial_t^j \partial_x^\gamma$ of all orders $j + |\gamma| \le m$ are uniformly bounded on every finite time slab $[0, T]\times\R^3$ (respectively on $[0, T]\times\R^3$), and $C_b^\infty = \bigcap_{m \ge 0} C_b^m$. We write $C^{r,1}_\loc([0,\infty)\times\R^d)$ for $C^r$ functions whose $r$-th spacetime derivatives are uniformly Lipschitz on every finite time slab $[0, T]\times\R^d$. Bounded external fields do not confine fast particles, whose Larmor radius grows linearly with $|v|$. Theorem~\ref{thm:ext} needs no confinement assumption.
 
 \subsection{Why Compact-Support Proofs Do Not Apply Directly}\label{subsec:mechanisms}
 
@@ -221,7 +222,7 @@ When the datum is $C^{m+1}$-admissible, the solution lies in $C^m$; when $C^\inf
 \end{theorem}
 
 \begin{theorem}[Uniform momentum-displacement ceiling, $L^\infty$ fields and densities, local $H^1$ regularity, and global renormalized solutions for every $k > 3$]\label{thm:kgt3}
-Let $(f_{0,\alpha}, E_0, B_0)$ be any $k$-admissible initial datum with $k > 3$ (including the strip $3 < k < 4$) satisfying $f_{0,\alpha} \in C^1(\R^6)$ and $\sup_{x \in \R^3}\int_{\R^3} |\nabla_x f_{0,\alpha}(x, v)|\,dv < \infty$. Let $(f_{0,\alpha}^{(R)}, E_0^{(R)}, B_0^{(R)})$ be the smooth mollified Gauss-law-preserving approximants with compactly supported particle densities built in Section~\ref{subsec:mollify}~\eqref{eq:f0R}--\eqref{eq:drhoR}. For each $R \ge 1$, these generate unique global smooth classical solutions $(f_\alpha^{(R)}, E^{(R)}, B^{(R)})$ on $[0, \infty)$. For every finite horizon $T > 0$, every $L > 0$, and every $0 \le \theta < k - 3$, there exist constants $\Dcal(T), C(T, \theta), C_H(T, L) < \infty$ independent of $R \ge 1$ such that for all $R \ge 1$:
+Let $(f_{0,\alpha}, E_0, B_0)$ be any $k$-admissible initial datum with $k > 3$ (including the strip $3 < k < 4$) satisfying $f_{0,\alpha} \in C^1(\R^6)$ and $\sup_{x \in \R^3}\int_{\R^3} |\nabla_x f_{0,\alpha}(x, v)|\,dv < \infty$. Let $(f_{0,\alpha}^{(R)}, E_0^{(R)}, B_0^{(R)})$ be the smooth mollified Gauss-law-preserving approximants with compactly supported particle densities built in Section~\ref{subsec:mollify}~\eqref{eq:f0R}--\eqref{eq:drhoR} (defined via Lemma~\ref{lem:bg} with $E_\bg$ added back when $\rho_\bg \not\equiv 0$). For each $R \ge 1$, these generate unique global smooth classical solutions $(f_\alpha^{(R)}, E^{(R)}, B^{(R)})$ on $[0, \infty)$. For every finite horizon $T > 0$, every $L > 0$, and every $0 \le \theta < k - 3$, there exist constants $\Dcal(T), C(T, \theta), C_H(T, L) < \infty$ independent of $R \ge 1$ such that for all $R \ge 1$:
 \begin{enumerate}
 \item \emph{(Uniform global momentum-displacement bound)} Every characteristic $(X_\alpha^{(R)}(t, z), V_\alpha^{(R)}(t, z))$ across all of $\R^6$ satisfies
 \begin{equation}\label{eq:disp-ceiling}
@@ -317,6 +318,12 @@ Write the charge-density correction as
 \begin{equation}\label{eq:drhoR}
   \delta\rho_R(x) := \rho_0^{(R)}(x) - \bigl(\zeta_{\varepsilon_R}^{(3)} * \rho_0\bigr)(x) \in C_b^\infty(\R^3) \cap L^1(\R^3).
 \end{equation}
+When $\rho_\bg \not\equiv 0$, we apply~\eqref{eq:EB0R} to the reduced initial field $\widetilde{E}_0 := E_0 - E_\bg$ of Lemma~\ref{lem:bg} (satisfying $\nabla_x \cdot \widetilde{E}_0 = \rho_0$), obtaining $\widetilde{E}_0^{(R)}$ with $\nabla_x \cdot \widetilde{E}_0^{(R)} = \rho_0^{(R)}$, and define the original-variable approximant by
+\[
+  E_0^{(R)} := \widetilde{E}_0^{(R)} + E_\bg
+  = \zeta_{\varepsilon_R}^{(3)} * E_0 + \Ncal\bigl(\rho_0^{(R)} + \rho_\bg - \zeta_{\varepsilon_R}^{(3)} * (\rho_0 + \rho_\bg)\bigr),
+\]
+which obeys $\nabla_x \cdot E_0^{(R)} = \rho_0^{(R)} + \rho_\bg$ pointwise and generates $E^{(R)} := \widetilde{E}^{(R)} + E_\bg$ solving~\eqref{eq:vlasov}--\eqref{eq:rhoj} with the same uniform bounds (since $E_\bg \in C_b^\infty(\R^3) \cap L^2(\R^3)$ is independent of $R$ and $t$).
 
 \begin{lemma}[Uniform admissibility and convergence of the smooth mollified approximants]\label{lem:mollify}
 Let $(f_{0,\alpha}, E_0, B_0)$ be $k$-admissible with $k > 3$, satisfying $f_{0,\alpha} \in C^1(\R^6)$ and $\sup_{x \in \R^3}\int_{\R^3} |\nabla_x f_{0,\alpha}(x, v)|\,dv \le C_1' < \infty$. For every $R \ge 1$:
@@ -459,7 +466,7 @@ Define the finite-horizon external field norm
 \begin{equation}\label{eq:Mext}
   \Mext(T_0) := \frac{\emax}{\mmin} \sup_{t \in [0, T_0]}\bigl(\|E_\ext(t)\|_{L^\infty_x} + \|B_\ext(t)\|_{L^\infty_x}\bigr).
 \end{equation}
-In Sections~\ref{sec:tail}--\ref{sec:bootstrap}, all constants from~\cite{OAI26} depend only on $T_0, \E_*(T_0), \widehat{C}_0, \Lext(T_0), \Mext(T_0)$, and $(M, A)$, and never on $R$ or the spatial support diameter; see Appendix~\ref{app:oai-audit}.
+In Sections~\ref{sec:tail}--\ref{sec:bootstrap}, all constants denoted $C$ from~\cite{OAI26} depend only on $T_0$, $\E_*(T_0)$, $\widehat{C}_0$, $\Lext(T_0)$, $\Mext(T_0)$, $C_\init$, $k$, $N$, the masses and charges, and the fixed partition, and never on $R, P, M, A$, or the spatial support diameter (with $(M, A)$ entering only where written explicitly, as in Lemma~\ref{lem:dir-occ}(1) and $P_*(M, A)$); see Appendix~\ref{app:oai-audit}.
 
 \section{Tail Suppression for High-Momentum Bins}\label{sec:tail}
 
@@ -549,8 +556,9 @@ From Lemma~\ref{lem:tail} ($p > P$), Lemma~\ref{lem:polar-cap} ($\phi < c_*/P$),
 \begin{proposition}[Unified direct and absolute force bounds for all $w \ge 1$]\label{prop:direct}
 Assume~\eqref{eq:boot-hyp} on $[0, \tau]$, and let $T \subset J \subset [0, \tau]$ satisfy~\eqref{eq:I-bound} with $w/8 \le q(V_\beta) \le 8w$ on $T$. Set $B(I, \tilde{w}) := P\sqrt{I} + (M + \sqrt{A}) I S(\tilde{w})$. The combined integral over $T$ of the initial-data terms, external force, all tail bins $p > P$, and bulk ($p \le P$) contributions of $T_r$, $T_\perp$, $S_b$, $S_{b,\ext}$, and remaining-sector $S_g$ is at most $C B(I, \tilde{w})$. Moreover, the full absolute force satisfies
 \begin{equation}\label{eq:abs-force}
-  \int_T \bigl|K_\beta(t)\bigr|\,dt \le C \sqrt{\tilde{w}}\, B(I, \tilde{w}).
+  \int_T \bigl|K_\beta(t)\bigr|\,dt \le C \sqrt{\tilde{w}}\, B(I, \tilde{w}),
 \end{equation}
+where the constants $C$ are independent of $R, P, w, I, M$, and $A$.
 \end{proposition}
 
 \begin{lemma}[Direction changes and improved occupation for all $w \ge 1$]\label{lem:dir-occ}
@@ -794,7 +802,7 @@ with $d_\alpha = 1 + u_\alpha(v)\cdot\omega$. Along the cone $r = t - s$ ($y = x
   |K_{SS, P}| &\lesssim r^{-1} q_\alpha^{-2} d_\alpha^{-5/2}(|K| + |K_\ext|)^2.
 \end{aligned}
 \end{equation}
-\item The field-differentiated tangential term $K_{ST, P}^{(2)}$ when $T_j$ hits $\widetilde{K}_\alpha$ in $K_{S,\alpha}[\widetilde{K}_\alpha(b_{ij} T_j f_\alpha)]$. By~\eqref{eq:maxwell} and~\eqref{eq:rhoj-mom}, we have $|\partial_s K| + |\nabla_y K| \lesssim \|\nabla_x K(s)\|_{L^\infty_x} + C(T)$, while $|b_{ij} H_{S,\alpha}| \lesssim q_\alpha^{-1} d_\alpha^{-2}$. Therefore,
+\item The field-differentiated tangential term $K_{ST, P}^{(2)}$ when $T_j$ hits $\widetilde{K}_\alpha$ in $K_{S,\alpha}[\widetilde{K}_\alpha(b_{ij} T_j f_\alpha)]$. By~\eqref{eq:maxwell} and~\eqref{eq:rhoj-mom}, we have $|\partial_s K| + |\nabla_y K| \lesssim \|\nabla_x K(s)\|_{L^\infty_x} + C(T)$, and $|T_j K_\ext| \le |\partial_s K_\ext| + |\nabla_y K_\ext| \le C(T)$ since $K_\ext \in C_b^\infty([0,\infty)\times\R^3)$, while $|b_{ij} H_{S,\alpha}| \lesssim q_\alpha^{-1} d_\alpha^{-2}$. Therefore,
 \begin{equation}\label{eq:KST2}
   |K_{ST, P}^{(2)}| \lesssim r^{-1} q_\alpha^{-1} d_\alpha^{-2}\bigl(\|\nabla_x K(s)\|_{L^\infty_x} + C(T)\bigr).
 \end{equation}
@@ -1109,13 +1117,13 @@ We record here how each component of~\cite{OAI26} used in Sections~\ref{sec:tail
 
 We replace~\cite[Lemma~3.1]{OAI26} by Lemma~\ref{lem:energy}, using the mass-weighted energy $\E_*(T_0)$ and external factor $\Lext(T_0)$. We apply~\cite[Proposition~3.3]{OAI26} at fixed $R$, where particle densities have compact support, and replace its initial-support bound~\cite[(3.11)]{OAI26} by Lemma~\ref{lem:init-cone}(1)--(2).
 
-In~\cite[Lemma~4.1, \S\S4.3--4.4]{OAI26}, every constant depends only on $T_0, \E_*(T_0), \widehat{C}_0$, and $(M, A)$ via~\eqref{eq:boot-hyp}. For $w > P$, cell stability~\cite[(4.13)]{OAI26} uses $\tilde{w} = P$ and $m = \min(p, w) = p \le \tilde{w}$, so
+In~\cite[Lemma~4.1, \S\S4.3--4.4, Propositions~5.1 and~6.3, Lemmas~7.1--7.2 and~8.1--8.4]{OAI26}, the datum enters quantitatively only through $\|f_0\|_{L^\infty}$, the energy and cone-flux bounds, the bootstrap inequality~\cite[(2.2)]{OAI26}, and the initial-cone bounds~\cite[(3.11), (6.18)]{OAI26}; these are replaced by~\eqref{eq:tail-R}, Lemma~\ref{lem:energy}, \eqref{eq:boot-hyp}, and Lemma~\ref{lem:init-cone}, all uniform in $R$ and in the spatial support diameter. The parameters $M$ and $A$ enter~\cite[\S4]{OAI26} only through the explicit cell scale $\lambda$ and occupation factor $\mathcal{R}$ of~\cite[(4.11), (4.18)]{OAI26} (written $\mathcal{R}$ here to distinguish it from the cutoff $R$). All constants denoted $C$ in~\cite[\S4, Proposition~5.1]{OAI26} and Proposition~\ref{prop:direct} depend only on $T_0, \E_*(T_0), \widehat{C}_0, \Lext(T_0), \Mext(T_0), C_\init, k, N$, the masses and charges, and the fixed partition, and not on $M, A, P, R$, or the support of the datum. The conserved particle mass used in~\cite[(4.8)]{OAI26} is at most $\E_*(T_0)/\mmin$ because $\hat{q} \ge 1$ in~\eqref{eq:mass-norm}. In~\cite[\S4.3]{OAI26}, the condition $P/m \ge 1$, $M \ge 1$, and $\omega \lesssim 1$ in~\cite[(4.11)]{OAI26} ensures $C_*\lambda \le 1$ once the fixed constant in~\cite[(4.11)]{OAI26} is chosen large enough, so the $I \le 1$ restriction in~\eqref{eq:boot-hyp} holds on every stability cell. For $w > P$, cell stability~\cite[(4.13)]{OAI26} uses $\tilde{w} = P$ and $m = \min(p, w) = p \le \tilde{w}$, so
 \[
   S(\tilde{w}) = P L \le \frac{P^2 L}{m}.
 \]
 On bulk bins $64 \le p \le P$ with $\phi \ge c_*/P$ (at most $C L$ dyads), we use~\cite[Proposition~5.1, \S5.3]{OAI26}; Lemma~\ref{lem:polar-cap} covers $\phi < c_*/P$ and Lemma~\ref{lem:tail} covers $p > P$.
 
-For signed cancellation~\cite[Lemma~6.1, Proposition~6.3]{OAI26}, we use Proposition~\ref{prop:signed} with Lemma~\ref{lem:init-cone}(3) replacing~\cite[(6.18)]{OAI26}. Lemma~\ref{lem:dir-occ} extends~\cite[Lemmas~7.1--7.2]{OAI26} to all $w \ge 1$ with $\tilde{w} = \min(w, P)$, retaining $\|\Pi\|_{L^\infty} \le 2$ and absorbing tail terms via Lemma~\ref{lem:tail}. Proposition~\ref{prop:signed-impulse} and Theorem~\ref{thm:bootstrap} extend~\cite[Lemmas~8.1--8.4, Proposition~8.5, \S9]{OAI26} to all $w \ge 1$, with the $p = P \to 2P$ overlap bounded in Appendix~\ref{app:signed-impulse}. Compact support of $f_\alpha^{(R)}$ at fixed $R$ enters only to justify Fubini's theorem qualitatively and give a finite continuity bound $C_*(R)$, never entering $M, A, P_0$, or $\Dcal(T_0)$.
+For signed cancellation~\cite[Lemma~6.1, Proposition~6.3]{OAI26}, we use Proposition~\ref{prop:signed} with Lemma~\ref{lem:init-cone}(3) replacing~\cite[(6.18)]{OAI26}. With external fields, the source estimates~\cite[(6.9)]{OAI26} hold with $G$ replaced by $G_\tot := G + 2\mmin\Mext(T_0)/\emax$ and $|B|$ replaced by $|B| + \mmin\Mext(T_0)/\emax$, up to a factor depending only on the charge-to-mass ratios. Hence the source-cutoff errors~\cite[(6.12)]{OAI26} are at most $C(S_g + S_b + S_{b,\ext})$, with $S_g$ formed using $G_\tot$, while the spatial-cutoff error~\cite[(6.13)]{OAI26} contains no field and is unchanged. The constant $C_{\mathrm{comp}}$ in the proof of~\cite[Proposition~6.3]{OAI26} may depend on $R$; it serves only to justify the integration by parts and enters no quantitative estimate. Lemma~\ref{lem:dir-occ} extends~\cite[Lemmas~7.1--7.2]{OAI26} to all $w \ge 1$ with $\tilde{w} = \min(w, P)$, retaining $\|\Pi\|_{L^\infty} \le 2$ and absorbing tail terms via Lemma~\ref{lem:tail}. Proposition~\ref{prop:signed-impulse} and Theorem~\ref{thm:bootstrap} extend~\cite[Lemmas~8.1--8.4, Proposition~8.5, \S9]{OAI26} to all $w \ge 1$, with the $p = P \to 2P$ overlap and central residual bounded in Appendix~\ref{app:signed-impulse}. Compact support of $f_\alpha^{(R)}$ at fixed $R$ enters only to justify Fubini's theorem qualitatively and give a finite continuity bound $C_*(R)$, never entering $M, A, P_0$, or $\Dcal(T_0)$.
 
 \section{Deferred Dyadic Verifications for Sections 3 and 4}\label{app:dyadic}
 
@@ -1146,7 +1154,7 @@ Alongside the four pointwise majorants in~\cite[p.~20]{OAI26} under measure $dy 
   S_b = \frac{f_\alpha \phi |B|}{r p}, \quad
   S_{b,\ext} = C \Mext(T_0)\frac{f_\alpha \phi}{r p}.
 \]
-Here $G_\tot := G + 2\mmin\Mext(T_0)/\emax$ satisfies $\sum_\phi G_{\tot,\phi} \le C(T_0, \E_*(T_0), \Lext, \Mext)$. Applying Cauchy--Schwarz, \eqref{eq:tail-M-int}, and~\cite[(5.4)--(5.6)]{OAI26} (with $\sum_\phi G_{\tot,\phi} \le C$, $\sum_\phi F_\phi \le C$ over dyadic $\phi \le 1$, and $F = F_\phi$ for $h \le I$, $F = 1$ for $h > I$), we obtain the single-bin near and far bounds:
+Here $G_\tot := G + 2\mmin\Mext(T_0)/\emax$, and $G_{\tot,\phi}$ is defined as in~\cite[(5.4)]{OAI26} with $G_\tot$ in place of $G$. Since $G_\tot^2 \le 2 G^2 + 8(\mmin\Mext(T_0)/\emax)^2$ and $\int_0^t \int_{S^2} r^2\,dn\,ds \le \frac{4\pi}{3} T_0^3$, Lemma~\ref{lem:energy}~\eqref{eq:cone-flux} gives $\sum_\phi G_{\tot,\phi} \le C(T_0, \E_*(T_0), \Lext, \Mext)$. Applying Cauchy--Schwarz, \eqref{eq:tail-M-int}, and~\cite[(5.4)--(5.6)]{OAI26} (with $\sum_\phi G_{\tot,\phi} \le C$, $\sum_\phi F_\phi \le C$ over dyadic $\phi \le 1$, and $F = F_\phi$ for $h \le I$, $F = 1$ for $h > I$), we obtain the single-bin near and far bounds:
 \begin{itemize}
 \item $T_r$: near bound $C I h p^{1 - k} (\nu/\theta)^2 \phi^2$.
 \item $T_\perp$: near bound $C I h p^{1 - k} \theta^{-3} \nu^2 \phi^3$; far bound $C \Mcal / (h^2 \phi p^2 \theta^3)$.
@@ -1237,7 +1245,7 @@ We bound the four contributions in turn:
   \le \tilde{w}^{-1} \min\bigl\{h^2 (p\theta)^3,\; (p\theta h \phi^2)^{-1}\bigr\} =: \widetilde{U}.
 \]
 Write $\tilde{w} = P^z$ with $z \in [0, 1]$ and $c = 1 - z \ge 0$ (so $z = 1, c = 0$ when $w \ge P$). Every rational inequality in~\cite[(8.11)--(8.20)]{OAI26} holds with $\tilde{w}$ and Lemma~\ref{lem:dir-occ}(2), yielding $U \le \widetilde{U} \le \tilde{w}^{-1/2} W$. Summing over $\Scal$, we obtain total receiver coefficient $\le C \tilde{w}^{-1/2}$. Multiplying by Proposition~\ref{prop:direct}'s bound~\eqref{eq:abs-force} ($\le C\sqrt{\tilde{w}}\, B(I, \tilde{w})$) yields $C B(I, \tilde{w})$.
-\item \emph{Cutoff derivative transitions.} Since $\sum_j \beta_j \equiv 1$ on $p \ge 64$, every derivative $\partial\chi = -\sum_{j \notin \Scal} \partial\beta_j$ lives on overlaps between selected bulk bins ($p \le P$) and unselected adjacent bins ($p' \le P$ or $p' = 2P$). On a \emph{bulk neighbor} ($p' \le P$), we have $m = \min(p', w) = \min(p', \tilde{w})$, and the bin violates either the near or far condition in~\cite[(8.8)]{OAI26} (or lies in a structural neighbor $\theta \ge \kappa\phi$), so~\cite[Lemmas~8.3--8.4]{OAI26} apply directly with $B(I, \tilde{w})$. On a \emph{tail neighbor} ($p' = 2P > P$), the momentum cutoff $\beta_p(q)$ is unaffected by geometric derivatives $\partial_{(r,n)}$ and velocity-angle derivatives $\partial_u$, so those terms stay inside $p \le P$. We bound all source and spatial cutoff errors on overlapping tail bins ($p' = 2P$, enlarged small sector $\theta \lesssim \phi$) directly: Lemma~\ref{lem:tail} bounds the source-cutoff majorants~\cite[(6.12)]{OAI26} by $C_\tail\sqrt{I}\,P^{-\delta(k)}$. For the spatial transition error $C f_\alpha \phi/(r^2\theta)$ in~\cite[(6.13)]{OAI26}, we use $N \le C (p')^{3-k}\theta^2$ from~\eqref{eq:tail-N}, $n$-area $O(\phi^2)$, and $ds$-length $O(h)$ to obtain $C I h (p')^{3-k} \theta \phi^3$. Summing geometrically over $h \le 2$, $\theta \lesssim \phi \le 1$, and $p' \ge 2P$, we obtain at most $C I P^{3-k} \ll C P\sqrt{I}$ whenever $k > 3$.
+\item \emph{Cutoff derivative transitions and central residual.} Since $\sum_j \beta_j \equiv 1$ on $p \ge 64$, every derivative $\partial\chi = -\sum_{j \notin \Scal} \partial\beta_j$ lives on overlaps between selected bulk bins ($p \le P$) and unselected adjacent bins ($p' \le P$ or $p' = 2P$). On a \emph{bulk neighbor} ($p' \le P$), we have $m = \min(p', w) = \min(p', \tilde{w})$, and the bin violates either the near or far condition in~\cite[(8.8)]{OAI26} (or lies in a structural neighbor $\theta \ge \kappa\phi$), so~\cite[Lemmas~8.3--8.4]{OAI26} bound the spatial-cutoff and time-weight errors directly by $C_\eta B(I, \tilde{w})$. For the source-cutoff errors on bulk neighbors, Appendix~\ref{app:oai-audit} bounds~\cite[(6.12)]{OAI26} by $C(S_g + S_b + S_{b,\ext})$ (with $S_g$ formed using $G_\tot$): the good-field part on unselected small-sector bins is bounded by~\cite[Lemma~8.1]{OAI26}, and the magnetic parts ($S_b, S_{b,\ext}$) together with structural neighbors ($\theta \ge \kappa\phi$) are bounded by Proposition~\ref{prop:direct}. The central residual~\cite[(6.6)]{OAI26} on selected bins has majorant $C f_\alpha/r^2$ by~\cite[(6.11)]{OAI26}. Writing $\mathcal{R}$ for the occupation factor of~\cite[(4.18)]{OAI26} (distinct from the cutoff $R$), balancing its near bound $C I h p^3 \theta^2 \phi^2$ with its far bound $C \mathcal{R}^2/(p h \phi^2)$ yields $C\sqrt{I}\,\mathcal{R} p\theta$; summing over $\theta < \kappa\phi$ gives $C\sqrt{I}\,\mathcal{R} p\phi$, whose sum over $64 \le p \le P$ and $\phi \ge c_*/P$ is at most $C B(I, \tilde{w})$ as in~\cite[\S5.3, (5.17)]{OAI26}. In the exceptional deficit bins ($h \le \lambda \le C P^{-2}$, $\phi \le C/m$), summing the near bound alone over $h, \theta$ gives $C I p^3 \phi^4 / P^2$, which also sums over $\phi \le C/m$ and $64 \le p \le P$ to at most $C I S(\tilde{w})$. All of these constants are independent of $R, M$, and $A$. On a \emph{tail neighbor} ($p' = 2P > P$), the momentum cutoff $\beta_p(q)$ is unaffected by geometric derivatives $\partial_{(r,n)}$ and velocity-angle derivatives $\partial_u$, so those terms stay inside $p \le P$. We bound all source and spatial cutoff errors on overlapping tail bins ($p' = 2P$, enlarged small sector $\theta \lesssim \phi$) directly: Lemma~\ref{lem:tail} bounds the source-cutoff majorants~\cite[(6.12)]{OAI26} by $C_\tail\sqrt{I}\,P^{-\delta(k)}$. For the spatial transition error $C f_\alpha \phi/(r^2\theta)$ in~\cite[(6.13)]{OAI26}, we use $N \le C (p')^{3-k}\theta^2$ from~\eqref{eq:tail-N}, $n$-area $O(\phi^2)$, and $ds$-length $O(h)$ to obtain $C I h (p')^{3-k} \theta \phi^3$. Summing geometrically over $h \le 2$, $\theta \lesssim \phi \le 1$, and $p' \ge 2P$, we obtain at most $C I P^{3-k} \ll C P\sqrt{I}$ whenever $k > 3$.
 \item \emph{Initial-cone boundary and direct external impulse.} By Lemma~\ref{lem:init-cone}(3), these terms are at most $(C_\init + C \Mext(T_0)) I \le C P\sqrt{I}$.
 \end{enumerate}
 Summing over $\alpha = 1, \dots, N$ in~\eqref{eq:accel-split}, we establish~\eqref{eq:signed-impulse}.
@@ -1351,25 +1359,34 @@ Since $|h_\alpha|^2 \le 4 C^2 \langle v\rangle^{-2k}$ and $2k - 2\sigma \ge k > 
   \partial_t e - \nabla_x\times b = -\sum_{\alpha=1}^N e_\alpha \int_{\R^3} u_\alpha h_\alpha\,dv, &\qquad
   \partial_t b + \nabla_x\times e = 0.
 \end{align*}
-We differentiate $H_L(t)$, justifying $v$-integration by parts with cutoffs $\chi(v/M)$ since $\langle v\rangle^{2\sigma}|h_\alpha|^2 \lesssim \langle v\rangle^{-k} \to 0$ as $|v| \to \infty$:
+Fix a smooth radial cutoff $0 \le \chi \le 1$ with $\chi = 1$ on $B_1$ and $\chi = 0$ outside $B_2$, and for $M \ge 1$ set $\chi_M(v) := \chi(v/M)$ and
+\[
+  H_{L,M}(t) := \int_{B_{L - t}(0)} \left(|e(t, x)|^2 + |b(t, x)|^2 + \sum_{\alpha=1}^N \int_{\R^3} \chi_M(v)\langle v\rangle^{2\sigma}|h_\alpha(t, x, v)|^2\,dv\right) dx.
+\]
+Because the $v$-integrand is supported in the compact set $\overline{B_L(0)}\times\overline{B_{2M}(0)}$ and both solutions are $C^1$, $H_{L,M} \in C^1([0, T])$, and differentiation under the integral sign, the spatial divergence theorem on $B_{L-t}(0)$, and $v$-integration by parts are justified unconditionally:
 \begin{enumerate}
-\item On $\partial B_{L-t}(0)$ with outward normal $n$, the boundary term is
+\item On $\partial B_{L-t}(0)$ with outward normal $n$, since $\chi_M \ge 0$ and $|u_\alpha| < 1$, the boundary term is
 \[
-  -\int_{\partial B_{L-t}} \left(|e|^2 + |b|^2 + 2(e\times b)\cdot n + \sum_{\alpha=1}^N \int_{\R^3} (1 + u_\alpha\cdot n)\langle v\rangle^{2\sigma}|h_\alpha|^2\,dv\right) dS \le 0.
+  -\int_{\partial B_{L-t}} \left(|e|^2 + |b|^2 + 2(e\times b)\cdot n + \sum_{\alpha=1}^N \int_{\R^3} (1 + u_\alpha\cdot n)\chi_M(v)\langle v\rangle^{2\sigma}|h_\alpha|^2\,dv\right) dS \le 0.
 \]
-\item Integrating $\widetilde{K}_\alpha^{(1)}\cdot\nabla_v(\langle v\rangle^{2\sigma}|h_\alpha|^2)$ by parts with $\nabla_v\cdot\widetilde{K}_\alpha^{(1)} = 0$ adds at most $2\sigma\emax(\|K^{(1)}\|_{L^\infty} + \|K_\ext\|_{L^\infty})\int \langle v\rangle^{2\sigma}|h_\alpha|^2\,dv$.
-\item Since $2\sigma > 3$, Cauchy--Schwarz yields
+\item Integrating $\chi_M(v)\langle v\rangle^{2\sigma}\widetilde{K}_\alpha^{(1)}\cdot\nabla_v(|h_\alpha|^2)$ by parts using $\nabla_v\cdot\widetilde{K}_\alpha^{(1)} = 0$ yields two terms: the derivative hitting $\langle v\rangle^{2\sigma}$ adds at most $4\sigma\emax(\|K^{(1)}\|_{L^\infty} + \|K_\ext\|_{L^\infty})\int \chi_M\langle v\rangle^{2\sigma}|h_\alpha|^2\,dv$, while the derivative hitting $\chi_M$ (supported on $M \le |v| \le 2M$ with $|\nabla_v\chi_M| \lesssim M^{-1}$) adds at most
 \[
-  \left|\int_{\R^3} u_\alpha h_\alpha\,dv\right|^2
-  \le \left(\int_{\R^3} \langle v\rangle^{-2\sigma}\,dv\right)\left(\int_{\R^3} \langle v\rangle^{2\sigma}|h_\alpha|^2\,dv\right).
+  C_{L,T} M^{-1}\int_{M \le |v| \le 2M} \langle v\rangle^{2\sigma - 2k}\,dv \lesssim C_{L,T} M^{2 - k} \longrightarrow 0
 \]
-\item On the right-hand side of the $h_\alpha$ equation, Cauchy--Schwarz and~\eqref{eq:uniq-hyp} add at most $\int \langle v\rangle^{2\sigma}|h_\alpha|^2\,dv + 2\emax^2(|e|^2 + |b|^2)\int \langle v\rangle^{2\sigma}|\nabla_v f_\alpha^{(2)}|^2\,dv$, where $\int \langle v\rangle^{2\sigma - 2k_2}\,dv < \infty$ since $2 k_2 - 2\sigma \ge k_2 > 3$.
+uniformly on $[0, T]$ as $M \to \infty$, since $2k - 2\sigma \ge k > 3$.
+\item In the current term $-2 e \cdot \sum_\alpha e_\alpha \int_{\R^3} u_\alpha h_\alpha\,dv$, split $\int_{\R^3} u_\alpha h_\alpha\,dv = \int_{|v| \le M} + \int_{|v| > M}$. On $|v| \le M$, $\chi_M = 1$ and $2\sigma > 3$, so Cauchy--Schwarz gives
+\[
+  \left|\int_{|v| \le M} u_\alpha h_\alpha\,dv\right|^2
+  \le \left(\int_{\R^3} \langle v\rangle^{-2\sigma}\,dv\right)\left(\int_{\R^3} \chi_M(v)\langle v\rangle^{2\sigma}|h_\alpha|^2\,dv\right).
+\]
+On $|v| > M$, $|u_\alpha h_\alpha| \le 2 C \langle v\rangle^{-k}$ yields $\left|\int_{|v| > M} u_\alpha h_\alpha\,dv\right| \le 2 C \int_{|v| > M} \langle v\rangle^{-k}\,dv \lesssim M^{3 - k}$, which contributes at most $C'_{L,T} M^{3 - k} \to 0$ uniformly on $[0, T]$ since $e \in C_b^1([0, T]\times\R^3)$ and $k > 3$.
+\item On the right-hand side of the $h_\alpha$ equation, Cauchy--Schwarz, $0 \le \chi_M \le 1$, and~\eqref{eq:uniq-hyp} add at most $\int \chi_M\langle v\rangle^{2\sigma}|h_\alpha|^2\,dv + 2\emax^2(|e|^2 + |b|^2)\int \langle v\rangle^{2\sigma}|\nabla_v f_\alpha^{(2)}|^2\,dv$, where $\int \langle v\rangle^{2\sigma - 2k_2}\,dv < \infty$ since $2 k_2 - 2\sigma \ge k_2 > 3$.
 \end{enumerate}
-We therefore have $H_L'(t) \le \Lambda H_L(t)$, so $H_L(t) \le e^{\Lambda t} H_L(0)$. Since $\{B_{L-t}(0) : L > T\}$ covers $\R^3$, uniqueness, full-net convergence, and stability follow.
+Hence $H_{L,M}'(t) \le \Lambda H_{L,M}(t) + \varepsilon_M$ on $[0, T]$ with $\varepsilon_M \to 0$ as $M \to \infty$ and $\Lambda$ independent of $M$ and $L$, so Gr\"onwall's inequality gives $H_{L,M}(t) \le e^{\Lambda t}\bigl(H_{L,M}(0) + \varepsilon_M t\bigr)$. Letting $M \to \infty$ by dominated convergence (using $0 \le \chi_M \le 1$ and $\langle v\rangle^{2\sigma}|h_\alpha|^2 \le 4 C^2 \langle v\rangle^{2\sigma - 2k} \in L^1_v$) yields $H_L(t) \le e^{\Lambda t} H_L(0)$ for all $t \in [0, T]$. Since $\{B_{L-t}(0) : L > T\}$ covers $\R^3$, uniqueness, full-net convergence, and stability follow.
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \medskip
 {\footnotesize
