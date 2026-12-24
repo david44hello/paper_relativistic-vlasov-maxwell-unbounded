@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you cite this preprint or Lean 4 formalization, please use the metadata below."
 type: article
-title: "3D Relativistic Thermal Plasmas Stay Smooth Forever Without Momentum Cutoffs"
+title: "Localized 3D Relativistic Thermal Plasmas Stay Smooth Forever Without Momentum Cutoffs"
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-date-released: 2026-12-23
-version: "v3"
+date-released: 2026-12-24
+version: "v4"
 url: "https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded"
 keywords:
   - "relativistic Vlasov-Maxwell system"

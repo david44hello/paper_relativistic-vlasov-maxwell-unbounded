@@ -1,24 +1,28 @@
-# 3D Relativistic Thermal Plasmas Stay Smooth Forever Without Momentum Cutoffs
+# Localized 3D Relativistic Thermal Plasmas Stay Smooth Forever Without Momentum Cutoffs
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v3` (2026-12-23)  
+**Version:** `v4` (2026-12-24)  
 **Permanent record:** https://mathpreprints.org/FMDTD.NLZYF  
-**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25582467  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25608915  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25250259  
 **Hexagon Math:** https://hexagonmath.org/2612.02451
 
 ## Abstract
 
-Whether three-dimensional relativistic plasmas stay smooth without momentum cutoffs has long stood open in kinetic theory. Prior general nonsymmetric large-data results required compact momentum support, while Shunia (2026) showed that tails in momentum v decaying as (1 + |v|^2)^(-k/2) with k <= 3 can fail to continue past time t = 1. We remove the momentum cutoff across the integrable-tail range for finite-energy multispecies Vlasov-Maxwell plasmas, with no smallness, symmetry, neutrality, or pointwise spatial decay, allowing static background charges and bounded external fields with bounded derivatives. For every k > 3, we prove a uniform momentum-change bound, bounded fields and charge densities, locally square-integrable field gradients, and global renormalized solutions. For every k >= 4, covering localized Maxwell-Jüttner thermal plasmas and power-law plasmas with k > 4, we prove global smooth solutions, uniqueness, and exact energy balance (conserved absent an external electric field).
+Whether three-dimensional relativistic plasmas stay smooth without momentum cutoffs has long stood open in kinetic theory. Earlier proofs of global smoothness for large particle densities without symmetry assumed initial momentum support bounded over each bounded region of space. For each k <= 3, Shunia (2026) constructed smooth finite-energy data, bounded by a multiple of (1 + |v|^2)^(-k/2) in momentum v, that admit no classical continuation past time t = 1. We study Gauss-compatible finite-energy multispecies Vlasov-Maxwell data with such a tail bound for k > 3, without momentum cutoff, smallness, symmetry, neutrality, or pointwise spatial decay. Smooth external fields and smooth integrable static background charges are allowed, all bounded together with their derivatives. For every k >= 4 and smooth initial data, with bounded field derivatives and with tail exponents above 3 for every derivative of the particle densities, we prove global smooth solutions with exact energy balance (energy is conserved absent an external electric field). With such initial fields, this includes Maxwell-Jüttner thermal plasmas of constant temperature and product power-law plasmas with k > 4, both with smooth integrable spatial profiles that have bounded derivatives. The solutions are unique among classical solutions with bounded fields and first field derivatives and with such tail bounds on the particle densities and their first derivatives, on finite time intervals. For every k > 3 and C^1 initial data, with bounded field gradients and with spatial gradients of the particle densities integrable in v uniformly in space, we bound the momentum change, the fields, the charge densities, and the local L^2 norms of the field gradients on finite time intervals, uniformly along explicit smooth approximations, and obtain global renormalized solutions as subsequential limits.
 
 ## Lean 4 Verification
 
 Lean 4 source: https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v1.11/lean (checked with lake comparator using nanoda 0.4.32). 8 of 10 checked statements are proved unconditionally (scalar and geometric estimates, among them the ball-exit step of Theorem 5.1 and the scalar comparison steps behind the damping bounds of Lemma 6.2 and the growth bounds of Theorem 6.3, stated from differential inequalities that this paper proves by hand), and 2 (the cutoff-independent bounds on the momentum change and on the field-gradient budget, used for Theorems 1.1, 1.2, 1.3, and 1.4) are proved from estimates that this paper proves by hand, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem 1.1, Theorem 1.2, Theorem 1.3, and Theorem 1.4 are not formalized as stated.
 
+Theorem numbers as in version 4 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_relativistic-vlasov-maxwell-unbounded/
+
 ## Contents
 
-- `paper/rvm_unbounded_global_v3.pdf`: the paper (v3, 35 pages).
-- `paper/rvm_unbounded_global_v3.tex`: its LaTeX source.
+- `paper/rvm_unbounded_global_v4.pdf`: the paper (v4, 35 pages).
+- `paper/rvm_unbounded_global_v4.tex`: its LaTeX source.
 - `paper/figs/fig1_timeline_145.pdf, paper/figs/fig2_shells_damping_145.pdf`: the figures.
 - `lean/` and `comparator/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.

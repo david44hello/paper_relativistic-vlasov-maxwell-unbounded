@@ -15,7 +15,7 @@
 \usepackage{enumitem}
 
 \hypersetup{
-  pdftitle={3D Relativistic Thermal Plasmas Stay Smooth Forever Without Momentum Cutoffs},
+  pdftitle={Localized 3D Relativistic Thermal Plasmas Stay Smooth Forever Without Momentum Cutoffs},
   pdfauthor={Dave Goel}
 }
 
@@ -63,7 +63,7 @@
 
 \numberwithin{equation}{section}
 
-\title[3D Relativistic Thermal Plasmas Without Momentum Cutoffs]{3D Relativistic Thermal Plasmas Stay Smooth Forever Without Momentum Cutoffs}
+\title[Localized 3D Relativistic Thermal Plasmas Without Momentum Cutoffs]{Localized 3D Relativistic Thermal Plasmas Stay Smooth Forever Without Momentum Cutoffs}
 \author[Dave Goel]{Dave Goel\\[6pt]\normalfont\small\NoCaseChange{\href{https://doi.org/10.5281/zenodo.25250260}{December 15, 2026, 18:27 UTC}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/FMDTD.NLZYF}{mathpreprints.org/FMDTD.NLZYF}}}
 \subjclass[2020]{Primary 35Q83, 35Q61, 82D10; Secondary 35B65, 35D30}
 \keywords{relativistic Vlasov--Maxwell system, global classical regularity, momentum tails, Maxwell--J\"uttner plasma, renormalized solutions, kinetic theory}
@@ -71,26 +71,22 @@
 \begin{document}
 
 \begin{abstract}
-Whether three-dimensional relativistic plasmas stay smooth without momentum cutoffs has long stood open in kinetic theory. Prior general nonsymmetric large-data results required compact momentum support, while Shunia (2026) showed that tails in momentum $v$ decaying as $(1 + |v|^2)^{-k/2}$ with $k \le 3$ can fail to continue past time $t = 1$. We remove the momentum cutoff across the integrable-tail range for finite-energy multispecies Vlasov--Maxwell plasmas, with no smallness, symmetry, neutrality, or pointwise spatial decay, allowing static background charges and bounded external fields with bounded derivatives. For every $k > 3$, we prove a uniform momentum-change bound, bounded fields and charge densities, locally square-integrable field gradients, and global renormalized solutions. For every $k \ge 4$, covering localized Maxwell--J\"uttner thermal plasmas and power-law plasmas with $k > 4$, we prove global smooth solutions, uniqueness, and exact energy balance (conserved absent an external electric field).\footnotemark[2]
+Whether three-dimensional relativistic plasmas stay smooth without momentum cutoffs has long stood open in kinetic theory. Earlier proofs of global smoothness for large particle densities without symmetry assumed initial momentum support bounded over each bounded region of space. For each $k \le 3$, Shunia (2026) constructed smooth finite-energy data, bounded by a multiple of $(1 + |v|^2)^{-k/2}$ in momentum $v$, that admit no classical continuation past time $t = 1$. We study Gauss-compatible finite-energy multispecies Vlasov--Maxwell data with such a tail bound for $k > 3$, without momentum cutoff, smallness, symmetry, neutrality, or pointwise spatial decay. Smooth external fields and smooth integrable static background charges are allowed, all bounded together with their derivatives. For every $k \ge 4$ and smooth initial data, with bounded field derivatives and with tail exponents above $3$ for every derivative of the particle densities, we prove global smooth solutions with exact energy balance (energy is conserved absent an external electric field). With such initial fields, this includes Maxwell--J\"uttner thermal plasmas of constant temperature and product power-law plasmas with $k > 4$, both with smooth integrable spatial profiles that have bounded derivatives. The solutions are unique among classical solutions with bounded fields and first field derivatives and with such tail bounds on the particle densities and their first derivatives, on finite time intervals. For every $k > 3$ and $C^1$ initial data, with bounded field gradients and with spatial gradients of the particle densities integrable in $v$ uniformly in space, we bound the momentum change, the fields, the charge densities, and the local $L^2$ norms of the field gradients on finite time intervals, uniformly along explicit smooth approximations, and obtain global renormalized solutions as subsequential limits.\footnotemark[2]
 \end{abstract}
 
 \maketitle
+\thispagestyle{empty}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-15, 18:27 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25250260}{doi:10.5281/zenodo.25250260} (latest \href{https://doi.org/10.5281/zenodo.25250259}{25250259}) $\cdot$ \href{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v1.11}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.02451}{Hexagon 2612.02451}
 \item \textbf{2026-12-23, 01:55 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25548861}{doi:10.5281/zenodo.25548861} $\cdot$ \href{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v2}{GitHub v2}
 \item \textbf{2026-12-23, 22:20 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25582467}{doi:10.5281/zenodo.25582467} $\cdot$ \href{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v3}{GitHub v3}
+\item \textbf{2026-12-24, 17:55 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25608915}{doi:10.5281/zenodo.25608915} $\cdot$ \href{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v4}{GitHub v4}
 \end{itemize}}
-\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v1.11/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 8 of 10 checked statements are proved unconditionally (scalar and geometric estimates, among them the ball-exit step of Theorem~5.1 and the scalar comparison steps behind the damping bounds of Lemma~6.2 and the growth bounds of Theorem~6.3, stated from differential inequalities that this paper proves by hand), and 2 (the cutoff-independent bounds on the momentum change and on the field-gradient budget, used for Theorems~1.1, 1.2, 1.3, and~1.4) are proved from estimates that this paper proves by hand, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem~1.1, Theorem~1.2, Theorem~1.3, and Theorem~1.4 are not formalized as stated.}
+\footnotetext[2]{Lean formalization forthcoming.}
 \setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
-
-A central question in kinetic theory asks whether a collisionless three-dimensional relativistic plasma stays smooth for all time when particles start with arbitrarily large momenta. Forty years ago, Glassey and Strauss~\cite{GS86} proved that a $C^1$ solution from compactly supported data persists on $[0, T)$ whenever its momentum support stays bounded,
-\[
-  Q(t) := \sup\bigl\{|v| : (x, v) \in \supp f(t)\bigr\} < \infty,
-\]
-a theorem highlighted in Glassey's monograph~\cite[Chapter~5]{Gla96} and reproved by Klainerman--Staffilani~\cite{KS02} and Bouchut--Golse--Pallard~\cite{BGP03}. Later criteria replaced $Q(t)$ with bounded kinetic energy density~\cite{GS87,GS89}, bounded planar momentum projections~\cite{LS15}, velocity moments $\|p_0^\theta f\|_{L^q_x L^1_p}$~\cite{Pal05,SAI10,LS14,Pat16}, or bounded field integrals along paths~\cite{LS14}. Without compact support in $v$, global smooth existence stayed open~\cite{LS14,Pat16}; earlier work needed small data or small initial density~\cite{Wan18,Big20,WY20} (with decay $(1+|x|+|v|)^{-9-}$ in~\cite[Theorem~1]{WY20}), spherical symmetry~\cite{Wan20}, cylindrical symmetry~\cite{Wan26}, or lower space dimensions~\cite{LS14a}.
 
 \begin{figure}[!t]
 \centering
@@ -99,9 +95,15 @@ a theorem highlighted in Glassey's monograph~\cite[Chapter~5]{Gla96} and reprove
 \textbf{(a)}~Earlier continuation and small-data results: Glassey--Strauss~\cite{GS86} assumed bounded momentum support $Q(t) < \infty$, Luk--Strain's~\cite{LS14} $p_0^3$-moment test needed $k > 6$ for power-law tails, and Wei--Yang~\cite{WY20} treated small densities with $k > 9$.
 \textbf{(b)}~Large-data compact-support results: OpenAI~\cite{OAI26} (one species) and Kriebel~\cite{Kri26} (multispecies) established global smooth solutions for $f_0 \in C_c^\infty(\R^6)$, leaving polynomial and Maxwell--J\"uttner tails open.
 \textbf{(c)}~Non-continuation cliff: Shunia~\cite{Shu26} constructed smooth finite-energy data for $k \le 3$ that admit no classical continuation past $t = 1$, leaving the large-data impulse bound for $k > 3$ open~\cite[\S7]{Shu26}.
-\textbf{(d)}~This paper: keeps the $k \le 3$ barrier, proves a uniform momentum-displacement bound, bounded fields and charge densities, local $H^1$ field regularity, and global renormalized solutions across $k > 3$ (Theorem~\ref{thm:kgt3}), and establishes global $C^\infty$ classical existence, uniqueness, and exact energy balance (with conservation when $E_\ext \equiv 0$) for $k \ge 4$, spatially localized Maxwell--J\"uttner thermal plasmas, and bounded external electromagnetic fields with bounded derivatives (Theorems~\ref{thm:kge4}, \ref{thm:sharp}, and~\ref{thm:ext}).}
+\textbf{(d)}~This paper: keeps the $k \le 3$ barrier; proves, for the $C^1$ data of Theorem~\ref{thm:kgt3} with $k > 3$, a uniform momentum-displacement bound, bounded fields and charge densities, and local $H^1$ field regularity on finite time intervals, together with global renormalized solutions; and establishes, for the $C^\infty$-admissible data of Section~\ref{subsec:main-theorems} with $k \ge 4$, among them spatially localized Maxwell--J\"uttner thermal plasmas, global $C^\infty$ classical existence, uniqueness in the class of Theorem~\ref{thm:kge4}, and exact energy balance (with conservation when $E_\ext \equiv 0$; Theorems~\ref{thm:kge4} and~\ref{thm:sharp}). Smooth bounded external electromagnetic fields with bounded derivatives are allowed (Theorem~\ref{thm:ext}).}
 \label{fig:timeline}
 \end{figure}
+
+A central question in kinetic theory asks whether a collisionless three-dimensional relativistic plasma stays smooth for all time when particles start with arbitrarily large momenta. Forty years ago, Glassey and Strauss~\cite{GS86} proved that a $C^1$ solution from compactly supported data persists on $[0, T)$ whenever its momentum support stays bounded,
+\[
+  Q(t) := \sup\bigl\{|v| : (x, v) \in \supp f(t)\bigr\} < \infty,
+\]
+a theorem highlighted in Glassey's monograph~\cite[Chapter~5]{Gla96} and reproved by Klainerman--Staffilani~\cite{KS02} and Bouchut--Golse--Pallard~\cite{BGP03}. Later criteria replaced $Q(t)$ with bounded kinetic energy density~\cite{GS87,GS89}, bounded planar momentum projections~\cite{LS15}, velocity moments $\|p_0^\theta f\|_{L^q_x L^1_p}$~\cite{Pal05,SAI10,LS14,Pat16}, or bounded field integrals along paths~\cite{LS14}. Without compact support in $v$, global smooth existence stayed open~\cite{LS14,Pat16}; earlier work needed small data or small initial density~\cite{Wan18,Big20,WY20} (with decay $(1+|x|+|v|)^{-9-}$ in~\cite[Theorem~1]{WY20}), spherical symmetry~\cite{Wan20}, cylindrical symmetry~\cite{Wan26}, or lower space dimensions~\cite{LS14a}.
 
 In September 2026, large-data global smooth solutions for the one-species three-dimensional relativistic Vlasov--Maxwell (RVM) system were proved for compactly supported data $f_0 \in C_c^\infty(\R^6)$ in~\cite{OAI26}, and extended to finite multispecies plasmas by Kriebel~\cite{Kri26}. Soon afterward, Shunia~\cite{Shu26} proved three results for non-compact data:
 \begin{enumerate}
@@ -113,32 +115,25 @@ In September 2026, large-data global smooth solutions for the one-species three-
 there exist smooth finite-energy data with $0 \le f_0(x, v) \le a(|v|)$ whose local classical solution cannot continue past $t = 1$, and any proposed continuation has infinite charge density at the origin. This covers $a(r) = (1+r)^{-k}$ for $0 \le k \le 3$ (rescaled to $a(r)/(4\pi)$ in rationalized units) and any constant sub-envelope for $k < 0$.
 \item When $\int_1^\infty r^2 a(r)\,dr < \infty$, Shunia~\cite[Theorem~6.1]{Shu26} proved that a finite backward light-cone electric impulse bounds the spatial charge density at the tip. Whether general nonsymmetric plasmas with unbounded momentum tails obey such an impulse bound remained open~\cite[\S7]{Shu26}.
 \end{enumerate}
-Shunia~\cite[\S7]{Shu26} also notes an announcement by Huang, Wu, and Xiong~\cite[Remark~1.4]{HWX26} for $C^1$ data with
-\[
-  f_0(x, p) \lesssim \langle x\rangle^{-a}\langle p\rangle^{-b_1}, \qquad
-  |\nabla_{x,p} f_0(x, p)| \lesssim \langle p\rangle^{-b_2}
-  \qquad (a > 1,\; b_1, b_2 > 3),
-\]
-which requires decay in $x$ rather than finite energy and overlaps our class.
 
 Figure~\ref{fig:timeline} charts this progression, and Table~\ref{tab:summary} sets our main results beside earlier work across every decay regime.
 
 \begin{table}[!tbp]
 \centering
-\caption{Comparison of prior 3D relativistic Vlasov--Maxwell results and the unconditional non-compact theorems proved in this paper across momentum-tail decay exponents $k$.}
+\caption{Comparison of prior 3D relativistic Vlasov--Maxwell results and the non-compact theorems proved in this paper across momentum-tail decay exponents $k$. Our results for $k > 3$ hold for the $C^1$ data of Theorem~\ref{thm:kgt3}, and those for $k \ge 4$ hold for the $C^m$-admissible ($m \ge 2$) and $C^\infty$-admissible data of Section~\ref{subsec:main-theorems}.}
 \label{tab:summary}
 \scriptsize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
 \toprule
-Momentum Regime & Prior Literature & This Paper (Unconditional, Large Data) & Key Mechanism \\
+Momentum Regime & Prior Literature & This Paper (Large Data) & Key Mechanism \\
 \midrule
-$k \le 3$ ($\int_1^\infty r^2 a\,dr = \infty$) & Smooth finite-energy non-continuation past $t=1$; charge-density blowup~\cite{Shu26} & Sharp lower barrier preserved; compared directly in Theorem~\ref{thm:sharp}(1) & Non-integrable tail forces infinite tip density \\
+$k \le 3$ ($\int_1^\infty r^2 a\,dr = \infty$) & Smooth finite-energy data with no continuation past $t=1$; charge-density blowup~\cite{Shu26} & Sharp lower barrier preserved; compared directly in Theorem~\ref{thm:sharp}(1) & Non-integrable tail can force infinite tip density \\
 \addlinespace[3pt]
-$3 < k < 4$ (integrable tail strip) & Uniform large-data impulse bound open~\cite[\S7]{Shu26}; spatially weighted announcement~\cite{HWX26} & Uniform displacement bound, $L^\infty$ fields \& $\rho,j$, velocity moments $\theta < k-3$, local $H^1_x$ fields, renormalized solutions \& exact energy balance (Thm.~\ref{thm:kgt3}) & Displacement bootstrap + tail suppression ($k>2$) + polar-cap lumping + Fourier--Duhamel single integration by parts ($k>3$) \\
+$3 < k < 4$ (integrable tail strip) & Uniform large-data impulse bound open~\cite[\S7]{Shu26} & Uniform displacement bound, $L^\infty$ fields \& $\rho,j$, velocity moments $\theta < k-3$, local $H^1_x$ fields, renormalized solutions \& exact energy balance (Thm.~\ref{thm:kgt3}) & Displacement bootstrap + tail suppression ($k>2$) + polar-cap lumping + Fourier--Duhamel single integration by parts ($k>3$) \\
 \addlinespace[3pt]
-$k = 4$ (Osgood endpoint) & Conditional $p_0^3$ criterion needs $k > 6$~\cite{LS14}; small density needs $k > 9$~\cite{WY20} & Global $C^{m-1,1}$/$C^\infty$ classical solutions, uniqueness, convergence as $R\to\infty$; explicit $C^\infty$ datum~\eqref{eq:nv-k4} (Thms.~\ref{thm:kge4}, \ref{thm:sharp}) & Momentum-scale Jacobian damping + static dyadic shell split + Osgood--Gr\"onwall \\
+$k = 4$ (Osgood endpoint) & Conditional $p_0^3$ criterion needs $k > 6$~\cite{LS14}; small density needs $k > 9$~\cite{WY20} & Global $C^{m-1,1}$/$C^\infty$ classical solutions for $C^m$-/$C^\infty$-admissible data, uniqueness, convergence as $R\to\infty$; explicit $C^\infty$ datum~\eqref{eq:nv-k4} (Thms.~\ref{thm:kge4}, \ref{thm:sharp}) & Momentum-scale Jacobian damping + static dyadic shell split + Osgood--Gr\"onwall \\
 \addlinespace[3pt]
-$k > 4$ \& Maxwell--J\"uttner thermal & Only small-data~\cite{Wan18,Big20,WY20} or symmetric~\cite{Wan20,Wan26} global classical solutions & Unconditional global $C^\infty$ classical existence, uniqueness, shrinking-cone stability, exact energy balance (Thms.~\ref{thm:kge4}, \ref{thm:sharp}) & Linear Gr\"onwall $C^1$ closure + all-order linear single-integration-by-parts $C^m$/$C^\infty$ induction \\
+$k > 4$ \& Maxwell--J\"uttner thermal & Only small-data or small-density~\cite{Wan18,Big20,WY20} or symmetric~\cite{Wan20,Wan26} global classical solutions & Global $C^\infty$ classical existence for $C^\infty$-admissible data, uniqueness, shrinking-cone stability, exact energy balance (Thms.~\ref{thm:kge4}, \ref{thm:sharp}) & Linear Gr\"onwall $C^1$ closure + all-order linear single-integration-by-parts $C^m$/$C^\infty$ induction \\
 \addlinespace[3pt]
 Multispecies + external fields \& $\rho_\bg$ & Compact support without external fields: 1-species~\cite{OAI26}, multispecies~\cite{Kri26} & All $k > 3$ and $k \ge 4$ results hold for arbitrary $m_\alpha > 0, e_\alpha \in \R$, $(E_\ext, B_\ext) \in C_b^\infty$, and static $\rho_\bg \in C_b^\infty \cap L^1$ (Thm.~\ref{thm:ext}) & Exact background-charge shift + mass normalization + external magnetic balance \\
 \bottomrule
@@ -176,9 +171,9 @@ Throughout, $C_b^m(\R^3)$ denotes $C^m$ functions with bounded spatial derivativ
 
 When support in $v$ is unbounded on every spatial ball, we have $Q(0) = +\infty$, so~\cite{OAI26,Kri26} do not apply as stated. Tracking $Q(t)$ breaks down when fast particles slow down, and fast receivers at scale $w \gg P$ incur $\log w$ angular-bin losses across tiny angles. Even with a finite-horizon momentum-change bound $\Dcal(T) < \infty$, the criterion~\cite[Theorem~1.4]{LS14} needs $k > 6$ just to integrate $p_0^3$. Charge density integrates for $k > 3$, while field gradients meet a logarithmic threshold at $k = 4$.
 
-In Sections~\ref{sec:setup}--\ref{sec:bootstrap}, we work in mass-normalized variables~\cite[(1.1)]{Kri26} and mollify truncated densities and initial fields jointly so Gauss's law stays exact. We track the global momentum change $D^{(R)}(t)$ instead of $Q(t)$. For $k > 2$, we bound high-momentum source bins $p > P$ from energy alone (Lemma~\ref{lem:tail}). For fast receivers $w > P$, we lump the small-angle polar cap into one region (Lemma~\ref{lem:polar-cap}), bound the cutoff overlap $p = P \to 2P$, and close by Ball-Exit Doubling (Theorem~\ref{thm:bootstrap}).
+In Sections~\ref{sec:setup}--\ref{sec:bootstrap}, we work in mass-normalized variables~\cite[(1.1)]{Kri26} and mollify truncated densities and initial fields jointly so Gauss's law stays exact. We track the global momentum change $D^{(R)}(t)$ instead of $Q(t)$. For $k > 2$, we bound high-momentum source bins $p > P$ from the energy and tail bounds alone (Lemma~\ref{lem:tail}). For fast receivers $w > P$, we lump the small-angle polar cap into one region (Lemma~\ref{lem:polar-cap}), bound the cutoff overlap $p = P \to 2P$, and close by Ball-Exit Doubling (Theorem~\ref{thm:bootstrap}).
 
-In Section~\ref{subsec:h1}, we use only the uniform $L^\infty$ field and $k > 3$ tail bounds to localize Maxwell's equations to an enlarged backward cone and integrate by parts once in $(s, v)$ on the transverse Fourier--Duhamel modes. Each dyadic shell $P$ adds $O(P^{3-k}\sqrt{\log(2+P)})$ in $L^2_\xi$, which sums for every $k > 3$. We obtain uniform $H^1_\loc$ field bounds, strong $C([0,T]; L^2_\loc)$ limits, and DiPerna--Lions renormalization~\cite[Lemma~II.1]{DL89b}.
+In Section~\ref{subsec:h1}, we use only the uniform $L^\infty$ field bound, the $k > 3$ tail bounds, and the $C_b^1$ bound on the initial fields to localize Maxwell's equations to an enlarged backward cone and integrate by parts once in $(s, v)$ on the transverse Fourier--Duhamel modes. Each dyadic shell $P$ adds $O(P^{3-k}\sqrt{\log(2+P)})$ in $L^2_\xi$, which sums for every $k > 3$. We obtain uniform $H^1_\loc$ field bounds, strong $C([0,T]; L^2_\loc)$ limits, and DiPerna--Lions renormalization~\cite[Lemma~II.1]{DL89b}.
 
 In Section~\ref{sec:reg}, we use $\|D_v u_\alpha(v)\| = q_\alpha(v)^{-1}$ to gain a damping factor $\sqrt{M(t)/P}$ in the characteristic Jacobians against the gradient integral $M(t)$. We split the differentiated Glassey--Strauss formula at $P \sim M(t)/2$ and differentiate the high-momentum tail directly (with no second integration by parts). For $k > 4$, linear Gr\"onwall closes $C^1$; at $k = 4$, Osgood--Gr\"onwall closes $C^1$. Linear induction then gives $C^m$ and $C^\infty$.
 
@@ -211,24 +206,24 @@ From~\eqref{eq:deriv-init-m} with $\tilde{k}_{m+1} > 3$, we have $\sup_{x \in \R
   f_{0,\alpha}(x, v) = \phi_\alpha(x) e^{-\beta_\alpha q_\alpha(v)}
   \qquad (\phi_\alpha \in C_b^\infty \cap L^1,\; \phi_\alpha \ge 0,\; \beta_\alpha > 0)
 \]
-and every spatially localized product power-law $\kappa$-datum $f_{0,\alpha}(x, v) = \phi_\alpha(x)\langle v\rangle^{-k}$ with $k > 4$ satisfies~\eqref{eq:energy-init}--\eqref{eq:deriv-init-m} for all $m \ge 1$. At the endpoint $k = 4$, Proposition~\ref{prop:nonvac}(2) constructs an explicit $C^\infty$-admissible finite-energy datum saturating $f_0(0, v) = \langle v\rangle^{-4}$ everywhere.
+and every spatially localized product power-law $\kappa$-datum $f_{0,\alpha}(x, v) = \phi_\alpha(x)\langle v\rangle^{-k}$ with $\phi_\alpha$ as above and $k > 4$ (the range in which such product data have finite energy), paired with initial fields $E_0, B_0 \in C_b^\infty(\R^3) \cap L^2(\R^3)$ obeying~\eqref{eq:gauss} at $t = 0$, satisfies~\eqref{eq:energy-init}--\eqref{eq:deriv-init-m} for all $m \ge 1$ (in the thermal case with every $k$) and is therefore $C^\infty$-admissible. At the endpoint $k = 4$, Proposition~\ref{prop:nonvac}(2) constructs an explicit $C^\infty$-admissible finite-energy datum saturating $f_0(0, v) = \langle v\rangle^{-4}$ everywhere.
 
-\begin{theorem}[Unconditional global classical well-posedness for all $k \ge 4$ and relativistic Maxwell--J\"uttner plasmas]\label{thm:kge4}
-Let $N \ge 1$, $m_\alpha > 0$, $e_\alpha \in \R$, $(E_\ext, B_\ext) \in C_b^\infty([0,\infty)\times\R^3; \R^6)$, and $\rho_\bg \in C_b^\infty(\R^3) \cap L^1(\R^3)$. Let $(f_{0,\alpha}, E_0, B_0)$ be any $k$-admissible, $C^m$-admissible initial datum ($m \ge 2$, or $C^\infty$-admissible) with $k \ge 4$, with no compact momentum support, no smallness, no symmetry, and no charge neutrality. Then~\eqref{eq:vlasov}--\eqref{eq:rhoj} admits a global classical solution $(f_\alpha, E, B)$ on $[0, \infty)$ satisfying, on every finite time slab $[0, T]$,
+\begin{theorem}[Global classical well-posedness for admissible data with $k \ge 4$, including relativistic Maxwell--J\"uttner plasmas]\label{thm:kge4}
+Let $N \ge 1$, $m_\alpha > 0$, $e_\alpha \in \R$, $(E_\ext, B_\ext) \in C_b^\infty([0,\infty)\times\R^3; \R^6)$, and $\rho_\bg \in C_b^\infty(\R^3) \cap L^1(\R^3)$. Let $(f_{0,\alpha}, E_0, B_0)$ be any $k$-admissible, $C^m$-admissible initial datum ($m \ge 2$, or $C^\infty$-admissible) with $k \ge 4$; no compact momentum support, smallness, symmetry, or charge neutrality is assumed. Then~\eqref{eq:vlasov}--\eqref{eq:rhoj} admits a global classical solution $(f_\alpha, E, B)$ on $[0, \infty)$ satisfying, on every finite time slab $[0, T]$,
 \[
   (f_\alpha, E, B) \in C^{m-1,1}\bigl([0, T]\times\R^6\bigr) \times C^{m-1,1}\bigl([0, T]\times\R^3\bigr).
 \]
-When the datum is $C^{m+1}$-admissible, the solution lies in $C^m$; when $C^\infty$-admissible, it lies in $C^\infty([0,\infty)\times\R^6) \times C^\infty([0,\infty)\times\R^3)$. This solution is unique among classical $C^1$ solutions on $[0, T]$ with $(E, B) \in C_b^1([0, T]\times\R^3)$ obeying $0 \le f_\alpha \le C\langle v\rangle^{-k}$ and $|\nabla_v f_\alpha| \le C\langle v\rangle^{-k_2}$ for some $k_2 > 3$ (Theorem~\ref{thm:unique}). In particular, every spatially localized finite-energy smooth relativistic Maxwell--J\"uttner thermal plasma, every spatially localized product power-law $\kappa$-plasma with $k > 4$, and every $C^\infty$-admissible finite-energy plasma at the endpoint $k = 4$ stays smooth for all $t \ge 0$.
+When the datum is $C^{m+1}$-admissible, the solution lies in $C^m$; when $C^\infty$-admissible, it lies in $C^\infty([0,\infty)\times\R^6) \times C^\infty([0,\infty)\times\R^3)$. This solution is unique among classical $C^1$ solutions on $[0, T]$ with $(E, B) \in C_b^1([0, T]\times\R^3)$ obeying $0 \le f_\alpha \le C\langle v\rangle^{-k}$ and $|\nabla_v f_\alpha| \le C\langle v\rangle^{-k_2}$ for some $k_2 > 3$ (Theorem~\ref{thm:unique}). In particular, for initial fields $E_0, B_0 \in C_b^\infty(\R^3) \cap L^2(\R^3)$ obeying~\eqref{eq:gauss} at $t = 0$, every spatially localized finite-energy smooth relativistic Maxwell--J\"uttner thermal plasma and every spatially localized product power-law $\kappa$-plasma with $k > 4$, both of the forms above, and every $C^\infty$-admissible finite-energy plasma at the endpoint $k = 4$ stays smooth for all $t \ge 0$.
 \end{theorem}
 
-\begin{theorem}[Uniform momentum-displacement ceiling, $L^\infty$ fields and densities, local $H^1$ regularity, and global renormalized solutions for every $k > 3$]\label{thm:kgt3}
+\begin{theorem}[Uniform momentum-displacement ceiling, $L^\infty$ fields and densities, local $H^1$ regularity, and global renormalized solutions for $C^1$ data with $k > 3$]\label{thm:kgt3}
 Let $(f_{0,\alpha}, E_0, B_0)$ be any $k$-admissible initial datum with $k > 3$ (including the strip $3 < k < 4$) satisfying $f_{0,\alpha} \in C^1(\R^6)$ and $\sup_{x \in \R^3}\int_{\R^3} |\nabla_x f_{0,\alpha}(x, v)|\,dv < \infty$. Let $(f_{0,\alpha}^{(R)}, E_0^{(R)}, B_0^{(R)})$ be the smooth mollified Gauss-law-preserving approximants with compactly supported particle densities built in Section~\ref{subsec:mollify}~\eqref{eq:f0R}--\eqref{eq:drhoR} (defined via Lemma~\ref{lem:bg} with $E_\bg$ added back when $\rho_\bg \not\equiv 0$). For each $R \ge 1$, these generate unique global smooth classical solutions $(f_\alpha^{(R)}, E^{(R)}, B^{(R)})$ on $[0, \infty)$. For every finite horizon $T > 0$, every $L > 0$, and every $0 \le \theta < k - 3$, there exist constants $\Dcal(T), C(T, \theta), C_H(T, L) < \infty$ independent of $R \ge 1$ such that for all $R \ge 1$:
 \begin{enumerate}
 \item \emph{(Uniform global momentum-displacement bound)} Every characteristic $(X_\alpha^{(R)}(t, z), V_\alpha^{(R)}(t, z))$ across all of $\R^6$ satisfies
 \begin{equation}\label{eq:disp-ceiling}
   \sup_{0 \le t \le T} \sup_{1 \le \alpha \le N} \sup_{z \in \R^6} \bigl|V_\alpha^{(R)}(t, z) - v_\inp\bigr| \le \Dcal(T) < \infty.
 \end{equation}
-\item \emph{(Global polynomial and Maxwell--J\"uttner tail propagation)} For all $t \in [0, T]$, $(x, v) \in \R^6$, and $\alpha \in \{1, \dots, N\}$, with $\varepsilon_R = (2R)^{-1}$,
+\item \emph{(Global polynomial-tail and exponential-moment propagation)} For all $t \in [0, T]$, $(x, v) \in \R^6$, and $\alpha \in \{1, \dots, N\}$, with $\varepsilon_R = (2R)^{-1}$,
 \begin{equation}\label{eq:poly-prop}
   0 \le f_\alpha^{(R)}(t, x, v)
   \le (1 + \varepsilon_R)^k C_0 \bigl(1 + \Dcal(T)\bigr)^k \langle v \rangle^{-k}
@@ -249,13 +244,13 @@ If $\iint_{\R^6} e^{\gamma q_\alpha(v)} f_{0,\alpha}(x, v)\,dx\,dv < \infty$ for
   \sup_{0 \le t \le T} \Bigl(\|E^{(R)}(t)\|_{H^1(B_L)} + \|B^{(R)}(t)\|_{H^1(B_L)} + \|\partial_t E^{(R)}(t)\|_{L^2(B_L)} + \|\partial_t B^{(R)}(t)\|_{L^2(B_L)}\Bigr) &\le C_H(T, L). \label{eq:h1-bounds}
 \end{align}
 \end{enumerate}
-Along a subsequence $R_j \to \infty$, $(E^{(R_j)}, B^{(R_j)}) \to (E, B)$ strongly in $C([0, T]; L^2_\loc(\R^3))$ and $f_\alpha^{(R_j)} \rightharpoonup^* f_\alpha$ weak-star in $L^\infty([0, T]\times\R^6)$ to a global finite-energy \emph{renormalized} distributional solution $(f_\alpha, E, B)$ with $(E, B) \in L^\infty([0, T]; H^1_\loc(\R^3) \cap L^\infty(\R^3))$. In the weakly time-continuous representative, $(f_\alpha, E, B)$ obeys~\eqref{eq:poly-prop}--\eqref{eq:h1-bounds} at every $t \in [0, T]$ with $(1+\varepsilon_R)^k \to 1$ and $e^{\gamma\varepsilon_R} \to 1$, along with the exact original-variable energy balance (and conservation $\Hcal(t) = \Hcal_0$ when $E_\ext \equiv 0$; Proposition~\ref{prop:classical-energy}). In particular, charge-density concentration does not occur for any $k > 3$.
+Along a subsequence $R_j \to \infty$, $(E^{(R_j)}, B^{(R_j)}) \to (E, B)$ strongly in $C([0, T]; L^2_\loc(\R^3))$ and $f_\alpha^{(R_j)} \rightharpoonup^* f_\alpha$ weak-star in $L^\infty([0, T]\times\R^6)$ to a global finite-energy \emph{renormalized} distributional solution $(f_\alpha, E, B)$ with $(E, B) \in L^\infty([0, T]; H^1_\loc(\R^3) \cap L^\infty(\R^3))$. In the weakly time-continuous representative, $(f_\alpha, E, B)$ obeys~\eqref{eq:poly-prop}--\eqref{eq:h1-bounds} at every $t \in [0, T]$ with $(1+\varepsilon_R)^k \to 1$ and $e^{\gamma\varepsilon_R} \to 1$, along with the exact original-variable energy balance (and conservation $\Hcal(t) = \Hcal_0$ when $E_\ext \equiv 0$; Proposition~\ref{prop:classical-energy}). In particular, charge density does not concentrate in these approximations, or in the solutions obtained from them, for any $k > 3$.
 \end{theorem}
 
 \begin{theorem}[Sharp $k = 3$ comparison, non-vacuity at $k = 4$ and $3 < k < 4$, full-net convergence, and shrinking-cone uniqueness]\label{thm:sharp}
 \leavevmode
 \begin{enumerate}
-\item \emph{(Comparison at $k = 3$ and non-vacuity)} For $k \le 3$ (more generally, whenever $\int_1^\infty r^2 a(r)\,dr = \infty$), Shunia~\cite[Theorems~1.1 and~6.1]{Shu26} constructs one-species zero-external-field smooth finite-energy data whose local classical solution has no classical continuation past $t = 1$, with infinite charge density under any proposed continuation. Across every $k > 3$, Theorem~\ref{thm:kgt3} establishes the uniform momentum-displacement ceiling, bounded fields and charge densities, and global $H^1_\loc$ renormalized solutions. For all $k \ge 4$, Theorem~\ref{thm:kge4} establishes unique global $C^\infty$ classical solutions. Both the $C^1$-method endpoint $k = 4$ and the entire strip $3 < k < 4$ are realized by explicit $C^\infty$-admissible finite-energy data saturating $f_0 \asymp \langle v\rangle^{-k}$ on every dyadic momentum shell (Proposition~\ref{prop:nonvac}). Since the explicit families~\eqref{eq:nv-k4} and~\eqref{eq:nv-strip} have compact support in $x$, they also fall inside the overlapping spatially decaying class announced in~\cite[Remark~1.4]{HWX26}. Whether global classical regularity holds across $3 < k < 4$ for $C^\infty$-admissible data without extra pointwise spatial decay remains open.
+\item \emph{(Comparison at $k = 3$ and non-vacuity)} For $k \le 3$ (more generally, for any bounded non-increasing radial envelope $0 \le f_0 \le a(|v|)$ with $\int_1^\infty r^2 a(r)\,dr = \infty$), Shunia~\cite[Theorems~1.1 and~6.1]{Shu26} constructs one-species zero-external-field smooth finite-energy data whose local classical solution has no classical continuation past $t = 1$, with infinite charge density under any proposed continuation. For the $C^1$ data of Theorem~\ref{thm:kgt3} with any $k > 3$, that theorem establishes the uniform momentum-displacement ceiling, bounded fields and charge densities, and global $H^1_\loc$ renormalized solutions. For $C^\infty$-admissible data with any $k \ge 4$, Theorem~\ref{thm:kge4} establishes global $C^\infty$ classical solutions, unique in the class stated there. Both the $C^1$-method endpoint $k = 4$ and the entire strip $3 < k < 4$ are realized by explicit $C^\infty$-admissible finite-energy data whose supremum over each dyadic momentum shell $2^n < |v| < 2^{n+1}$ ($n \ge 1$) is comparable to $2^{-nk}$ (Proposition~\ref{prop:nonvac}). Whether global classical regularity holds across $3 < k < 4$ for $C^\infty$-admissible data without extra pointwise spatial decay remains open.
 \item \emph{(Shrinking-cone weighted $L^2$ uniqueness, stability, and full-net convergence)} Fix $k > 3$ and $k_2 > 3$, and set $\sigma := \frac{1}{2}\min(k, k_2) \in (\frac{3}{2}, \infty)$. Suppose $(f_\alpha^{(1)}, E^{(1)}, B^{(1)})$ and $(f_\alpha^{(2)}, E^{(2)}, B^{(2)})$ are two classical $C^1$ solutions on $[0, T]$ with $(E^{(i)}, B^{(i)}) \in C_b^1([0, T]\times\R^3)$ satisfying
 \[
   0 \le f_\alpha^{(i)} \le C\langle v\rangle^{-k}, \qquad
@@ -266,7 +261,7 @@ Then $H_L(t) \le e^{\Lambda t} H_L(0)$ on every shrinking light cone $B_{L-t}(0)
 \end{theorem}
 
 \begin{theorem}[Prescribed external fields and static localized background charges]\label{thm:ext}
-All existence, regularity, displacement, $L^\infty$, local $H^1$, renormalization, uniqueness, full-net convergence, and stability assertions of Theorems~\ref{thm:kge4}, \ref{thm:kgt3}, and~\ref{thm:sharp}(2) hold for arbitrary prescribed external fields $(E_\ext, B_\ext) \in C_b^\infty([0,\infty)\times\R^3; \R^6)$ and any static background charge $\rho_\bg \in C_b^\infty(\R^3) \cap L^1(\R^3)$. Total energy obeys
+All existence, regularity, displacement, $L^\infty$, local $H^1$, renormalization, uniqueness, full-net convergence, and stability assertions of Theorems~\ref{thm:kge4}, \ref{thm:kgt3}, and~\ref{thm:sharp}(2) hold, under the hypotheses stated there, for arbitrary prescribed external fields $(E_\ext, B_\ext) \in C_b^\infty([0,\infty)\times\R^3; \R^6)$ and any static background charge $\rho_\bg \in C_b^\infty(\R^3) \cap L^1(\R^3)$. Total energy obeys
 \[
   \Hcal(t) \le \Hcal_0 e^{\Lext(T) t}, \qquad
   \Lext(T) := \frac{\emax}{\mmin}\sup_{t \in [0, T]} \|E_\ext(t)\|_{L^\infty_x},
@@ -695,7 +690,7 @@ so $M'(t) = \|\nabla_x K^{(R)}(t)\|_{L^\infty_x}$. Set $P_0(T) := 4\bigl(\mmax +
 \centering
 \includegraphics[width=\textwidth]{figs/fig2_shells_damping_145.pdf}
 \caption{\textbf{Dyadic momentum-shell convergence thresholds and momentum-scale characteristic damping.}
-\textbf{(a)}~Exact dyadic momentum-shell decay exponents across $k \in [2, 7]$ for the three nested estimates proved here: Tail-Suppression Lemma~\ref{lem:tail} ($\delta(k) = (k-2)/2$, convergent for $k > 2$), local $H^1_x$ Fourier--Duhamel shells of Theorem~\ref{thm:h1} ($k - 3$, summable for every $k > 3$), and dynamic-shell $C^1$ Glassey--Strauss shells of Theorem~\ref{thm:c1} ($k - 4$, closing by linear Gr\"onwall for $k > 4$ and Osgood--Gr\"onwall at the endpoint $k = 4$), improving well past the prior $k > 6$ threshold of~\cite{LS14}.
+\textbf{(a)}~Dyadic momentum-shell decay exponents across $k \in [2, 7]$ for the three nested estimates proved here: Tail-Suppression Lemma~\ref{lem:tail} ($\delta(k) = (k-2)/2$, convergent for $k > 2$), local $H^1_x$ Fourier--Duhamel shells of Theorem~\ref{thm:h1} ($k - 3$, summable for every $k > 3$), and dynamic-shell $C^1$ Glassey--Strauss shells of Theorem~\ref{thm:c1} ($k - 4$, closing by linear Gr\"onwall for $k > 4$ and Osgood--Gr\"onwall at the endpoint $k = 4$), improving well past the prior $k > 6$ threshold of~\cite{LS14}.
 \textbf{(b)}~Characteristic Jacobian damping of Lemma~\ref{lem:jac} versus $P/M(t)$ (shown at representative budget $M = 16$): while unscaled Gr\"onwall yields a flat ceiling $e^M$ (red dashed, used only on low bounded momenta $P \le P_0(T)$), the relativistic damping factor $\sqrt{M/P}$ lowers intermediate shells smoothly and collapses high-momentum shells $P > M(t)/2$ to $O(1)$ spatial Jacobian $|\nabla_x X_\alpha| \le C_J$, allowing direct differentiation without a second integration by parts.}
 \label{fig:shells}
 \end{figure}
@@ -858,7 +853,7 @@ Given Theorem~\ref{thm:c1}, we prove Theorem~\ref{thm:cm} in Appendix~\ref{app:c
 
 \subsection{Uniform Local \texorpdfstring{$H^1_x$}{H1x} Field Regularity and Renormalized Solutions for Every \texorpdfstring{$k > 3$}{k > 3}}\label{subsec:h1}
 
-We now prove a local $H^1_x$ estimate for $(E^{(R)}, B^{(R)})$ and construct renormalized limits for all $k > 3$ directly, without appealing to~\cite{DL89}.
+We now prove a local $H^1_x$ estimate for $(E^{(R)}, B^{(R)})$ and directly construct renormalized limits for the data of Theorem~\ref{thm:kgt3}, for any $k > 3$, without appealing to~\cite{DL89}.
 
 \begin{theorem}[Uniform local $H^1$ field regularity and constructive renormalized solutions for all $k > 3$]\label{thm:h1}
 Under the hypotheses of Theorem~\ref{thm:kgt3} ($k > 3$), for every $T > 0$ and radius $L > 0$, there exists $C_H(T, L) < \infty$ independent of $R \ge 1$ such that $(f_\alpha^{(R)}, E^{(R)}, B^{(R)})$ obeys~\eqref{eq:h1-bounds}. Along a subsequence $R_j \to \infty$:
@@ -972,15 +967,15 @@ By Lemma~\ref{lem:bg}, we reduce $\rho_\bg$ into the smooth external field. By L
 
 For $k > 3$, we combine Proposition~\ref{prop:signed}, Lemmas~\ref{lem:tail}, \ref{lem:polar-cap}, and~\ref{lem:dir-occ}, Propositions~\ref{prop:direct} and~\ref{prop:signed-impulse}, Appendix~\ref{subsec:ext-mag}, and Theorem~\ref{thm:bootstrap} to obtain the uniform displacement bound $\Dcal(T)$ and global existence at every $R \ge 1$. From Theorems~\ref{thm:c0-field} and~\ref{thm:h1}, we obtain uniform $L^\infty$ and local $H^1_x$ bounds and global finite-energy renormalized limits obeying the energy balance of Proposition~\ref{prop:classical-energy}. This proves Theorem~\ref{thm:kgt3}.
 
-For $k \ge 4$, Theorems~\ref{thm:c1} and~\ref{thm:cm} give uniform $C^m$ and $C^\infty$ bounds. From Proposition~\ref{prop:classical-energy} and Theorem~\ref{thm:unique}, we obtain the global classical limit, uniqueness, full-net convergence as $R \to \infty$, and continuous dependence. This proves Theorem~\ref{thm:kge4}. Proposition~\ref{prop:nonvac} proves Theorem~\ref{thm:sharp}, and carrying $(E_\ext, B_\ext, \rho_\bg)$ throughout proves Theorem~\ref{thm:ext}.
+For $k \ge 4$, Theorems~\ref{thm:c1} and~\ref{thm:cm} give uniform $C^m$ and $C^\infty$ bounds. From Proposition~\ref{prop:classical-energy} and Theorem~\ref{thm:unique}, we obtain the global classical limit, uniqueness, full-net convergence as $R \to \infty$, and continuous dependence. This proves Theorem~\ref{thm:kge4}. Proposition~\ref{prop:nonvac}, with Theorems~\ref{thm:kge4} and~\ref{thm:kgt3}, proves Theorem~\ref{thm:sharp}(1), Theorem~\ref{thm:unique} and Proposition~\ref{prop:classical-energy} prove Theorem~\ref{thm:sharp}(2), and carrying $(E_\ext, B_\ext, \rho_\bg)$ throughout proves Theorem~\ref{thm:ext}.
 \end{proof}
 
 \section{Discussion}\label{sec:discussion}
 
-Theorems~\ref{thm:kge4}--\ref{thm:ext} prove global smooth solutions for all spatially localized finite-energy Maxwell--J\"uttner plasmas and all finite-energy $C^\infty$-admissible power-law plasmas with $k \ge 4$ (including spatially localized product data with $k > 4$). For all $k > 3$, they also give uniform momentum-change bounds, bounded fields and charge densities, local $H^1$ field bounds, and global finite-energy renormalized solutions. Two open problems remain.
+Theorems~\ref{thm:kge4}--\ref{thm:ext} prove global smooth solutions for all $C^\infty$-admissible finite-energy data with $k \ge 4$. These include the spatially localized Maxwell--J\"uttner data and the spatially localized product power-law data with $k > 4$ of Section~\ref{subsec:main-theorems}, whenever the initial fields lie in $C_b^\infty(\R^3) \cap L^2(\R^3)$ and obey~\eqref{eq:gauss} at $t = 0$. For the $C^1$ data of Theorem~\ref{thm:kgt3} with any $k > 3$, the theorems also give uniform momentum-change bounds, bounded fields and charge densities, and local $H^1$ field bounds on finite time intervals, and global finite-energy renormalized solutions. Two open problems remain.
 
 \needspace{5\baselineskip}\par\medskip\noindent\textbf{Open Question 8.1 (Smooth solutions on the strip $3 < k < 4$).}\par\nopagebreak\noindent
-Without decay in $x$ on $3 < k < 4$, Theorem~\ref{thm:kgt3} rules out charge-density blowup and yields $H^1_\loc$ fields, while Proposition~\ref{prop:nonvac}(3) gives explicit $C^\infty$-admissible finite-energy data across the strip. In Theorem~\ref{thm:c1}, the differentiated tangential term $K_{ST,P}^{(2)}$ adds $M(t) P^{4-k}$ on each shell $P \le M(t)$, which sums to $M(t)\log(2 + M(t))$ at $k = 4$ and $M(t)^{5-k}$ on $3 < k < 4$. Can sharper angular bounds or Besov and Strichartz tools replace the $L^\infty_x$ gradient closure and yield global smooth solutions on $3 < k < 4$ without spatial decay?
+Without decay in $x$ on $3 < k < 4$, Theorem~\ref{thm:kgt3} gives, for its $C^1$ data, solutions with bounded charge density and $H^1_\loc$ fields, while Proposition~\ref{prop:nonvac}(3) gives explicit $C^\infty$-admissible finite-energy data across the strip. In Theorem~\ref{thm:c1}, the differentiated tangential term $K_{ST,P}^{(2)}$ adds $M(t) P^{4-k}$ on each shell $P \le M(t)$, which sums to $M(t)\log(2 + M(t))$ at $k = 4$ and $M(t)^{5-k}$ on $3 < k < 4$. Can sharper angular bounds or Besov and Strichartz tools replace the $L^\infty_x$ gradient closure and yield global smooth solutions on $3 < k < 4$ without spatial decay?
 
 \needspace{5\baselineskip}\par\medskip\noindent\textbf{Open Question 8.2 (Uniqueness in the $H^1_\loc \cap L^\infty$ renormalized class).}\par\nopagebreak\noindent
 The rough $k > 3$ renormalized limits of Theorem~\ref{thm:h1} have fields $(E, B) \in L^\infty([0, T]; H^1_\loc(\R^3) \cap L^\infty(\R^3))$, which suffices for DiPerna--Lions renormalization but falls short of the $C_b^1$ fields used in Theorem~\ref{thm:unique}. Does uniqueness hold in $H^1_\loc \cap L^\infty$ on $3 < k < 4$, or does weak-strong uniqueness extend down to $H^1_\loc$ fields with $k > 3$ tails?
@@ -1009,13 +1004,13 @@ Balancing $h^2$ with $h^{-1}$ (exponents $1/3$ and $2/3$), we obtain $C \Mext(T_
   f_0(x, v) := \phi\bigl(x \log(2 + \langle v\rangle)\bigr)\, \langle v\rangle^{-4}, \qquad
   E_0 := \Ncal(\rho_{f_0}), \qquad B_0 := 0.
 \end{equation}
-Then $f_0 \in C^\infty(\R^6)$ saturates $f_0(0, v) = \langle v\rangle^{-4}$ for every $v \in \R^3$, has finite total energy $\Hcal_0 < \infty$, and satisfies all $C^\infty$-admissibility conditions~\eqref{eq:energy-init}--\eqref{eq:deriv-init-m} with $k = 4$ and $k_\beta = 4 - \varepsilon > 3$ for every multi-index $\beta$ and every $\varepsilon \in (0, 1)$. By Theorem~\ref{thm:kge4}, it generates a unique global $C^\infty$ classical solution on $[0, \infty)$.
+Then $f_0 \in C^\infty(\R^6)$ saturates $f_0(0, v) = \langle v\rangle^{-4}$ for every $v \in \R^3$, has finite total energy $\Hcal_0 < \infty$, and satisfies all $C^\infty$-admissibility conditions~\eqref{eq:energy-init}--\eqref{eq:deriv-init-m} with $k = 4$ and $k_\beta = 4 - \varepsilon > 3$ for every multi-index $\beta$ and every $\varepsilon \in (0, 1)$. By Theorem~\ref{thm:kge4}, it generates a global $C^\infty$ classical solution on $[0, \infty)$, unique in the class stated there.
 \item \emph{(Non-vacuous $C^\infty$-admissible finite-energy data across $3 < k < 4$).} For any $k \in (3, 4)$, fix smooth bumps $0 \le \phi \in C_c^\infty(B_1(0))$ with $\phi(0) = 1$, $0 \le \psi \in C_c^\infty((1, 2))$ with $\psi(3/2) = 1$, and $0 \le \chi_\ang \in C_c^\infty(B_{1/2}(0))$ with $\chi_\ang(0) = 1$. Set $P_n := 2^n$ ($n \ge 1$), $\beta_0 := \frac{5 - k}{4} \in (\frac{1}{4}, \frac{1}{2})$, $e_1 := (1, 0, 0)$, and define the angular-beam datum
 \begin{equation}\label{eq:nv-strip}
   f_0(x, v) := \phi(x) \sum_{n=1}^{\infty} P_n^{-k}\, \psi\bigl(|v| / P_n\bigr)\, \chi_\ang\bigl(P_n^{\beta_0}(\hat{v} - e_1)\bigr), \qquad
   E_0 := \Ncal(\rho_{f_0}), \qquad B_0 := 0.
 \end{equation}
-Then $f_0 \in C^\infty(\R^6)$ saturates $f_0(0, \frac{3}{2} P_n e_1) = P_n^{-k} \asymp \langle v\rangle^{-k}$ on every shell $n \ge 1$, obeys $0 \le f_0(x, v) \le C_0\langle v\rangle^{-k}$, has finite kinetic energy $\iint_{\R^6} q(v) f_0\,dx\,dv < \infty$, and satisfies~\eqref{eq:deriv-init-1}--\eqref{eq:deriv-init-m} with $k_\beta \ge k > 3$. Moreover, $\rho_{f_0}(x) = c_0 \phi(x) \in C_c^\infty(\R^3)$ and $E_0 \in C_b^\infty(\R^3) \cap L^2(\R^3)$ by Lemma~\ref{lem:bg}, so Theorem~\ref{thm:kgt3} applies across $3 < k < 4$. Both~\eqref{eq:nv-k4} and~\eqref{eq:nv-strip} have compact support in $x$, placing them inside the overlapping spatially decaying class announced in~\cite[Remark~1.4]{HWX26}. The open problem on $3 < k < 4$ concerns global classical regularity without extra pointwise spatial decay.
+Then $f_0 \in C^\infty(\R^6)$ saturates $f_0(0, \frac{3}{2} P_n e_1) = P_n^{-k} \asymp \langle v\rangle^{-k}$ on every shell $n \ge 1$, obeys $0 \le f_0(x, v) \le C_0\langle v\rangle^{-k}$, has finite kinetic energy $\iint_{\R^6} q(v) f_0\,dx\,dv < \infty$, and satisfies~\eqref{eq:deriv-init-1}--\eqref{eq:deriv-init-m} with $k_\beta \ge k > 3$. Moreover, $\rho_{f_0}(x) = c_0 \phi(x) \in C_c^\infty(\R^3)$ and $E_0 \in C_b^\infty(\R^3) \cap L^2(\R^3)$ by Lemma~\ref{lem:bg}, so Theorem~\ref{thm:kgt3} applies across $3 < k < 4$. The open problem on $3 < k < 4$ concerns global classical regularity without extra pointwise spatial decay.
 \end{enumerate}
 \end{proposition}
 
@@ -1439,12 +1434,6 @@ Math.\ Methods Appl.\ Sci.\ \textbf{9} (1987), 46--52,
 R.~T.~Glassey and W.~A.~Strauss,
 \emph{Large velocities in the relativistic Vlasov--Maxwell equations},
 J.\ Fac.\ Sci.\ Univ.\ Tokyo Sect.\ IA Math.\ \textbf{36} (1989), 615--627.
-
-\bibitem{HWX26}
-F.~Huang, J.~Wu, and H.~Xiong,
-\emph{Global classical solutions of the repulsive relativistic Vlasov--Poisson system},
-version~2 (2026), arXiv:2611.01004v2,
-\url{https://arxiv.org/abs/2611.01004}
 
 \bibitem{KS02}
 S.~Klainerman and G.~Staffilani,
