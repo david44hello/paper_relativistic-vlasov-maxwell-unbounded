@@ -82,8 +82,9 @@ Whether three-dimensional relativistic plasmas stay smooth without momentum cuto
 \item \textbf{2026-12-23, 01:55 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25548861}{doi:10.5281/zenodo.25548861} $\cdot$ \href{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v2}{GitHub v2}
 \item \textbf{2026-12-23, 22:20 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25582467}{doi:10.5281/zenodo.25582467} $\cdot$ \href{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v3}{GitHub v3}
 \item \textbf{2026-12-24, 17:55 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25608915}{doi:10.5281/zenodo.25608915} $\cdot$ \href{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v4}{GitHub v4}
+\item \textbf{2026-12-26, 17:30 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25662686}{doi:10.5281/zenodo.25662686} $\cdot$ \href{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v5}{GitHub v5}
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[2]{Lean~4 source: {\scriptsize\url{https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/main/lean}}}
 \setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
@@ -94,7 +95,7 @@ Whether three-dimensional relativistic plasmas stay smooth without momentum cuto
 \caption{\textbf{Global regularity for the three-dimensional relativistic Vlasov--Maxwell system across momentum-tail decay exponents.}
 \textbf{(a)}~Earlier continuation and small-data results: Glassey--Strauss~\cite{GS86} assumed bounded momentum support $Q(t) < \infty$, Luk--Strain's~\cite{LS14} $p_0^3$-moment test needed $k > 6$ for power-law tails, and Wei--Yang~\cite{WY20} treated small densities with $k > 9$.
 \textbf{(b)}~Large-data compact-support results: OpenAI~\cite{OAI26} (one species) and Kriebel~\cite{Kri26} (multispecies) established global smooth solutions for $f_0 \in C_c^\infty(\R^6)$, leaving polynomial and Maxwell--J\"uttner tails open.
-\textbf{(c)}~Non-continuation cliff: Shunia~\cite{Shu26} constructed smooth finite-energy data for $k \le 3$ that admit no classical continuation past $t = 1$, leaving the large-data impulse bound for $k > 3$ open~\cite[\S7]{Shu26}.
+\textbf{(c)}~Non-continuation cliff: Shunia~\cite{Shu26} constructed smooth finite-energy data for $k \le 3$ that admit no classical continuation past $t = 1$, leaving the large-data impulse bound for $k > 3$ open~\cite[\S7]{Shu26} (global classical solutions for spatially decaying data are announced, without a proof, in~\cite{HWX26}).
 \textbf{(d)}~This paper: keeps the $k \le 3$ barrier; proves, for the $C^1$ data of Theorem~\ref{thm:kgt3} with $k > 3$, a uniform momentum-displacement bound, bounded fields and charge densities, and local $H^1$ field regularity on finite time intervals, together with global renormalized solutions; and establishes, for the $C^\infty$-admissible data of Section~\ref{subsec:main-theorems} with $k \ge 4$, among them spatially localized Maxwell--J\"uttner thermal plasmas, global $C^\infty$ classical existence, uniqueness in the class of Theorem~\ref{thm:kge4}, and exact energy balance (with conservation when $E_\ext \equiv 0$; Theorems~\ref{thm:kge4} and~\ref{thm:sharp}). Smooth bounded external electromagnetic fields with bounded derivatives are allowed (Theorem~\ref{thm:ext}).}
 \label{fig:timeline}
 \end{figure}
@@ -104,6 +105,28 @@ A central question in kinetic theory asks whether a collisionless three-dimensio
   Q(t) := \sup\bigl\{|v| : (x, v) \in \supp f(t)\bigr\} < \infty,
 \]
 a theorem highlighted in Glassey's monograph~\cite[Chapter~5]{Gla96} and reproved by Klainerman--Staffilani~\cite{KS02} and Bouchut--Golse--Pallard~\cite{BGP03}. Later criteria replaced $Q(t)$ with bounded kinetic energy density~\cite{GS87,GS89}, bounded planar momentum projections~\cite{LS15}, velocity moments $\|p_0^\theta f\|_{L^q_x L^1_p}$~\cite{Pal05,SAI10,LS14,Pat16}, or bounded field integrals along paths~\cite{LS14}. Without compact support in $v$, global smooth existence stayed open~\cite{LS14,Pat16}; earlier work needed small data or small initial density~\cite{Wan18,Big20,WY20} (with decay $(1+|x|+|v|)^{-9-}$ in~\cite[Theorem~1]{WY20}), spherical symmetry~\cite{Wan20}, cylindrical symmetry~\cite{Wan26}, or lower space dimensions~\cite{LS14a}.
+
+\begin{table}[!t]
+\centering
+\caption{Comparison of prior 3D relativistic Vlasov--Maxwell results and the non-compact theorems proved in this paper across momentum-tail decay exponents $k$. Our results for $k > 3$ hold for the $C^1$ data of Theorem~\ref{thm:kgt3}, and those for $k \ge 4$ hold for the $C^m$-admissible ($m \ge 2$) and $C^\infty$-admissible data of Section~\ref{subsec:main-theorems}. ``Announced only'' marks a result stated in~\cite[Remark~1.4]{HWX26} for data that decay in $x$; no paper with its proof, refereed or unrefereed, could be located as of December~26, 2026.}
+\label{tab:summary}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Momentum Regime & Prior Literature & This Paper (Large Data) & Key Mechanism \\
+\midrule
+$k \le 3$ ($\int_1^\infty r^2 a\,dr = \infty$) & Smooth finite-energy data with no continuation past $t=1$; charge-density blowup~\cite{Shu26} & Sharp lower barrier preserved; compared directly in Theorem~\ref{thm:sharp}(1) & Non-integrable tail can force infinite tip density \\
+\addlinespace[3pt]
+$3 < k < 4$ (integrable tail strip) & Uniform large-data impulse bound open~\cite[\S7]{Shu26}; classical solutions for data decaying in $x$ announced only~\cite{HWX26} & Uniform displacement bound, $L^\infty$ fields \& $\rho,j$, velocity moments $\theta < k-3$, local $H^1_x$ fields, renormalized solutions \& exact energy balance (Thm.~\ref{thm:kgt3}) & Displacement bootstrap + tail suppression ($k>2$) + polar-cap lumping + Fourier--Duhamel single integration by parts ($k>3$) \\
+\addlinespace[3pt]
+$k = 4$ (Osgood endpoint) & Conditional $p_0^3$ criterion needs $k > 6$~\cite{LS14}; small density needs $k > 9$~\cite{WY20}; classical solutions for data decaying in $x$ announced only~\cite{HWX26} & Global $C^{m-1,1}$/$C^\infty$ classical solutions for $C^m$-/$C^\infty$-admissible data, uniqueness, convergence as $R\to\infty$; explicit $C^\infty$ datum~\eqref{eq:nv-k4} (Thms.~\ref{thm:kge4}, \ref{thm:sharp}) & Momentum-scale Jacobian damping + static dyadic shell split + Osgood--Gr\"onwall \\
+\addlinespace[3pt]
+$k > 4$ \& Maxwell--J\"uttner thermal & Global classical solutions proved only for small data or small density~\cite{Wan18,Big20,WY20}, with symmetry~\cite{Wan20,Wan26}, or for momentum support bounded on each spatial ball~\cite{Shu26}; for data decaying in $x$ announced only~\cite{HWX26} & Global $C^\infty$ classical existence for $C^\infty$-admissible data, uniqueness, shrinking-cone stability, exact energy balance (Thms.~\ref{thm:kge4}, \ref{thm:sharp}) & Linear Gr\"onwall $C^1$ closure + all-order linear single-integration-by-parts $C^m$/$C^\infty$ induction \\
+\addlinespace[3pt]
+Multispecies + external fields \& $\rho_\bg$ & Compact support without external fields: 1-species~\cite{OAI26}, multispecies~\cite{Kri26} & All $k > 3$ and $k \ge 4$ results hold for arbitrary $m_\alpha > 0, e_\alpha \in \R$, $(E_\ext, B_\ext) \in C_b^\infty$, and static $\rho_\bg \in C_b^\infty \cap L^1$ (Thm.~\ref{thm:ext}) & Exact background-charge shift + mass normalization + external magnetic balance \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 In September 2026, large-data global smooth solutions for the one-species three-dimensional relativistic Vlasov--Maxwell (RVM) system were proved for compactly supported data $f_0 \in C_c^\infty(\R^6)$ in~\cite{OAI26}, and extended to finite multispecies plasmas by Kriebel~\cite{Kri26}. Soon afterward, Shunia~\cite{Shu26} proved three results for non-compact data:
 \begin{enumerate}
@@ -116,29 +139,15 @@ there exist smooth finite-energy data with $0 \le f_0(x, v) \le a(|v|)$ whose lo
 \item When $\int_1^\infty r^2 a(r)\,dr < \infty$, Shunia~\cite[Theorem~6.1]{Shu26} proved that a finite backward light-cone electric impulse bounds the spatial charge density at the tip. Whether general nonsymmetric plasmas with unbounded momentum tails obey such an impulse bound remained open~\cite[\S7]{Shu26}.
 \end{enumerate}
 
-Figure~\ref{fig:timeline} charts this progression, and Table~\ref{tab:summary} sets our main results beside earlier work across every decay regime.
+On October~31, 2026, Huang, Wu, and Xiong announced global classical solutions of the relativistic Vlasov--Maxwell system for particle data that decay in both space and momentum~\cite[Remark~1.4]{HWX26} (Remark~1.3 in its version~1; see also~\cite[\S7]{Shu26}). This is an announcement only: they defer the proof to a separate work, and as of December~26, 2026, no paper with that proof, refereed or unrefereed, could be located. Our proofs do not use the announcement. In its present form, it concerns nonnegative $C^1$ data with
+\[
+  f_0(x, p) \lesssim \langle x\rangle^{-a}\langle p\rangle^{-b_1}, \qquad
+  |\nabla_{x,p} f_0(x, p)| \lesssim \langle p\rangle^{-b_2}
+  \qquad (a > 1,\; b_1, b_2 > 3)
+\]
+and initial fields in $C_b^2$. This class overlaps ours, for example in single-species Maxwell--J\"uttner data with a smooth compactly supported spatial profile. The scopes differ in both directions. Our theorems assume finite energy but no rate of decay in $x$, and they allow several species, external fields, and static background charges. For $C^\infty$-admissible data with $k \ge 4$ (Section~\ref{subsec:main-theorems}), we prove $C^\infty$ smoothness, uniqueness, and exact energy balance. The announcement allows infinite energy, and it states classical solutions also for tail exponents between $3$ and $4$ and for data that are only $C^1$, where Theorem~\ref{thm:kgt3} gives renormalized solutions if the energy is finite.
 
-\begin{table}[!tbp]
-\centering
-\caption{Comparison of prior 3D relativistic Vlasov--Maxwell results and the non-compact theorems proved in this paper across momentum-tail decay exponents $k$. Our results for $k > 3$ hold for the $C^1$ data of Theorem~\ref{thm:kgt3}, and those for $k \ge 4$ hold for the $C^m$-admissible ($m \ge 2$) and $C^\infty$-admissible data of Section~\ref{subsec:main-theorems}.}
-\label{tab:summary}
-\scriptsize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
-\toprule
-Momentum Regime & Prior Literature & This Paper (Large Data) & Key Mechanism \\
-\midrule
-$k \le 3$ ($\int_1^\infty r^2 a\,dr = \infty$) & Smooth finite-energy data with no continuation past $t=1$; charge-density blowup~\cite{Shu26} & Sharp lower barrier preserved; compared directly in Theorem~\ref{thm:sharp}(1) & Non-integrable tail can force infinite tip density \\
-\addlinespace[3pt]
-$3 < k < 4$ (integrable tail strip) & Uniform large-data impulse bound open~\cite[\S7]{Shu26} & Uniform displacement bound, $L^\infty$ fields \& $\rho,j$, velocity moments $\theta < k-3$, local $H^1_x$ fields, renormalized solutions \& exact energy balance (Thm.~\ref{thm:kgt3}) & Displacement bootstrap + tail suppression ($k>2$) + polar-cap lumping + Fourier--Duhamel single integration by parts ($k>3$) \\
-\addlinespace[3pt]
-$k = 4$ (Osgood endpoint) & Conditional $p_0^3$ criterion needs $k > 6$~\cite{LS14}; small density needs $k > 9$~\cite{WY20} & Global $C^{m-1,1}$/$C^\infty$ classical solutions for $C^m$-/$C^\infty$-admissible data, uniqueness, convergence as $R\to\infty$; explicit $C^\infty$ datum~\eqref{eq:nv-k4} (Thms.~\ref{thm:kge4}, \ref{thm:sharp}) & Momentum-scale Jacobian damping + static dyadic shell split + Osgood--Gr\"onwall \\
-\addlinespace[3pt]
-$k > 4$ \& Maxwell--J\"uttner thermal & Only small-data or small-density~\cite{Wan18,Big20,WY20} or symmetric~\cite{Wan20,Wan26} global classical solutions & Global $C^\infty$ classical existence for $C^\infty$-admissible data, uniqueness, shrinking-cone stability, exact energy balance (Thms.~\ref{thm:kge4}, \ref{thm:sharp}) & Linear Gr\"onwall $C^1$ closure + all-order linear single-integration-by-parts $C^m$/$C^\infty$ induction \\
-\addlinespace[3pt]
-Multispecies + external fields \& $\rho_\bg$ & Compact support without external fields: 1-species~\cite{OAI26}, multispecies~\cite{Kri26} & All $k > 3$ and $k \ge 4$ results hold for arbitrary $m_\alpha > 0, e_\alpha \in \R$, $(E_\ext, B_\ext) \in C_b^\infty$, and static $\rho_\bg \in C_b^\infty \cap L^1$ (Thm.~\ref{thm:ext}) & Exact background-charge shift + mass normalization + external magnetic balance \\
-\bottomrule
-\end{tabular}
-\end{table}
+Figure~\ref{fig:timeline} charts this progression, and Table~\ref{tab:summary} sets our main results beside earlier work across every decay regime.
 
 \subsection{The Multispecies Relativistic Vlasov--Maxwell System}\label{subsec:rvm}
 
@@ -1434,6 +1443,12 @@ Math.\ Methods Appl.\ Sci.\ \textbf{9} (1987), 46--52,
 R.~T.~Glassey and W.~A.~Strauss,
 \emph{Large velocities in the relativistic Vlasov--Maxwell equations},
 J.\ Fac.\ Sci.\ Univ.\ Tokyo Sect.\ IA Math.\ \textbf{36} (1989), 615--627.
+
+\bibitem{HWX26}
+F.~Huang, J.~Wu, and H.~Xiong,
+\emph{Global classical solutions of the repulsive relativistic Vlasov--Poisson system},
+version~3 (2026; version~1 of October~31, 2026), arXiv:2611.01004v3,
+\url{https://arxiv.org/abs/2611.01004}
 
 \bibitem{KS02}
 S.~Klainerman and G.~Staffilani,

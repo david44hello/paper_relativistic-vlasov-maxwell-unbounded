@@ -1,9 +1,9 @@
 # Localized 3D Relativistic Thermal Plasmas Stay Smooth Forever Without Momentum Cutoffs
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v4` (2026-12-24)  
+**Version:** `v5` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/FMDTD.NLZYF  
-**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25608915  
+**Preprint (Zenodo, v5):** https://doi.org/10.5281/zenodo.25662686  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25250259  
 **Hexagon Math:** https://hexagonmath.org/2612.02451
 
@@ -13,16 +13,16 @@ Whether three-dimensional relativistic plasmas stay smooth without momentum cuto
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/v1.11/lean (checked with lake comparator using nanoda 0.4.32). 8 of 10 checked statements are proved unconditionally (scalar and geometric estimates, among them the ball-exit step of Theorem 5.1 and the scalar comparison steps behind the damping bounds of Lemma 6.2 and the growth bounds of Theorem 6.3, stated from differential inequalities that this paper proves by hand), and 2 (the cutoff-independent bounds on the momentum change and on the field-gradient budget, used for Theorems 1.1, 1.2, 1.3, and 1.4) are proved from estimates that this paper proves by hand, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem 1.1, Theorem 1.2, Theorem 1.3, and Theorem 1.4 are not formalized as stated.
+**Partial formalization only.** Lean 4 source: https://github.com/david44hello/paper_relativistic-vlasov-maxwell-unbounded/tree/main/lean (checked with lake comparator using nanoda 0.4.32). 8 of 10 checked statements are proved unconditionally (scalar and geometric estimates, among them the ball-exit step of Theorem 5.1 and the scalar comparison steps behind the damping bounds of Lemma 6.2 and the growth bounds of Theorem 6.3, stated from differential inequalities that this paper proves by hand), and 2 (the cutoff-independent bounds on the momentum change and on the field-gradient budget, used for Theorems 1.1, 1.2, 1.3, and 1.4) are proved from estimates that this paper proves by hand, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem 1.1, Theorem 1.2, Theorem 1.3, and Theorem 1.4 are not formalized as stated.
 
-Theorem numbers as in version 4 of the paper.
+Theorem numbers as in version 5 of the paper. What is proved and what is missing stands in [lean/README.md](lean/README.md).
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_relativistic-vlasov-maxwell-unbounded/
 
 ## Contents
 
-- `paper/rvm_unbounded_global_v4.pdf`: the paper (v4, 35 pages).
-- `paper/rvm_unbounded_global_v4.tex`: its LaTeX source.
+- `paper/rvm_unbounded_global_v5.pdf`: the paper (v5, 36 pages).
+- `paper/rvm_unbounded_global_v5.tex`: its LaTeX source.
 - `paper/figs/fig1_timeline_145.pdf, paper/figs/fig2_shells_damping_145.pdf`: the figures.
 - `lean/` and `comparator/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
